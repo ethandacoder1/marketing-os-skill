@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/assets/social.png" alt="Marketing that waits for your yes" width="100%"></p>
+<p align="center"><a href="https://marketingosskill.netlify.app/"><img src="docs/assets/social.png" alt="Marketing that waits for your yes" width="100%"></a></p>
+
+<p align="center"><b><a href="https://marketingosskill.netlify.app/">Try it in your browser: marketingosskill.netlify.app</a></b></p>
 
 # Marketing OS
 

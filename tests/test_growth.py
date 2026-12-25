@@ -457,6 +457,7 @@ A: Yes.
 """
 
 
+@unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
 class Kit(Growth):
     APPROVED = False
 

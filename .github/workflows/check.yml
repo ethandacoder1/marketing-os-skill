@@ -15,17 +15,27 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest, python: "3.11" }
-          - { os: ubuntu-latest, python: "3.13" }
+          - { os: ubuntu-latest, python: "3.13", video: true }
           - { os: windows-latest, python: "3.13" }
-          - { os: macos-latest, python: "3.13" }
+          - { os: macos-latest, python: "3.13", video: true }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - name: Install the skill into an empty home folder
         run: python tools/install.py "${{ runner.temp }}/home"
+      # Two of the four also get the video tools, so both "with" and "without" stay tested.
+      - name: Install ffmpeg (Linux)
+        if: matrix.video && runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - name: Install ffmpeg (macOS)
+        if: matrix.video && runner.os == 'macOS'
+        run: brew install -q ffmpeg
+      - name: Install the video tools
+        if: matrix.video
+        run: python tools/install.py --video "${{ runner.temp }}/home"
       - name: Run the tests
         run: python tools/check.py

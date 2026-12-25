@@ -8,7 +8,7 @@ import os
 import re
 import sys
 import tomllib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 
 class MosError(Exception):
@@ -102,7 +102,10 @@ class Ctx:
     def ws(self, bid: str, *parts: str) -> Path:
         """A path inside one business workspace. Traversal and links out are refused."""
         base = (self.root / "workspaces" / check_slug(bid)).resolve()
-        p = base.joinpath(*parts).resolve()
+        # Windows spellings are read the same way on every system, so a refusal does not depend on where this runs.
+        p = base.joinpath(*(str(x).replace("\\", "/") for x in parts)).resolve()
+        if os.name != "nt" and any(PureWindowsPath(x).drive for x in parts):
+            raise MosError(f"path escapes workspace {bid}: {'/'.join(map(str, parts))}")
         if p != base and base not in p.parents:
             raise MosError(f"path escapes workspace {bid}: {'/'.join(parts)}")
         return p

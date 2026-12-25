@@ -161,12 +161,12 @@ def capture(ctx, bid: str, campaign: str, script: str = "shots.json") -> dict:
         profile = d / "cache" / "visitor"  # never the owner's signed-in profile
     elif not profile.is_dir():
         raise MosError("no signed-in profile; run app-login and let the owner sign in, or set \"signed_in\": false for public pages")
-    registry.check(ctx, "demo-video")
-    demo = registry.location(ctx, ctx.config("registry.json")["skills"]["demo-video"])
     allow = {"always": cfg.get("capture_posts", []), "once": cfg.get("capture_posts_once", [])}
     for u in allow["always"] + allow["once"]:
         if not re.fullmatch(r"https://[a-z0-9.-]+/[\w./-]+", u) and not (local and re.fullmatch(re.escape(local) + r"/[\w./-]+", u)):
             raise MosError(f"capture exception must be one exact https URL: {u!r}")
+    registry.check(ctx, "demo-video")
+    demo = registry.location(ctx, ctx.config("registry.json")["skills"]["demo-video"])
     log = run([tool("node"), str(ctx.root / "mos" / "render" / "app.mjs"), str(demo), str(profile), str(f), str(d / "shots"),
                ",".join(domains), json.dumps(allow), local or ""], d, 420)
     with tx(ctx.db) as c:

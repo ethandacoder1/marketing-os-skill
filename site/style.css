@@ -62,7 +62,7 @@ h1 .line { contain: layout style; display: block; white-space: nowrap; width: ma
 .btn::before, .btn::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; transition: transform .45s var(--out) }
 .btn::before { background: var(--pink); transform: translate(-4px, -3px) } .btn::after { background: var(--blue); transform: translate(4px, 3px) }
 .btn:hover::before, .btn:hover::after, .btn:active::before, .btn:active::after { transform: none }
-.btn.quiet span { color: var(--ink) } .btn.quiet::before { background: none; border: 3px solid var(--pink) } .btn.quiet::after { background: none; border: 3px solid var(--blue) }
+.btn.quiet span { color: var(--ink); background: var(--paper) } .btn.quiet::before { background: none; border: 3px solid var(--pink) } .btn.quiet::after { background: none; border: 3px solid var(--blue) }
 .btn.onpink::before { background: var(--sun) }
 .slip { background: #fbfdff; padding: 22px 24px; width: min(100%, 470px); position: relative; transform: rotate(-1.2deg); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 97% 100%, 94% calc(100% - 9px), 91% 100%, 88% calc(100% - 9px), 85% 100%, 82% calc(100% - 9px), 79% 100%, 76% calc(100% - 9px), 73% 100%, 70% calc(100% - 9px), 67% 100%, 64% calc(100% - 9px), 61% 100%, 58% calc(100% - 9px), 55% 100%, 52% calc(100% - 9px), 49% 100%, 46% calc(100% - 9px), 43% 100%, 40% calc(100% - 9px), 37% 100%, 34% calc(100% - 9px), 31% 100%, 28% calc(100% - 9px), 25% 100%, 22% calc(100% - 9px), 19% 100%, 16% calc(100% - 9px), 13% 100%, 10% calc(100% - 9px), 7% 100%, 4% calc(100% - 9px), 0 100%) }
 .cmd { font: 400 15px/1.6 var(--mono); font-stretch: 80%; min-height: 4.8em } .cmd b { color: var(--blue); font-weight: 700 }

@@ -42,7 +42,8 @@
   const stretch = $$('.big span, .last span').map(el => ({ el, max: 120 }));
   const fit = () => {
     const w = h1.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(hero).paddingLeft), narrow = innerWidth < 620;
-    h1.style.setProperty('--fs', Math.min(w * (narrow ? .19 : .152), innerHeight * (narrow ? .15 : .205)) + 'px');
+    size = Math.min(w * (narrow ? .19 : .152), innerHeight * (narrow ? .15 : .205));
+    h1.style.setProperty('--fs', size + 'px');
     for (const l of lines) { l.own.forEach(s => s.style.removeProperty('--w')); l.base = widest(l.el, w); l.own.forEach(s => { s._w = l.base; s._set = 0 }) }
     for (const s of stretch) s.max = widest(s.el, s.el.closest('.copy')?.clientWidth && innerWidth > 900 ? s.el.closest('.copy').clientWidth : document.body.clientWidth - 2 * parseFloat(getComputedStyle(hero).paddingLeft), 50, 128);
   };
@@ -51,13 +52,13 @@
   const ptr = { x: innerWidth * .72, y: innerHeight * .4, hx: 0, hy: 0, live: false };
   addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.live = true }, { passive: true });
 
-  let mx = 14, my = 8, lock = 0, odd = false;
+  let mx = 6, my = 4, lock = 0, odd = false, size = 100;
   each(h1, (t, dt) => {
     lock = Math.max(0, lock - dt);
     // Plates slip further apart the further the pointer is from YES. Reach it and they register.
-    const y = yes.getBoundingClientRect(), dx = ptr.x - (y.left + y.width / 2), dy = ptr.y - (y.top + y.height / 2), far = clamp(Math.hypot(dx, dy) / innerWidth * 1.7), slip = lock ? 0 : 1.2 + far * Math.min(9, innerWidth * .009);
+    const y = yes.getBoundingClientRect(), dx = ptr.x - (y.left + y.width / 2), dy = ptr.y - (y.top + y.height / 2), far = clamp(Math.hypot(dx, dy) / innerWidth * 1.7), slip = lock ? 0 : size * .008 + far * size * .04;
     const a = Math.atan2(dy, dx) + (ptr.live || calm ? 0 : t * .5), k = 1 - Math.exp(-dt * 9);
-    mx = mix(mx, Math.cos(a) * slip + (lock ? 0 : 1.2), k); my = mix(my, Math.sin(a) * slip * .7, k);
+    mx = mix(mx, Math.cos(a) * slip + (lock ? 0 : size * .006), k); my = mix(my, Math.sin(a) * slip * .7, k);
     h1.style.setProperty('--mx', mx.toFixed(2)); h1.style.setProperty('--my', my.toFixed(2));
     if (!ptr.live && !calm) { ptr.x = innerWidth * (.5 + .42 * Math.sin(t * .55)); ptr.y = innerHeight * (.38 + .2 * Math.sin(t * .83)) }
     // Letters near the pointer swell and the rest give up width, so the line keeps its measure.

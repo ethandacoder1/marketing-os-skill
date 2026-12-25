@@ -1,0 +1,132 @@
+{
+ "verified_at": "2026-12-22",
+ "note": "Re-check before each kit. Instagram and TikTok hashtag caps come from trade press; the AI label rules and link behaviour from the platforms' own pages. LinkedIn, X and Facebook text limits come from trade press (HubSpot, Hootsuite, Metricool); their hashtag caps are our own house rule.",
+ "platforms": {
+  "tiktok": {
+   "section": "TIKTOK",
+   "hosts": [
+    "tiktok.com",
+    "vm.tiktok.com"
+   ],
+   "cover": "1080x1920",
+   "max_hashtags": 5,
+   "fields": [
+    "WHEN TO POST",
+    "COVER",
+    "CAPTION",
+    "PINNED COMMENT",
+    "PROFILE LINK",
+    "SETTINGS"
+   ],
+   "max_chars": {
+    "CAPTION": 2200,
+    "PINNED COMMENT": 150,
+    "BIO LINE": 80
+   },
+   "ai_voice_label": false
+  },
+  "instagram": {
+   "section": "INSTAGRAM",
+   "hosts": [
+    "instagram.com"
+   ],
+   "cover": "1080x1920",
+   "max_hashtags": 5,
+   "fields": [
+    "WHEN TO POST",
+    "COVER",
+    "CAPTION",
+    "PINNED COMMENT",
+    "BIO LINK",
+    "ALT TEXT",
+    "SETTINGS"
+   ],
+   "max_chars": {
+    "CAPTION": 2200
+   },
+   "ai_voice_label": true
+  },
+  "youtube": {
+   "section": "YOUTUBE SHORTS",
+   "hosts": [
+    "youtube.com",
+    "youtu.be"
+   ],
+   "cover": "1080x1920",
+   "max_hashtags": 5,
+   "fields": [
+    "WHEN TO POST",
+    "COVER",
+    "TITLE",
+    "DESCRIPTION",
+    "TAGS",
+    "PINNED COMMENT",
+    "FIRST LINK ON YOUR CHANNEL",
+    "SETTINGS"
+   ],
+   "max_chars": {
+    "TITLE": 100,
+    "DESCRIPTION": 5000,
+    "TAGS": 500
+   },
+   "ai_voice_label": false
+  },
+  "linkedin": {
+   "section": "LINKEDIN",
+   "hosts": [
+    "linkedin.com"
+   ],
+   "max_hashtags": 5,
+   "max_chars": {
+    "CAPTION": 3000
+   },
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "FIRST COMMENT",
+    "SETTINGS"
+   ],
+   "cover": null,
+   "ai_voice_label": false
+  },
+  "x": {
+   "section": "X",
+   "hosts": [
+    "x.com",
+    "twitter.com"
+   ],
+   "max_hashtags": 2,
+   "max_chars": {
+    "CAPTION": 280
+   },
+   "url_chars": 23,
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "FIRST COMMENT",
+    "SETTINGS"
+   ],
+   "cover": null,
+   "ai_voice_label": false
+  },
+  "facebook": {
+   "section": "FACEBOOK",
+   "hosts": [
+    "facebook.com",
+    "fb.watch"
+   ],
+   "max_hashtags": 3,
+   "max_chars": {
+    "CAPTION": 63206
+   },
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "FIRST COMMENT",
+    "SETTINGS"
+   ],
+   "cover": null,
+   "ai_voice_label": false
+  }
+ }
+}

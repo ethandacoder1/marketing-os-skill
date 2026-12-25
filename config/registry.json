@@ -1,0 +1,1372 @@
+{
+ "audited": "2026-11-30",
+ "skills": {
+  "ab-testing": {
+   "path": "vendor/marketingskills/skills/ab-testing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.7",
+   "status": "adopted",
+   "tree_hash": "sha256:6c354e17686a94858b9fa80d52826301c7f480f8f8503d3091bf2534fac46805",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "ad-creative": {
+   "path": "vendor/marketingskills/skills/ad-creative",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.13.5",
+   "status": "optional",
+   "tree_hash": "sha256:f72294f30c76142a52b812af7db05d9c9939b50dd15e479aacc87d4db0bc8615",
+   "reason": "paid acquisition is off by default",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "ads": {
+   "path": "vendor/marketingskills/skills/ads",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.7.9",
+   "status": "optional",
+   "tree_hash": "sha256:f0ca0a49f8c2f1ce6d70c0286dfc996b37138bdc8a4d6f42a780290b48e866c9",
+   "reason": "paid acquisition is off by default",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "ai-seo": {
+   "path": "vendor/marketingskills/skills/ai-seo",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.12.7",
+   "status": "adopted",
+   "tree_hash": "sha256:03424ca1b7767b22013cbd17a0e675746fb3899154e95ffb9c288ec841d990a9",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "analytics": {
+   "path": "vendor/marketingskills/skills/analytics",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.7",
+   "status": "adopted",
+   "tree_hash": "sha256:0b6c9a111cdf21f237b9161efa1fe89277a8dd886ab90fb61db392406337591b",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "aso": {
+   "path": "vendor/marketingskills/skills/aso",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.0",
+   "status": "adopted",
+   "tree_hash": "sha256:8ab7ea2d37a25190d102df074139cb6970186f07bb2244c1a4e3209c3d2c2db0",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "attribution": {
+   "path": "vendor/marketingskills/skills/attribution",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.1.10",
+   "status": "adopted",
+   "tree_hash": "sha256:17d9e3c114c70f43e3ee15d76c9a556cd727599597dc5971dff8952a6c6f2679",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "churn-prevention": {
+   "path": "vendor/marketingskills/skills/churn-prevention",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.7",
+   "status": "adopted",
+   "tree_hash": "sha256:5436dec368aed4f3efc16246d1f9d86bd21356f88b930bcc065123e71da6bc83",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "co-marketing": {
+   "path": "vendor/marketingskills/skills/co-marketing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.7",
+   "status": "adopted",
+   "tree_hash": "sha256:878be7cf9b43354bdb1376ac202cf49a9faa60cb21f1c7478e533f83eab28d37",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "cold-email": {
+   "path": "vendor/marketingskills/skills/cold-email",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.7",
+   "status": "adopted",
+   "tree_hash": "sha256:c093b146ccaef173491905a1df15acf6aebe6467de93eeb51a680f62fd412ee4",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "community-marketing": {
+   "path": "vendor/marketingskills/skills/community-marketing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.5",
+   "status": "adopted",
+   "tree_hash": "sha256:0982c691c11fe506e50d0eee1490a2466062b05a49f246d52d4c5d6b9c758cb7",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "competitor-profiling": {
+   "path": "vendor/marketingskills/skills/competitor-profiling",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.9",
+   "status": "adopted",
+   "tree_hash": "sha256:4296671be3e7a2119c88725285317a858ec53f6aff4942d9725360ead43d9b01",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "competitors": {
+   "path": "vendor/marketingskills/skills/competitors",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.3.3",
+   "status": "adopted",
+   "tree_hash": "sha256:7860b300784356d05ac801335bbb056a4782efe611d2e5421b8b2c9a865aca51",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "content-strategy": {
+   "path": "vendor/marketingskills/skills/content-strategy",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.8",
+   "status": "adopted",
+   "tree_hash": "sha256:bbaf37f0c30a1f21dd6b954d590c0dc131c958d0c845c6b958390b6a6db09746",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "conversion-tracking": {
+   "path": "vendor/marketingskills/skills/conversion-tracking",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.0.6",
+   "status": "adopted",
+   "tree_hash": "sha256:70465739580c6e56ed23e16fef18f5df39b05da6ea9507895690dca964c15e2f",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "copy-editing": {
+   "path": "vendor/marketingskills/skills/copy-editing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.4",
+   "status": "adopted",
+   "tree_hash": "sha256:bb306d48c56942e1014d9a6586b11dd5c85a9727e2ae0d823958b383090a120b",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "copywriting": {
+   "path": "vendor/marketingskills/skills/copywriting",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.3.6",
+   "status": "adopted",
+   "tree_hash": "sha256:8880285da84c5aabd946598e1e2fbc0e04d1440325ea34b22ec5f78c7f1cd871",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "cro": {
+   "path": "vendor/marketingskills/skills/cro",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.6",
+   "status": "adopted",
+   "tree_hash": "sha256:ce833c095af4483b9fc17ff4d57cd147babe8f7859015e3727043c9c6c7c3d16",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "customer-research": {
+   "path": "vendor/marketingskills/skills/customer-research",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.9",
+   "status": "adopted",
+   "tree_hash": "sha256:ce6f4a40957f682f158dfdd5b743df2526686c17985569c9ea78afd0bb6d9f93",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "directory-submissions": {
+   "path": "vendor/marketingskills/skills/directory-submissions",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.1",
+   "status": "adopted",
+   "tree_hash": "sha256:2c5a48b156bc7476175715c69a43ebb9c95443718f75812df74cfb07baf48fda",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "emails": {
+   "path": "vendor/marketingskills/skills/emails",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.9",
+   "status": "adopted",
+   "tree_hash": "sha256:8ada6470c51acde04e98ecf06b0b5f673cb5f8b276ad78b8188ec40c604a0c50",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "events": {
+   "path": "vendor/marketingskills/skills/events",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.0.3",
+   "status": "adopted",
+   "tree_hash": "sha256:9ea231f9128121173d81e0f0175c0b4e29caa0f4ca55880a12dcc3d685377549",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "free-tools": {
+   "path": "vendor/marketingskills/skills/free-tools",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.6",
+   "status": "adopted",
+   "tree_hash": "sha256:ee426c9fbc03da17482f1079598b01506b49c983a9d436560cfe1f44c98898a7",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "image": {
+   "path": "vendor/marketingskills/skills/image",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.8",
+   "status": "adopted",
+   "tree_hash": "sha256:cdff2ddaba21d5539265ec0dbef7d8ed2951d0296d42a1b5b9294163566e687b",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "influencer-marketing": {
+   "path": "vendor/marketingskills/skills/influencer-marketing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.4.4",
+   "status": "adopted",
+   "tree_hash": "sha256:358f20caa933533bca08652b3aded121d72ed0b69328c0305e4664bc40b8e355",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "launch": {
+   "path": "vendor/marketingskills/skills/launch",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.4",
+   "status": "adopted",
+   "tree_hash": "sha256:d4fdfdf0752c89b95e3f2b7baad9135464b9ddc165fc7ec93dce9704e7f4d31d",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "lead-magnets": {
+   "path": "vendor/marketingskills/skills/lead-magnets",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.5",
+   "status": "adopted",
+   "tree_hash": "sha256:1c26926bd8823acdbed5683bf45b5d69acaf97185ef14e8914f56ed9bd88e578",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "link-building": {
+   "path": "vendor/marketingskills/skills/link-building",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.1.0",
+   "status": "adopted",
+   "tree_hash": "sha256:3b1f45fd656ad876e8d201e58ba1a459fe12f4b0b4a513b102f600cabba6a4ae",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "marketing-council": {
+   "path": "vendor/marketingskills/skills/marketing-council",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.0.3",
+   "status": "adopted",
+   "tree_hash": "sha256:564276cb12f993ceb10ff040cf4dba7f41db0489c6137dd92d98b2ecceaee382",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "marketing-ideas": {
+   "path": "vendor/marketingskills/skills/marketing-ideas",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.5",
+   "status": "adopted",
+   "tree_hash": "sha256:1cda6c1d0359191cf7b66a68964a9572d63495a05fd1654afd246c42bedd734a",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "marketing-loops": {
+   "path": "vendor/marketingskills/skills/marketing-loops",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.9.1",
+   "status": "adopted",
+   "tree_hash": "sha256:8767e9ac4204d44cca92209bfd62c22cf849ef00fb545708e0a3728d4114c6ff",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "marketing-plan": {
+   "path": "vendor/marketingskills/skills/marketing-plan",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.2.6",
+   "status": "adopted",
+   "tree_hash": "sha256:3ef8ed9692738d40bdd84b14399f46a31319d781eeabf935df0e2a145faa998d",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "marketing-psychology": {
+   "path": "vendor/marketingskills/skills/marketing-psychology",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.3",
+   "status": "adopted",
+   "tree_hash": "sha256:438de31dcba4c75969b3c7708e0b780834b6612c41e37d22cc13920faddfffbe",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "offers": {
+   "path": "vendor/marketingskills/skills/offers",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.0.6",
+   "status": "adopted",
+   "tree_hash": "sha256:17f9c9479a718a273c7a918528df6ba3089d11b75ee68f8ee0ccd56eda8b03e2",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "onboarding": {
+   "path": "vendor/marketingskills/skills/onboarding",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.5",
+   "status": "adopted",
+   "tree_hash": "sha256:c7674a3feb58bb6f59428e3a4e629889e09b06fc1229ffa0bc9956e15338d1d5",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "paywalls": {
+   "path": "vendor/marketingskills/skills/paywalls",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.5",
+   "status": "adopted",
+   "tree_hash": "sha256:16b13459c5c6cadb972862e97e8864eb7c33ea8eb0a531e989545e502c4ed968",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "popups": {
+   "path": "vendor/marketingskills/skills/popups",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.4",
+   "status": "adopted",
+   "tree_hash": "sha256:c8980237510234b841d29e909632b027e0b5aaf3d133a46714947f9db1d5cc76",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "pricing": {
+   "path": "vendor/marketingskills/skills/pricing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.7",
+   "status": "adopted",
+   "tree_hash": "sha256:2def773fcc9a92bea1d2f26e80ee682eeda61cd3455fcd413ee97130db8bb0de",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "product-marketing": {
+   "path": "vendor/marketingskills/skills/product-marketing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.3",
+   "status": "adopted",
+   "tree_hash": "sha256:5aaaca58441a63167061687bef5f716c3ae8a4689c771492721bd2a98a13b654",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "programmatic-seo": {
+   "path": "vendor/marketingskills/skills/programmatic-seo",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.3",
+   "status": "adopted",
+   "tree_hash": "sha256:dbbd3f87b8497fe53720550094a0ac0dc32e10b5a41740316ca255bf71a217a4",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "prospecting": {
+   "path": "vendor/marketingskills/skills/prospecting",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.8.0",
+   "status": "adopted",
+   "tree_hash": "sha256:6ef5db58dbc681d69d34a3b4d28dafcfffc42b042372f6aa5991767708a3144f",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "public-relations": {
+   "path": "vendor/marketingskills/skills/public-relations",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.3.1",
+   "status": "adopted",
+   "tree_hash": "sha256:a9041edb557d459c6e7a007b0f2fa3d9d570f61ebe62f248225e99e92213453c",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "referrals": {
+   "path": "vendor/marketingskills/skills/referrals",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.7",
+   "status": "adopted",
+   "tree_hash": "sha256:0d9ffc5a21089c7bab30e052ec190e77e3397ec970dfa38c0e18576a3809417f",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "reverse-engineer-marketing": {
+   "path": "vendor/marketingskills/skills/reverse-engineer-marketing",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.2.0",
+   "status": "adopted",
+   "tree_hash": "sha256:7c10066c7f2400bdcbb1d96072778431ac7fec42dd8818cb6cd72e684d692cc6",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "revops": {
+   "path": "vendor/marketingskills/skills/revops",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.4",
+   "status": "adopted",
+   "tree_hash": "sha256:33c7bb986f75c16a56a87a05274a5f571c63e9228d22a719dd0c45ab1ad50e98",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "sales-enablement": {
+   "path": "vendor/marketingskills/skills/sales-enablement",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.4.4",
+   "status": "adopted",
+   "tree_hash": "sha256:43b302f50f38ab005f77f9ed47004da1b3888cea5560830970a17a02d3e21ec3",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "schema": {
+   "path": "vendor/marketingskills/skills/schema",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.5",
+   "status": "adopted",
+   "tree_hash": "sha256:54ca8a5d98caa044b0a9755f8f937e631a06ff58935bba5d296a41d4633fb4c4",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "seo-audit": {
+   "path": "vendor/marketingskills/skills/seo-audit",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.2.10",
+   "status": "adopted",
+   "tree_hash": "sha256:759f8096cfbdb0df3e02e52adfe725f42a098bbe49bc2b2daf44985f8b6e3495",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "signup": {
+   "path": "vendor/marketingskills/skills/signup",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.0.3",
+   "status": "adopted",
+   "tree_hash": "sha256:315a4102d1f09d8e18fad9b1dbce4c023ad9d7bb113c18e93a0a1a551877a34a",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "site-architecture": {
+   "path": "vendor/marketingskills/skills/site-architecture",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.1.3",
+   "status": "adopted",
+   "tree_hash": "sha256:1527b401e41c5fff8b30efdcc1721905a9cffcfcc35638aa523eee43e9f3ff44",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "sms": {
+   "path": "vendor/marketingskills/skills/sms",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "1.1.4",
+   "status": "adopted",
+   "tree_hash": "sha256:f103263fcad74a683d987c6407dbedc81e9d4f5a341005a5aa2055e321830c62",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "social": {
+   "path": "vendor/marketingskills/skills/social",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.6.1",
+   "status": "adopted",
+   "tree_hash": "sha256:cd5efd618c01339fd5e2de587ac21ffcaac7ae612461463c215fd2f0302318b5",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "video": {
+   "path": "vendor/marketingskills/skills/video",
+   "source": "coreyhaines31/marketingskills",
+   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "license": "MIT",
+   "version": "2.4.7",
+   "status": "adopted",
+   "tree_hash": "sha256:30869b337772ad3ea3af89b9ccd6e28689d385cc6e59fb2d316b70de3385074b",
+   "reason": "",
+   "limits": [
+    "knowledge only: run no bundled scripts",
+    "partner tools it names are suggestions, never requirements"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:ad-tracking": {
+   "path": "vendor/openmarketing/skills/ad-tracking",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:b4c8d1cf6664d4f32db0e0e97ae7dbfd199288e68c4770e47f3ba28c3fca5a59",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:contributing": {
+   "path": "vendor/openmarketing/skills/contributing",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:15ca46e8f1c11728dc369cd9790c0f52b998db185c5dd5021dbc39100cb035c1",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:creative": {
+   "path": "vendor/openmarketing/skills/creative",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:b12133c47fbe050afa499bbfa455f724187c7e961ae339af8869e62f994e679f",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:customer-research": {
+   "path": "vendor/openmarketing/skills/customer-research",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:bcbe025a47521b7b870902187f25dd3ddc311089864bacae15e0c25ae38861fc",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:eli5": {
+   "path": "vendor/openmarketing/skills/eli5",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:e23749403ea6e3bef305be1519276d8008a64d8d9619d4a7887fe63c273c1bea",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:jobs": {
+   "path": "vendor/openmarketing/skills/jobs",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:95a6e3956319905ffd136a1ee1140dd76eee10f1b9bf6bb1e9c9691ed53b3383",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:market-research": {
+   "path": "vendor/openmarketing/skills/market-research",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "adopted",
+   "tree_hash": "sha256:00c663cfc1c0c97e36aa04dc2144baffa50765d4348c0d7a26526ee336e9c6d7",
+   "reason": "",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:marketing-context": {
+   "path": "vendor/openmarketing/skills/marketing-context",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:cdac38d4e04a69804494e965d3d986a69f5c7228332cf8d245fb1f14b6704805",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:marketing-loops": {
+   "path": "vendor/openmarketing/skills/marketing-loops",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:87379f38a7cbd974ec0d6f6054dd530572b73d55ace256b712482c60facfdd58",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:marketing-plan": {
+   "path": "vendor/openmarketing/skills/marketing-plan",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:3d2d34cb19e320336a724060b06d603a16a8ec00ad8b49b7dde1ac13c74a7507",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:marketing-reporting": {
+   "path": "vendor/openmarketing/skills/marketing-reporting",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "adopted",
+   "tree_hash": "sha256:604e765a93bf442b947758984cd2644d60bb384952d02d5a2c2fbeb571a734e2",
+   "reason": "",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:marketing-strategy": {
+   "path": "vendor/openmarketing/skills/marketing-strategy",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:a3b6f4bc8b96d92619cb1710bf8d8bc8ac8682494631d919d72379d0802b1aa6",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:persona-business": {
+   "path": "vendor/openmarketing/skills/persona-business",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:0889f39b684a43a847f41514e218c1da3aa4d283f88a965b9ad468119819393c",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:preview": {
+   "path": "vendor/openmarketing/skills/preview",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:ba05cff1727bddaa977ce583774c952dd2761eae951f26acd5f4efd48400265d",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:psychology-analytics": {
+   "path": "vendor/openmarketing/skills/psychology-analytics",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:79ffe111c04fb571aebefa37019ecc366740eb9cbddf24b940fa20378ada9489",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:session-log": {
+   "path": "vendor/openmarketing/skills/session-log",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:fdc05d07623ae49e5e5facbc6116c2725ded4032a1242b4ce40f11dc68be773d",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:session-search": {
+   "path": "vendor/openmarketing/skills/session-search",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:e8b40c5399d41dc1c44ea954d5245b1fa60ca0f4c04d6be00639cefcd2668ad3",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:startup-diagnosis": {
+   "path": "vendor/openmarketing/skills/startup-diagnosis",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "adopted",
+   "tree_hash": "sha256:693b2a0cb28618e7bccf61fb686916cd8175250678ae33496b9cb3b95c6ee1b1",
+   "reason": "",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:video-editing": {
+   "path": "vendor/openmarketing/skills/video-editing",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:9098ad1ccc3ba31c4bfeeff362d9d0fe7a25decf05809e383a8c04430fa1cd47",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "om:video-reference-analysis": {
+   "path": "vendor/openmarketing/skills/video-reference-analysis",
+   "source": "babakhalid/openmarketing",
+   "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+   "license": "MIT",
+   "version": "unversioned",
+   "status": "optional",
+   "tree_hash": "sha256:3c6fb3ae044881f406ecc42456c7a7e4a1c6492c58936ff7156ad2f1e617933a",
+   "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "limits": [
+    "supplemental framework only",
+    "replace outputs/... paths with workspaces/<id>/..."
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "demo-video": {
+   "path": "skills/demo-video",
+   "source": "isaaclins/demo-video-skill",
+   "commit": "1b623a3f7b1ad551586886295f92ba0b7a2baab9",
+   "license": "MIT (bundled font attribution)",
+   "version": "unversioned",
+   "status": "adopted",
+   "tree_hash": "sha256:bc3532d81b8aa58d2d4e6e8498a41f2bb8a3f0ed51952251eba6f6d68c76e6c8",
+   "reason": "",
+   "limits": [
+    "demo renderer",
+    "16:9 only, 60 s max",
+    "dv needs uv; without it call scripts/build.py with the skill's own .venv",
+    "ElevenLabs is paid: leave its key unset"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "product-launch-motion": {
+   "path": "skills/product-launch-motion",
+   "source": "AbubakrChan/product-launch-motion",
+   "commit": "edbfb105382f21507bad895d8b5f6e0faa67487c",
+   "license": "MIT (sample films excluded by NOTICE)",
+   "version": "unversioned",
+   "status": "adopted",
+   "tree_hash": "sha256:1fed5848075bb37f7069e5e51681e540ae50f37441e834cd547486e56fe779f6",
+   "reason": "",
+   "limits": [
+    "motion renderer",
+    "overrides its creative license: no invented claims, customers, stories or numbers"
+   ],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  },
+  "video-talkcraft": {
+   "path": "vendor/none",
+   "source": "Vincentwei1021/video-talkcraft",
+   "commit": "c3e8c3326bb8add3324dc3e82dd91893adbf508f",
+   "license": "PolyForm-Noncommercial-1.0.0",
+   "version": "unversioned",
+   "status": "excluded",
+   "tree_hash": null,
+   "reason": "license forbids commercial use without the author's authorization",
+   "limits": [],
+   "contract": {
+    "input": "workspaces/<id>/context.md + evidence",
+    "output": "draft artifact + handoff JSON"
+   }
+  }
+ }
+}

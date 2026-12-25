@@ -1,0 +1,36 @@
+{
+  "audited": "2026-11-30",
+  "method": "git archive of reviewed commit; subset only",
+  "marketingskills": {
+    "url": "https://github.com/coreyhaines31/marketingskills",
+    "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+    "license": "MIT",
+    "included": [
+      "skills",
+      "tools/REGISTRY.md",
+      "tools/SETUP.md",
+      "tools/integrations",
+      "LICENSE",
+      "README.md",
+      "VERSIONS.md"
+    ],
+    "excluded": [
+      "tools/clis (write-capable)",
+      "scripts",
+      "tests"
+    ]
+  },
+  "openmarketing": {
+    "url": "https://github.com/babakhalid/openmarketing",
+    "commit": "57ba6d395530823acbcd5d535be432d48b598a4e",
+    "license": "MIT",
+    "included": [
+      "skills",
+      "LICENSE",
+      "README.md"
+    ],
+    "excluded": [
+      "runtime, bin, extensions, scripts"
+    ]
+  }
+}

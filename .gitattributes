@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.woff2 binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.gif binary
+# Specialists are pinned by hash, so Git must never touch their bytes.
+vendor/** -text linguist-vendored

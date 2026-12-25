@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- 1080x1350 carousel. seek(i) shows slide i. Colors come from SPEC.theme. -->
+<style>
+  * { margin: 0; box-sizing: border-box }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: Inter, "Segoe UI", system-ui, sans-serif }
+  /* Optional: drop these files, with a rights entry, into the campaign folder. */
+  @font-face { font-family: Inter; font-weight: 600; src: url(Inter-SemiBold.ttf) }
+  @font-face { font-family: Inter; font-weight: 800; src: url(Inter-Bold.ttf) }
+  .s { position: absolute; inset: 0; padding: 110px 80px; display: flex; flex-direction: column; justify-content: flex-start; gap: 46px; visibility: hidden; font-weight: 600 }
+  .s.on { visibility: visible }
+  .k { font-size: 46px; color: var(--accent) }
+  .t { font-size: 136px; line-height: 1.0; font-weight: 800; letter-spacing: -.045em; max-width: 920px; overflow-wrap: break-word }
+  .b { font-size: 62px; line-height: 1.32; color: var(--muted); max-width: 900px; letter-spacing: -.015em; margin-top: 20px }
+  .f { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; font-size: 32px; color: var(--muted) }
+  .s:first-child .t { font-size: 186px } .s.cta .t { color: var(--accent) }
+</style>
+<div id="root"></div>
+<script src="data.js"></script>
+<script>
+  const S = window.SPEC, th = S.theme || {};
+  for (const [k, v] of Object.entries({ bg: '#0b111f', fg: '#f3f7fc', accent: '#8ab3e0', muted: '#a9b8cf', ...th })) document.body.style.setProperty('--' + k, v);
+  const root = document.getElementById('root');
+  S.shots.forEach((x, i) => {
+    const e = document.createElement('section'); e.className = 's' + (x.type === 'cta' ? ' cta' : '');
+    const add = (c, t) => { if (!t) return; const d = document.createElement('div'); d.className = c; d.dataset.fit = ''; d.textContent = t; e.append(d); return d };
+    const [head, ...rest] = x.text.split('\n');
+    add('k', x.kicker); add('t', head); add('b', rest.join(' '));
+    const f = document.createElement('div'); f.className = 'f';
+    for (const t of [S.brand || S.business_id, `${i + 1}/${S.shots.length}`]) { const d = document.createElement('span'); d.textContent = t; f.append(d) }
+    e.append(f); root.append(e);
+  });
+  // Opacity, not visibility, is what the overflow check reads.
+  window.seek = i => [...root.children].forEach((e, k) => { e.classList.toggle('on', k === i); e.style.opacity = k === i ? 1 : 0 });
+  window.READY = Promise.resolve();
+</script>

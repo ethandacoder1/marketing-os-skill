@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing OS: marketing that waits for your yes</title>
+<meta name="description" content="A free, open-source Claude Code skill. It writes the posts, makes the videos, audits the site and reports back. Nothing goes out until you sign it.">
+<meta name="theme-color" content="#eef3fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marketing that waits for your yes">
+<meta property="og:description" content="A free, open-source Claude Code skill for posts, videos, site audits and reports. Nothing goes out until you sign it.">
+<meta property="og:image" content="https://raw.githubusercontent.com/ethandacoder1/marketing-os-skill/main/docs/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Marketing OS, back to top"><svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><circle cx="26" cy="14" r="12"/></svg><span>marketing-os</span></a>
+  <nav aria-label="Page">
+    <a href="#desks">Try it</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/ethandacoder1/marketing-os-skill">GitHub</a>
+    <button class="stopmini" type="button" data-kill aria-pressed="false"><i aria-hidden="true"></i><span>Stop motion</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <h1 id="headline" aria-label="Marketing that waits for your yes.">
+    <span class="line" aria-hidden="true">MARKETING</span>
+    <span class="line" aria-hidden="true">THAT WAITS</span>
+    <span class="line" aria-hidden="true">FOR YOUR <button class="yes" type="button" tabindex="-1">YES.</button></span>
+  </h1>
+  <div class="under">
+    <div class="pitch">
+      <p><span>A free skill for Claude Code. It writes the posts, makes the videos, audits the site and reports back. Nothing goes out until you sign it.</span></p>
+      <div class="acts">
+        <a class="btn" href="#install"><span>Install it</span></a>
+        <a class="btn quiet" href="https://github.com/ethandacoder1/marketing-os-skill"><span>See the code</span></a>
+      </div>
+    </div>
+    <div class="slip" aria-label="Example requests">
+      <p class="cmd"><b>/marketing-os</b> <span id="typed">make a launch video for my bakery</span><i class="caret" aria-hidden="true"></i></p>
+      <button class="press" type="button" id="press"><span>Give it your yes</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="desks" id="desks">
+  <h2 class="big"><span>ASK FOR ANYTHING.</span><span>IT FINDS THE DESK.</span></h2>
+  <div class="ask">
+    <label for="q">Type a request, the way you would say it</label>
+    <div class="field"><span aria-hidden="true">/marketing-os</span><input id="q" type="text" autocomplete="off" spellcheck="false" value="find podcasts and communities for my app"></div>
+    <div class="chips" id="chips">
+      <button type="button">write tiktok posts for my shop</button>
+      <button type="button">audit my website</button>
+      <button type="button">why does nobody sign up on my landing page</button>
+      <button type="button">name my new dog</button>
+    </div>
+  </div>
+  <div class="floor" id="floor">
+    <svg class="wire" id="wire" aria-hidden="true"><path/><circle r="7"/></svg>
+    <ul id="tiles" aria-hidden="true"></ul>
+  </div>
+  <p class="answer" id="answer" role="status"></p>
+  <p class="fine">This is the real routing table from the repository, running in your browser. Each desk is an audited specialist with its own playbook.</p>
+</section>
+
+<section class="pressroom" id="passes">
+  <div class="stage">
+    <div class="copy">
+      <h2 class="big"><span>FOUR PASSES</span><span>BEFORE IT PRINTS.</span></h2>
+      <ol id="steps">
+        <li><h3>Evidence</h3><p>It reads your site and your code first, and files what it saw with the date. What it can&rsquo;t find stays marked as unknown.</p></li>
+        <li><h3>Draft</h3><p>It writes the post, the script or the page from that file, in a folder on your computer.</p></li>
+        <li><h3>Check</h3><p>Every line is read for claims it can&rsquo;t back up. Then a second reviewer, who isn&rsquo;t allowed to edit, argues with it.</p></li>
+        <li><h3>You</h3><p>You sign the exact version with your own passphrase. Change one comma afterwards and the signature no longer fits.</p></li>
+      </ol>
+    </div>
+    <div class="easel" aria-hidden="true">
+      <svg class="poster" viewBox="0 0 600 780">
+        <defs>
+          <pattern id="hp" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6.5" cy="6.5" r="4" fill="#ff4f9a"/></pattern>
+          <pattern id="hb" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><circle cx="5.5" cy="5.5" r="2.6" fill="#2450f0"/></pattern>
+          <clipPath id="c0"><rect width="600" height="780"/></clipPath><clipPath id="c1"><rect width="600" height="780"/></clipPath><clipPath id="c2"><rect width="600" height="780"/></clipPath>
+        </defs>
+        <rect width="600" height="780" fill="#fbfdff"/>
+        <g clip-path="url(#c0)"><g class="plate"><circle cx="300" cy="300" r="205" fill="#ffd21f"/><path d="M0 610H600V780H0Z" fill="#ffd21f"/><path d="M130 400C95 330 130 250 210 238C260 200 340 200 390 238C470 250 505 330 470 400C462 430 138 430 130 400Z" fill="#ffd21f"/></g></g>
+        <g clip-path="url(#c1)"><g class="plate"><path d="M130 400C95 330 130 250 210 238C260 200 340 200 390 238C470 250 505 330 470 400C462 430 138 430 130 400Z" fill="url(#hp)"/><g id="rays" fill="#ff4f9a"></g><text x="300" y="560" class="pt" fill="#ff4f9a">MOONRISE</text><text x="300" y="728" class="ps" fill="#ff4f9a">BREAD FROM SIX</text></g></g>
+        <g clip-path="url(#c2)"><g class="plate"><g stroke="#2450f0" stroke-width="13" stroke-linecap="round" fill="none"><path d="M205 275q32 36 14 90M294 260q32 36 14 98M383 275q32 36 14 90"/></g><path d="M0 430H600V446H0Z" fill="#2450f0"/><path d="M0 446H600V474H0Z" fill="url(#hb)"/><text x="300" y="560" class="pt" fill="#2450f0">MOONRISE</text><text x="300" y="728" class="ps" fill="#2450f0">BREAD FROM SIX</text></g></g>
+      </svg>
+      <div class="roller"><i></i></div>
+      <div class="seal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <h2 class="big"><span>TRY TO SNEAK</span><span>A CLAIM PAST IT.</span></h2>
+  <div class="bench">
+    <div class="sheet">
+      <label for="claim">Your ad copy</label>
+      <div class="ink"><div class="mirror" id="mirror" aria-hidden="true"></div><textarea id="claim" rows="4" spellcheck="false" maxlength="260" data-sample>Join 10,000+ customers of the #1 bakery in town. Perfect bread, guaranteed!</textarea></div>
+      <div class="chips dark" id="claims">
+        <button type="button">The best coffee in town, trusted by 500 companies.</button>
+        <button type="button">Fresh sourdough, baked every morning at six.</button>
+        <button type="button">[hypothesis] A shorter form could lift signups by 10%.</button>
+      </div>
+    </div>
+    <div class="verdict"><div class="mark2" id="verdict"></div><ul id="notes" role="status"></ul></div>
+  </div>
+  <p class="fine">These are the product&rsquo;s own patterns. They catch the obvious ones, which is why a reviewer and then you come after them.</p>
+</section>
+
+<section class="pile" id="pile">
+  <h2 class="big"><span>WHAT LANDS</span><span>ON YOUR DESK.</span></h2>
+  <p class="lead">Pick them up. Throw them around. They&rsquo;re drafts, that&rsquo;s the point.</p>
+  <div class="table" id="table">
+    <article class="card film" tabindex="0" aria-label="Video ad"><video src="assets/hello-ad.mp4" poster="assets/hello-ad.jpg" muted loop playsinline preload="metadata"></video><footer><b>Video ad</b><span>Drawn by code, made by this skill</span></footer></article>
+    <article class="card kit" tabindex="0" aria-label="Post kit"><h3>Post kit</h3><pre>--- CAPTION ---
+We're up before you are
+
+--- PINNED COMMENT ---
+Crust or crumb? Wrong answers
+will be judged gently.
+
+--- SETTINGS ---
+[ ] Sound: keep the original
+[ ] Comments: on</pre><footer><span>One per platform, with every link checked</span></footer></article>
+    <article class="card audit" tabindex="0" aria-label="Site audit"><h3>Site audit</h3><ul><li><b class="hi"></b>Page returns an error</li><li><b class="md"></b>Main content is slow on a phone</li><li><b class="lo"></b>Title may be cut off in search</li></ul><footer><span>Crawls your own site, then compares with last time</span></footer></article>
+    <article class="card report" tabindex="0" aria-label="Weekly report"><h3>Weekly report</h3><svg viewBox="0 0 220 90" aria-hidden="true"><path class="a" d="M6 78L40 66L76 70L110 44L146 50L180 26L214 16"/><path class="b" d="M6 82L40 76L76 78L110 64L146 66L180 56L214 48"/></svg><p>What moved, what didn&rsquo;t, and one thing to do next.</p><footer><span>Says &ldquo;insufficient data&rdquo; when it is</span></footer></article>
+    <article class="card mail" tabindex="0" aria-label="Outreach draft"><h3>Outreach draft</h3><p>Hi Sam, you listed your cafe as looking for a local baker&hellip;</p><footer><span>One person, one reason, one easy way to say no</span></footer></article>
+    <article class="card test" tabindex="0" aria-label="Test plan"><h3>Test plan</h3><div class="ab"><i>A</i><i>B</i></div><p>The plan is written first. A small test can only end as &ldquo;inconclusive&rdquo;.</p></article>
+    <article class="card slide" tabindex="0" aria-label="Carousel"><p>3 ways to<br>keep bread<br>fresh</p><footer><span>Carousel, slide 1 of 5</span></footer></article>
+  </div>
+  <button class="btn onpink" type="button" id="deal"><span>Deal them again</span></button>
+</section>
+
+<section class="switches" id="switches">
+  <h2 class="big"><span>TWO SWITCHES.</span><span>BOTH ARE YOURS.</span></h2>
+  <div class="pair">
+    <div class="daily">
+      <button class="toggle" id="daily" type="button" role="switch" aria-checked="false" aria-label="Daily run"><i></i></button>
+      <h3>Daily run</h3>
+      <p>Off until you turn it on. Each morning it reads your public pages, writes a brief for each project and makes a backup. It&rsquo;s plain code, so it uses none of your Claude plan.</p>
+      <div class="tape" id="tape" role="status"><p>Off. Nothing runs.</p></div>
+    </div>
+    <div class="killer">
+      <button class="mush" type="button" data-kill aria-pressed="false" aria-label="Kill switch: stop everything on this page"><i></i><span>STOP</span></button>
+      <h3>Kill switch</h3>
+      <p>One command cancels everything that is waiting and blocks anything new. Press it: this whole page obeys too. Starting again takes your signature.</p>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <h2 class="big"><span>SET IT UP</span><span>IN TWO COMMANDS.</span></h2>
+  <div class="tabs" role="tablist" aria-label="Your computer"><button type="button" role="tab" id="t-win" aria-controls="cmds" aria-selected="true">Windows</button><button type="button" role="tab" id="t-nix" aria-controls="cmds" aria-selected="false" tabindex="-1">Mac and Linux</button></div>
+  <ol class="cmds" id="cmds" role="tabpanel" aria-labelledby="t-win">
+    <li><p>Get the code, and step into it.</p><div class="code"><code>git clone https://github.com/ethandacoder1/marketing-os-skill; cd marketing-os-skill</code><button type="button">Copy</button></div></li>
+    <li><p>Add the skill to Claude Code.</p><div class="code"><code data-nix="python3 tools/install.py">python tools/install.py</code><button type="button">Copy</button></div></li>
+    <li><p>Open a new Claude Code chat, in any folder, and ask.</p><div class="code"><code>/marketing-os make a launch video for my bakery</code><button type="button">Copy</button></div></li>
+  </ol>
+  <p class="need">You need <a href="https://claude.com/claude-code">Claude Code</a>, <a href="https://www.python.org/downloads/">Python 3.11 or newer</a> and <a href="https://git-scm.com/downloads">Git</a>. Videos also need Node.js, ffmpeg and Chrome; <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/docs/VIDEO.md">the video guide</a> has the one extra command.</p>
+  <div class="faq">
+    <details><summary>Does it post for me?</summary><p>No. You get the file, the caption, the links and a checklist for each app, and you press post. Automatic posting stays off until there is a safe place to keep your login.</p></details>
+    <details><summary>What does it cost?</summary><p>The skill is free under the MIT license. Your chats use your own Claude plan. No paid service is switched on, and if you add one, a $25 a month limit is written into the code; settings can lower it, not raise it.</p></details>
+    <details><summary>What can I use it for?</summary><p>Any project: a business, website, app, shop, event or idea. It learns the project from its website, its code or one sentence from you.</p></details>
+    <details><summary>Where do my files go?</summary><p>They stay in a folder on your computer, and the skill has no tracking. Claude reads what it works on, as in any Claude Code chat.</p></details>
+    <details><summary>Can it get things wrong?</summary><p>Yes. The checks are patterns and a second opinion, not proof. Read what you sign. The <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/SECURITY.md">security page</a> lists what it does not protect against.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="last" aria-hidden="true"><span>YOUR MOVE.</span></p>
+  <div><p>Marketing OS is an independent project and isn&rsquo;t made or endorsed by Anthropic.</p>
+  <p>It stands on <a href="https://github.com/coreyhaines31/marketingskills">marketingskills</a>, <a href="https://github.com/babakhalid/openmarketing">OpenMarketing</a>, <a href="https://github.com/isaaclins/demo-video-skill">demo-video</a> and <a href="https://github.com/AbubakrChan/product-launch-motion">product-launch-motion</a>.</p>
+  <p><a href="https://github.com/ethandacoder1/marketing-os-skill">GitHub</a> &nbsp; <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/LICENSE">MIT license</a></p></div>
+</footer>
+
+<div class="halt" id="halt" hidden role="dialog" aria-labelledby="halt-t" aria-modal="false"><div><strong id="halt-t">Everything stopped.</strong><span>Nothing was sent.</span></div><button type="button" id="resume"><i></i><span>Hold to sign and restart</span></button></div>
+</body>
+</html>

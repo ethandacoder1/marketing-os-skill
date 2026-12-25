@@ -1,0 +1,39 @@
+# Central policy. A change to this file invalidates every outstanding approval
+# (approvals record its hash), and can lower but never raise the $25 ceiling in mos/budget.py.
+version = "1"
+
+[budget]
+global_monthly_usd = 25
+alert_pct = 70
+pause_generation_pct = 90
+price_max_age_days = 30
+
+[fetch]
+max_pages = 4
+max_bytes = 2000000
+timeout_sec = 15
+delay_sec = 1.0
+
+[freshness_days]
+page = 7
+metric = 2
+export = 7
+browser = 2
+note = 30
+lead = 90
+
+[approval]
+ttl_hours = 72
+
+[outreach]
+max_steps = 3
+min_gap_days = 4
+max_per_day = 10
+retention_days = 180
+
+[limits]
+active_tasks_per_business = 25
+
+# Read-only dashboard hosts the Chrome fallback may record evidence from.
+[browser]
+hosts = ["search.google.com", "analytics.google.com", "us.posthog.com", "eu.posthog.com", "www.bing.com", "studio.youtube.com", "www.tiktok.com", "www.instagram.com", "business.facebook.com", "www.linkedin.com"]

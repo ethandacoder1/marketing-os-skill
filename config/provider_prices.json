@@ -1,0 +1,7 @@
+{
+  "_comment": "Placeholder figures, not rate-card checks. verified_at stays null until someone reads the official page; null, stale or disabled entries make every paid call fail closed.",
+  "prices": {
+    "gemini/flash-lite-image-1k": {"usd_per_unit": "0.034", "unit": "image", "kind": "generation", "retry_allowance": 1, "enabled": false, "verified_at": null, "source": "https://ai.google.dev/gemini-api/docs/pricing"},
+    "gemini/veo-lite-720p": {"usd_per_unit": "0.05", "unit": "second", "kind": "generation", "retry_allowance": 1, "enabled": false, "verified_at": null, "source": "https://ai.google.dev/gemini-api/docs/pricing"}
+  }
+}

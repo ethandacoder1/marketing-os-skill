@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- A whole ad in one file. The renderer waits for READY, then calls seek(t) for each frame, so a frame depends on t and on nothing else. -->
+<style>
+  * { margin: 0; box-sizing: border-box }
+  :root { --paper: #eef3fa; --pink: #ff4f9a; --blue: #2450f0; --sun: #ffd21f; --ink: #1c1770 }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); font: 900 100px/0.92 "Arial Black", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.05em }
+  svg, .w { position: absolute; mix-blend-mode: multiply }
+  svg { inset: 0; width: 100%; height: 100% }
+  .w { white-space: nowrap; transform-origin: 50% 50%; left: 80px; width: 920px; text-align: center }
+  .w b { font-weight: 900; display: block }
+  .w b + b { position: absolute; inset: 0 }
+</style>
+<body>
+<svg viewBox="0 0 1080 1920">
+  <defs>
+    <pattern id="dp" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="13" cy="13" r="8" fill="#ff4f9a"/></pattern>
+    <pattern id="db" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><circle cx="11" cy="11" r="5" fill="#2450f0"/></pattern>
+  </defs>
+  <rect id="wash" width="1080" height="1920" fill="#ffd21f"/>
+</svg>
+<svg viewBox="0 0 1080 1920"><g id="sun"><circle r="430" fill="#ffd21f"/><circle r="430" fill="url(#dp)" opacity=".55"/><g id="rays"></g></g></svg>
+<svg viewBox="0 0 1080 1920"><g id="oven"><path d="M-380 330V-60A380 380 0 0 1 380 -60V330Z" fill="#2450f0"/><path d="M-270 330V-40A270 270 0 0 1 270 -40V330Z" fill="#ff4f9a"/></g></svg>
+<svg viewBox="0 0 1080 1920"><g id="loaf">
+  <path d="M-330 120C-390 10 -330 -130 -190 -150C-110 -215 110 -215 190 -150C330 -130 390 10 330 120C320 170 -320 170 -330 120Z" fill="#ffd21f"/>
+  <path d="M-330 120C-390 10 -330 -130 -190 -150C-110 -215 110 -215 190 -150C330 -130 390 10 330 120C320 170 -320 170 -330 120Z" fill="url(#dp)" id="crust"/>
+  <g stroke="#2450f0" stroke-width="22" stroke-linecap="round" fill="none"><path d="M-170 -95q55 60 25 150M-10 -120q55 60 25 165M150 -95q55 60 25 150"/></g></g></svg>
+<svg viewBox="0 0 1080 1920" id="steam" fill="none" stroke="#ff4f9a" stroke-width="26" stroke-linecap="round"></svg>
+<div id="words"></div>
+<script>
+  const $ = s => document.querySelector(s), C = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), E = x => 1 - (1 - C(x)) ** 3;
+  const spring = x => x <= 0 ? 0 : 1 - Math.exp(-7 * x) * Math.cos(13 * x);
+  // text, start, end, top, size
+  const T = [['6 A.M.', 0, 1.5, 1230, 270], ['Dough', 1.5, 3, 250, 270], ['goes in', 1.75, 3, 500, 220], ['Bread', 3, 4.5, 250, 290], ['comes out', 3.25, 4.5, 520, 175],
+    ['Warm.', 4.5, 6, 330, 290], ['Loud.', 5, 6, 640, 320], ['Yours.', 5.5, 6, 980, 280], ['Moonrise', 6, 8.1, 1130, 205], ['Bakery', 6.25, 8.1, 1320, 270], ['Open at six', 6.75, 8.1, 1640, 88]];
+  for (const [t, , , y, s] of T) {
+    const d = document.createElement('div'); d.className = 'w'; d.dataset.fit = ''; d.style.cssText = `top:${y}px;font-size:${s}px`;
+    d.innerHTML = '<b style="color:var(--pink)"></b>'; d.firstChild.textContent = t; $('#words').append(d);
+    // System fonts differ between computers, so each line shrinks until it fits.
+    d.style.width = 'max-content'; const fit = Math.min(1, 830 / d.offsetWidth); d.style.width = ''; d.style.fontSize = s * fit + 'px'; d.style.top = y + s * (1 - fit) * .5 + 'px';
+    const p = d.cloneNode(true); delete p.dataset.fit; p.firstChild.style.color = 'var(--blue)'; $('#words').append(p); // the second plate
+  }
+  for (let i = 0; i < 16; i++) $('#rays').innerHTML += `<rect x="-16" y="-610" width="32" height="110" rx="16" fill="#ff4f9a" transform="rotate(${i * 22.5})"/>`;
+  for (let i = 0; i < 3; i++) $('#steam').innerHTML += '<path/>';
+  const at = (id, x, y, s = 1, r = 0, sy = s) => $(id).setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s} ${sy})`);
+  window.seek = t => {
+    const beat = (t % .5) / .5, thump = Math.exp(-beat * 6), end = E((t - 6) / .5);
+    $('#wash').style.opacity = t < 1.5 ? .25 + .2 * thump : t < 3 ? .12 : t < 4.5 ? .3 : t < 6 ? [.9, .55, .9][C(Math.floor((t - 4.5) / .5), 0, 2)] : .16;
+    at('#sun', 540, t < 6 ? 2300 - 1540 * E(t / 1.1) + 1900 * E((t - 1.4) / .3) : 1500 - 920 * end, 1 + .04 * thump, 0); $('#rays').setAttribute('transform', `rotate(${t * 24})`);
+    const oven = spring((t - 1.5) * 1.3) * (1 - E((t - 4.35) / .2)); at('#oven', 540, 1330, oven || .001, 0, (oven || .001) * (1 + .03 * thump));
+    // The loaf: in from the left, out towards us, then a bounce on every word, then under the name.
+    let x = 540, y = 1420, s = .62, r = 0;
+    if (t < 1.5) s = .001; else if (t < 3) { const k = E((t - 1.7) / .8); x = -400 + 940 * k; r = -25 * (1 - k); s = .7 - .25 * E((t - 2.5) / .4) }
+    else if (t < 4.5) { const k = spring((t - 3) * 1.1); s = .45 + .75 * k; y = 1420 - 40 * k; r = 5 * Math.sin(t * 6) * Math.exp(-(t - 3)) }
+    else if (t < 6) { s = .95; y = 1520 - 90 * Math.sin(Math.PI * beat); r = [-9, 8, -5][C(Math.floor((t - 4.5) / .5), 0, 2)] }
+    else { s = .95 * spring((t - 6) * 1.2) + .001; y = 690 }
+    at('#loaf', x, y, s * (1 + .05 * thump), r, s * (1 - .05 * thump)); $('#crust').style.opacity = t < 3 ? .12 : .9;
+    [...$('#steam').children].forEach((p, i) => {
+      const cx = 380 + 160 * i, up = ((t * .8 + i * .33) % 1), y0 = (t < 6 ? 1130 : 470) - up * 170, w = 34 * Math.sin(t * 5 + i);
+      p.setAttribute('d', `M${cx} ${y0}q${40 + w} -45 0 -90t0 -90`); p.style.opacity = t > 3.2 && t < 4.5 || t > 6.6 ? Math.sin(Math.PI * up) : 0;
+    });
+    // Two plates per word. They land apart and settle into register.
+    [...$('#words').children].forEach((d, i) => {
+      const [, a, b] = T[i >> 1], on = t >= a && t < b, k = spring((t - a) * 1.6), off = (i % 2 ? 1 : -1) * (5 + 70 * Math.exp(-(t - a) * 9) + 5 * thump);
+      d.style.opacity = on ? 1 : 0; d.style.transform = `translate(${off}px, ${off * .5 + (1 - k) * 120}px) scale(${.75 + .25 * k})`;
+    });
+  };
+  seek(0); window.READY = Promise.resolve();
+</script>

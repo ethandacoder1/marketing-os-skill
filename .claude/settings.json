@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m mos status:*)",
+      "Bash(python -m mos route:*)",
+      "Bash(python -m mos review:*)",
+      "Bash(python -m mos registry:*)",
+      "Bash(python -m mos audit:*)",
+      "PowerShell(python -m mos status:*)",
+      "PowerShell(python -m mos route:*)",
+      "PowerShell(python -m mos review:*)",
+      "PowerShell(python -m mos registry:*)",
+      "PowerShell(python -m mos audit:*)",
+      "Bash(python -m mos schedule status:*)",
+      "Bash(python -m mos metrics-report:*)",
+      "Bash(python -m mos experiments:*)",
+      "Bash(python -m mos campaigns:*)",
+      "Bash(python -m mos sources:*)",
+      "PowerShell(python -m mos schedule status:*)",
+      "PowerShell(python -m mos metrics-report:*)",
+      "PowerShell(python -m mos experiments:*)",
+      "PowerShell(python -m mos campaigns:*)",
+      "PowerShell(python -m mos sources:*)"
+    ],
+    "ask": [
+      "Bash(python -m mos execute:*)",
+      "PowerShell(python -m mos execute:*)",
+      "Bash(python tools/lock.py:*)",
+      "Edit(/config/**)",
+      "Edit(/mos/**)",
+      "Bash(*mos schedule on*)",
+      "PowerShell(*mos schedule on*)"
+    ],
+    "deny": [
+      "Bash(*mos approve*)",
+      "PowerShell(*mos approve*)",
+      "Bash(*mos owner-init*)",
+      "PowerShell(*mos owner-init*)",
+      "Bash(*upload_post.py*)",
+      "PowerShell(*upload_post.py*)",
+      "Read(~/.marketing-os-owner/**)",
+      "Edit(~/.marketing-os-owner/**)",
+      "Read(~/.marketing-os-profiles/**)",
+      "Edit(~/.marketing-os-profiles/**)",
+      "Read(./.env)",
+      "Edit(/runtime/**)",
+      "Edit(/vendor/**)",
+      "Edit(/workspaces/*/approvals/**)"
+    ]
+  }
+}

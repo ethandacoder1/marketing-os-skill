@@ -1,0 +1,21 @@
+{
+ "business_id": "hello",
+ "campaign_id": "hello-ad",
+ "engine": "html-motion",
+ "aspect": "9:16",
+ "duration_sec": 8,
+ "fps": 30,
+ "brand": "Moonrise Bakery",
+ "shots": [
+  {"start": 0, "end": 1.5, "type": "hook", "text": "6 A.M."},
+  {"start": 1.5, "end": 3, "type": "story", "text": "Dough goes in"},
+  {"start": 3, "end": 4.5, "type": "story", "text": "Bread comes out"},
+  {"start": 4.5, "end": 6, "type": "beat", "text": "Warm. Loud. Yours."},
+  {"start": 6, "end": 8, "type": "cta", "text": "Moonrise Bakery Open at six"}
+ ],
+ "caption": "Up before you are. An example ad for a bakery that does not exist.",
+ "alt_text": "A sun rises, a loaf goes into an oven and comes out, and the bakery's name lands.",
+ "cta_url": "",
+ "max_paid_usd": 0,
+ "publish": false
+}

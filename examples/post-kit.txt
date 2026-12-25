@@ -1,0 +1,134 @@
+POST KIT: Moonrise Bakery "6 A.M." ad
+Video: hello-ad-9x16.mp4 (8 seconds) for TikTok, Instagram and Shorts.
+This is an example for a bakery that does not exist. Copy the layout, never the words.
+
+Upload the original file to each app. Don't reuse a copy saved from another app, because watermarks limit reach.
+
+
+================================================
+TIKTOK
+================================================
+
+WHEN TO POST
+Saturday, 7 to 9 am your customers' time, while people are deciding on breakfast.
+
+COVER
+tiktok-cover.jpg
+
+--- CAPTION ---
+We're up before you are 🍞
+
+Dough goes in, bread comes out, doors open at six.
+
+Crust or crumb? Pick a side.
+
+#bakery #freshbread #sourdough #smallbusiness #breakfast
+
+--- PINNED COMMENT ---
+Crust or crumb? Wrong answers will be judged gently.
+
+--- PROFILE LINK ---
+https://moonrise.example/menu?utm_source=tiktok&utm_medium=bio&utm_campaign=six-am
+
+--- BIO LINE ---
+Warm bread from six. moonrise.example
+
+--- SETTINGS ---
+[ ] Cover: Upload tiktok-cover.jpg.
+[ ] Content disclosure: On, then "Your brand".
+[ ] Sound: Keep the original sound. The cuts are timed to this beat.
+[ ] Who can watch: Everyone. Comments, Duet and Stitch on.
+[ ] High-quality upload: On, under More options.
+
+
+================================================
+INSTAGRAM
+================================================
+
+WHEN TO POST
+Friday, around 6 pm, for weekend plans. Share it to your Story straight after.
+
+COVER
+instagram-cover.jpg
+
+--- CAPTION ---
+The best part of 6 a.m. is that somebody else set the alarm.
+
+Send this to whoever is buying breakfast.
+
+Menu at the link in our bio.
+
+#bakery #freshbread #weekendbreakfast #supportlocal #breadlover
+
+--- PINNED COMMENT ---
+Tell us what to bake on Sunday.
+
+--- BIO LINK ---
+https://moonrise.example/menu?utm_source=instagram&utm_medium=bio&utm_campaign=six-am
+
+--- STORY LINK STICKER ---
+https://moonrise.example/menu?utm_source=instagram&utm_medium=story&utm_campaign=six-am
+
+--- ALT TEXT ---
+A sun rises, a loaf goes into an oven and comes out, and the bakery's name lands.
+
+--- SETTINGS ---
+[ ] Cover: Upload instagram-cover.jpg. Check the crop on your profile grid.
+[ ] Paid partnership label: Off. This is your own product.
+[ ] Upload at highest quality: On, in Settings, Media quality.
+[ ] Story: Add a link sticker with the link above.
+
+
+================================================
+YOUTUBE SHORTS
+================================================
+
+WHEN TO POST
+Sunday, 4 to 7 pm.
+
+COVER
+youtube-cover.jpg
+
+--- TITLE ---
+What a bakery does before you wake up
+
+--- DESCRIPTION ---
+Dough in, bread out, doors open at six. Search moonrise.example, or tap our channel name for the menu.
+
+#bakery #bread #smallbusiness
+
+--- TAGS ---
+bakery, fresh bread, how bread is made, small bakery, morning routine, local bakery
+
+--- PINNED COMMENT ---
+Links don't work in Shorts, so tap our channel name for the menu. What should we film next?
+
+--- FIRST LINK ON YOUR CHANNEL ---
+https://moonrise.example/menu?utm_source=youtube&utm_medium=channel&utm_campaign=six-am
+
+--- SETTINGS ---
+[ ] Audience: Not made for kids.
+[ ] Category and language: People & Blogs. English for both title and video.
+[ ] Remix and comments: Both on.
+
+
+================================================
+AFTER YOU POST
+================================================
+
+Before: Put the links in your profiles and open each one once on your phone.
+First hour: Answer every comment with a question. Use the replies below.
+Next day: Give Claude each post's link with its views, shares, saves and average watch time, so the next video learns from this one.
+Three days on: Repost the weakest one with a different opening line.
+
+--- READY REPLIES ---
+Q: Are you open on Sundays?
+A: Yes, same time: six. (Check this is true before you use it.)
+
+Q: Do you deliver?
+A: Not yet. What part of town are you in?
+
+--- OTHER OPENING LINES TO TEST ---
+1. This is what 6 a.m. smells like.
+2. Your alarm hasn't gone off. Ours has.
+3. Watch a loaf happen in eight seconds.

@@ -128,10 +128,6 @@ python tools/mutate.py    switches each safeguard off in turn and expects a test
 python tools/compare.py   the skill against plain Claude on the same jobs, judged blind (uses your Claude plan)
 ```
 
-## The landing page
-
-`site/` is plain HTML, CSS and JavaScript with nothing to build. On [Netlify](https://www.netlify.com), import this repository and it publishes that folder by itself, or drag `site` onto the Netlify dashboard. The request box and the claim checker on the page use the same rules as the skill: `python tools/site.py` writes them to `site/data.js`.
-
 ## Credits
 
 Marketing OS stands on [marketingskills](https://github.com/coreyhaines31/marketingskills), [OpenMarketing](https://github.com/babakhalid/openmarketing), [demo-video](https://github.com/isaaclins/demo-video-skill) and [product-launch-motion](https://github.com/AbubakrChan/product-launch-motion). Versions and licenses are in [docs/AUDIT.md](docs/AUDIT.md).

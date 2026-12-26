@@ -138,21 +138,21 @@
   $('#press').addEventListener('click', e => { const s = $('.slip').getBoundingClientRect(); approve(s.left + s.width * (.4 + Math.random() * .3), s.top + 34 + Math.random() * 20) });
 
   // ---------- desks: the product's own routing rule ----------
-  const { routes, rules } = window.MOS, q = $('#q'), tiles = $('#tiles'), answer = $('#answer');
-  tiles.innerHTML = routes.map(() => '<li><i></i><span></span></li>').join('');
-  $$('li', tiles).forEach((li, i) => { li.lastChild.textContent = routes[i].desk; li.classList.toggle('off', !!routes[i].off) });
+  const { desks, routes, rules } = window.MOS, q = $('#q'), tiles = $('#tiles'), answer = $('#answer');
+  tiles.innerHTML = desks.map(() => '<li><i></i><span></span></li>').join('');
+  $$('li', tiles).forEach((li, i) => { li.lastChild.textContent = desks[i]; li.classList.toggle('off', routes.some(r => r.desk === i && r.off)) });
+  const fold = s => ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w).join(' ') + ' ';
   let aim = -1; const wire = $('#wire'), tip = { x: 60, y: 0, live: 0 };
   const route = () => {
-    const words = ' ' + q.value.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
-    const s = routes.map(r => r.keywords.reduce((n, k) => n + (words.includes(` ${k} `) ? k.length : 0), 0)), top = Math.max(...s);
-    aim = top ? s.indexOf(top) : -1;
-    $$('li', tiles).forEach((li, i) => { li.classList.toggle('on', i === aim); $('i', li).style.setProperty('--s', top ? s[i] / top : 0) });
+    const words = fold(q.value);
+    const s = routes.map(r => r.keywords.reduce((n, k) => n + (words.includes(fold(k)) ? k.length : 0), 0)), top = Math.max(...s), r = top ? routes[s.indexOf(top)] : null;
+    aim = r ? r.desk : -1;
+    $$('li', tiles).forEach((li, i) => { li.classList.toggle('on', i === aim); $('i', li).style.setProperty('--s', top ? Math.max(...s.filter((_, n) => routes[n].desk === i)) / top : 0) });
     answer.replaceChildren();
     const add = (tag, text) => { const e = tag ? document.createElement(tag) : document.createTextNode(text); if (tag) e.textContent = text; answer.append(e) };
     if (aim < 0) { add('', q.value.trim() ? 'No specialist fits that one, so it works it out from the general playbook.' : 'Type something and watch where it goes.'); return }
-    const r = routes[aim];
-    if (r.off) { add('b', r.desk); add('', ' is switched off. Ads spend money, so nothing happens there without you.'); return }
-    add('', 'Goes to '); add('b', r.desk); add('', '. It opens the '); add('code', r.skill); add('', ' playbook and leaves its work in '); add('code', r.output); add('', '.');
+    if (r.off) { add('b', desks[aim]); add('', ' is switched off. Ads spend money, so nothing happens there without you.'); return }
+    add('', 'Goes to '); add('b', desks[aim]); add('', '. It opens the '); add('code', r.skill); add('', ' playbook and leaves its work in '); add('code', r.output); add('', '.');
   };
   q.addEventListener('input', route); route();
   $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { q.value = b.textContent; route() } });
@@ -189,19 +189,19 @@
   const stretchAll = () => { for (const s of stretch) { const r = s.el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) continue; const k = calm ? 1 : clamp((innerHeight - r.top) / (innerHeight * .62)); s.el.style.setProperty('--w', mix(50, s.max, 1 - (1 - k) ** 3).toFixed(1)) } };
 
   // ---------- claims: the product's own patterns ----------
-  const claim = $('#claim'), mirror = $('#mirror'), verdict = $('#verdict'), notes = $('#notes'), num = new RegExp(rules.NUMERIC_CLAIM, 'gi'), over = new RegExp(rules.OVERCLAIM, 'gi'), label = new RegExp(rules.LABEL, 'i');
+  const claim = $('#claim'), mirror = $('#mirror'), verdict = $('#verdict'), notes = $('#notes'), tests = rules.map(r => ({ ...r, rx: new RegExp(r.rx, r.i ? 'gi' : 'g') })), label = new RegExp(window.MOS.label, 'i');
+  const say = { number: ' is a number with no evidence behind it.', crowd: ' says how many people, with nothing to show it.', speed: ' is a result nobody measured.', health: ' is a health claim with no source.', scarcity: ' is pressure. Is it true?', endorsement: ' speaks for someone else. Where did they say it?' };
   let last = '';
   const check = () => {
     const text = claim.value, hits = []; let base = 0;
     for (const line of text.split('\n')) {
-      if (!label.test(line)) for (const m of line.matchAll(num)) hits.push([base + m.index, m[0], 'num']);
-      for (const m of line.matchAll(over)) hits.push([base + m.index, m[0], 'over']);
+      for (const r of tests) if (!label.test(line) || r.kind === 'boast' || r.kind === 'promise') for (const m of line.matchAll(r.rx)) hits.push([base + m.index, m[0], r.kind]);
       base += line.length + 1;
     }
     hits.sort((a, b) => a[0] - b[0]); mirror.replaceChildren(); let i = 0;
-    for (const [s, w, k] of hits) { if (s < i) continue; mirror.append(text.slice(i, s)); const m = document.createElement('mark'); m.className = k; m.textContent = w; mirror.append(m); i = s + w.length }
+    for (const [s, w, k] of hits) { if (s < i) continue; mirror.append(text.slice(i, s)); const m = document.createElement('mark'); m.className = k in say ? 'num' : 'over'; m.textContent = w; mirror.append(m); i = s + w.length }
     mirror.append(text.slice(i) + '\u200b'); notes.replaceChildren();
-    for (const [, w, k] of hits) { const li = document.createElement('li'), qu = document.createElement('q'); qu.textContent = w; li.append(qu, k === 'num' ? ' is a number with no evidence behind it.' : ' is a boast or a promise nobody has proved.'); notes.append(li) }
+    for (const [s, w, k] of hits.filter((h, n) => !hits.slice(0, n).some(g => h[0] < g[0] + g[1].length))) { const li = document.createElement('li'), qu = document.createElement('q'); qu.textContent = w; li.append(qu, say[k] || ' is a boast or a promise nobody has proved.'); notes.append(li) }
     const state = !text.trim() ? '' : hits.length ? 'REFUSED' : 'NO FLAGS';
     if (state === 'NO FLAGS') { const li = document.createElement('li'); li.textContent = 'Nothing here trips the patterns. Next, the reviewer reads it, and then you do.'; notes.append(li) }
     if (state !== last) { verdict.textContent = state; verdict.className = 'mark2' + (hits.length ? '' : ' ok'); void verdict.offsetWidth; verdict.classList.add('pop'); last = state }
@@ -263,7 +263,7 @@
   resume.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down() } }); resume.addEventListener('keyup', up); resume.addEventListener('contextmenu', e => e.preventDefault());
 
   // ---------- install ----------
-  const tabs = $$('.tabs button'), pick = i => { tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 }); $('#cmds').setAttribute('aria-labelledby', tabs[i].id); $$('code[data-nix]').forEach(c => { c.dataset.win ??= c.textContent; c.textContent = i ? c.dataset.nix : c.dataset.win }) };
+  const tabs = $$('.tabs button'), pick = i => { tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 }); $('#cmds').setAttribute('aria-labelledby', tabs[i].id); $$('#cmds [data-nix]').forEach(c => { c.dataset.win ??= c.textContent; c.textContent = i ? c.dataset.nix : c.dataset.win }) };
   tabs.forEach((b, i) => { b.addEventListener('click', () => pick(i)); b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pick(1 - i); tabs[1 - i].focus() } }) });
   if (!/Win/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent)) pick(1);
   $$('.code button').forEach(b => b.addEventListener('click', async () => {

@@ -20,7 +20,17 @@
       "PowerShell(python -m mos metrics-report:*)",
       "PowerShell(python -m mos experiments:*)",
       "PowerShell(python -m mos campaigns:*)",
-      "PowerShell(python -m mos sources:*)"
+      "PowerShell(python -m mos sources:*)",
+      "Bash(python -m mos experts:*)",
+      "Bash(python -m mos check:*)",
+      "Bash(python -m mos claims:*)",
+      "Bash(python -m mos voice:*)",
+      "Bash(python -m mos posts-check:*)",
+      "PowerShell(python -m mos experts:*)",
+      "PowerShell(python -m mos check:*)",
+      "PowerShell(python -m mos claims:*)",
+      "PowerShell(python -m mos voice:*)",
+      "PowerShell(python -m mos posts-check:*)"
     ],
     "ask": [
       "Bash(python -m mos execute:*)",
@@ -45,7 +55,25 @@
       "Read(./.env)",
       "Edit(/runtime/**)",
       "Edit(/vendor/**)",
-      "Edit(/workspaces/*/approvals/**)"
+      "Edit(/workspaces/*/approvals/**)",
+      "mcp__buffer__edit_post",
+      "mcp__buffer__delete_post",
+      "mcp__claude_ai_Buffer__edit_post",
+      "mcp__claude_ai_Buffer__delete_post"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Bb]uffer.*|mcp__.*__(create[-_]post|edit[-_]post|delete[-_]post|list[-_]channels)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR}/mos.sh\" guard",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

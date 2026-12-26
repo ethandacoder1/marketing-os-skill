@@ -1,0 +1,26 @@
+{
+  "name": "marketing-os",
+  "version": "1.1.0",
+  "description": "Marketing for anything you're building: posts, videos, audits, reports. Every claim needs proof, and nothing goes out until you sign it.",
+  "author": {
+    "name": "ethandacoder1",
+    "url": "https://github.com/ethandacoder1"
+  },
+  "homepage": "https://marketingosskill.netlify.app/",
+  "repository": "https://github.com/ethandacoder1/marketing-os-skill",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "social media",
+    "seo",
+    "content",
+    "video"
+  ],
+  "skills": [
+    "./plugin/"
+  ],
+  "agents": [
+    "./.claude/agents/mos-qa.md",
+    "./.claude/agents/mos-researcher.md"
+  ]
+}

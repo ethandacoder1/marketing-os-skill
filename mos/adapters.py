@@ -18,7 +18,7 @@ class MockSocial:
     capabilities = {"social.publish", "outreach.email"}
 
     def __init__(self, ctx):
-        self.outbox = ctx.root / "runtime" / "mock_outbox.jsonl"
+        self.outbox = ctx.data / "runtime" / "mock_outbox.jsonl"
 
     def _sent(self) -> list[dict]:
         return [json.loads(x) for x in self.outbox.read_text(encoding="utf-8").splitlines()] if self.outbox.exists() else []
@@ -98,13 +98,25 @@ class Buffer:
         return p.get("id") == receipt_id and p.get("status") not in (None, "error")
 
 
-ADAPTERS = [MockSocial]
+class BufferDraft:
+    """Nothing here talks to Buffer. An approved draft is handed to Claude, whose own Buffer connection saves it; mos/guard.py checks that call."""
+    provider = "buffer"
+    capabilities = {"buffer.draft"}
+
+    def __init__(self, ctx):
+        pass
+
+    def health(self) -> str:
+        return "handed over, never sent from here"
+
+
+ADAPTERS = [MockSocial, BufferDraft]
 
 # What each source is today, and what to do without it. Nothing is claimed as connected.
 INVENTORY = [
-    ("google-search-console", "read", "Chrome read or CSV export"), ("ga4", "read", "Chrome read or CSV export"),
+    ("google-search-console", "read", "Your own connector, Chrome read or CSV export"), ("ga4", "read", "Google's Analytics connector, Chrome read or CSV export"),
     ("posthog", "read", "Chrome read or CSV export"), ("bing-webmaster", "read", "Chrome read or CSV export"),
-    ("pagespeed", "read", "Local Lighthouse"), ("buffer", "write", "Manual posting package (`kit`); request builder tested against a fake"),
+    ("pagespeed", "read", "Local Lighthouse"), ("buffer", "write", "Signed drafts through your own Buffer connector, or the manual kit"),
     ("postiz", "write", "Not adopted (AGPL, hosting)"), ("github", "write", "Local branch and diff"),
     ("tiktok/meta/youtube/linkedin", "write", "Manual posting package; native export"),
     ("reddit", "read", "Authorized sources only"), ("email/crm", "write", "Draft for manual send"),

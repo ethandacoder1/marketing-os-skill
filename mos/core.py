@@ -33,6 +33,20 @@ def find_root() -> Path:
     return root
 
 
+def find_data(root: Path) -> Path:
+    """Where projects and the database live. Beside the code, unless a one-line `.data-folder` file says otherwise.
+    A plugin's own folder is replaced at every update, so there they go in the home folder."""
+    if os.environ.get("MOS_DATA"):
+        return Path(os.environ["MOS_DATA"]).resolve()
+    f = root / ".data-folder"
+    if f.is_file():
+        p = Path(f.read_text(encoding="utf-8").strip()).expanduser()
+        if not p.is_absolute() or not p.is_dir():
+            raise MosError(f"the folder named in .data-folder is missing: {p}")
+        return p.resolve()
+    return Path.home() / ".marketing-os" if "plugins" in root.parts and {"cache", "marketplaces"} & set(root.parts) else root
+
+
 def longpath(p: Path) -> str:
     """Windows' 260-character limit breaks deep vendor paths; the \\\\?\\ prefix lifts it."""
     s = os.path.abspath(p)
@@ -87,11 +101,12 @@ def check_slug(s: str) -> str:
 class Ctx:
     """Everything hangs off one project root; tests use a temporary root."""
 
-    def __init__(self, root: Path | None = None):
+    def __init__(self, root: Path | None = None, data: Path | None = None):
         self.root = (root or find_root()).resolve()
+        self.data = (data or (self.root if root else find_data(self.root))).resolve()
         self.policy = tomllib.loads((self.root / "config" / "policy.toml").read_text(encoding="utf-8"))
         from . import db
-        self.db = db.connect(self.root / "runtime" / "marketing_os.db")
+        self.db = db.connect(self.data / "runtime" / "marketing_os.db")
 
     def close(self):
         self.db.close()
@@ -101,7 +116,7 @@ class Ctx:
 
     def ws(self, bid: str, *parts: str) -> Path:
         """A path inside one business workspace. Traversal and links out are refused."""
-        base = (self.root / "workspaces" / check_slug(bid)).resolve()
+        base = (self.data / "workspaces" / check_slug(bid)).resolve()
         # Windows spellings are read the same way on every system, so a refusal does not depend on where this runs.
         p = base.joinpath(*(str(x).replace("\\", "/") for x in parts)).resolve()
         if os.name != "nt" and any(PureWindowsPath(x).drive for x in parts):

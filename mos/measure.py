@@ -13,7 +13,7 @@ from .core import MosError, iso, now, parse_time, sha_file
 from .db import tx
 
 # Only these can be added up. A rate, an average or a count of people cannot.
-ADDITIVE = {"clicks", "impressions", "events", "signups", "sign_ups", "orders", "revenue", "views", "downloads", "bookings"}
+ADDITIVE = {"clicks", "impressions", "events", "signups", "sign_ups", "orders", "revenue", "views", "downloads", "bookings", "event_count", "key_events", "sessions", "screen_page_views", "purchase_revenue", "total_revenue"}
 LOWER_IS_BETTER = {"position", "average_position", "bounce_rate"}
 MAX_ROWS = 25_000
 
@@ -33,6 +33,34 @@ def _number(s) -> float | None:
     return float(t.rstrip("%").strip()) if re.fullmatch(r"-?\d+(\.\d+)?\s*%?", t) and (pct or t) else None
 
 
+def _api_table(d: dict) -> list[tuple[str, str, str, float]] | None:
+    """The answers of Google's own tools as rows: an Analytics report, or a Search Console query. None when it is neither."""
+    rows, pick = d.get("rows"), lambda o, *names: next((o[n] for n in names if n in o), [])
+    if not isinstance(rows, list):
+        return None
+    if len(rows) > MAX_ROWS:
+        raise MosError(f"{len(rows)} rows; ask for a shorter range")
+    out, seen = [], set()
+    if pick(d, "metric_headers", "metricHeaders"):
+        dims, mets = ([h["name"] for h in pick(d, a, b)] for a, b in (("dimension_headers", "dimensionHeaders"), ("metric_headers", "metricHeaders")))
+        table = [([v.get("value", "") for v in pick(r, "dimension_values", "dimensionValues")], dict(zip(mets, [v.get("value") for v in pick(r, "metric_values", "metricValues")]))) for r in rows]
+    elif all(isinstance(r, dict) and ("keys" in r or len(rows) == 1) for r in rows):
+        table = [([str(k) for k in r.get("keys", [])], {k: v for k, v in r.items() if k != "keys"}) for r in rows]
+        kind = lambda s: "page" if s.startswith("http") else "date" if re.fullmatch(r"\d{4}-\d\d-\d\d", s) else "device" if s in ("MOBILE", "DESKTOP", "TABLET") else "query"
+        dims = [kind(k) for k in (table[0][0] if table else [])]
+    else:
+        return None
+    for keys, values in table:
+        item = " | ".join(keys) or "total"
+        if item in seen:
+            raise MosError(f"two rows for {item!r}; ask for one row per item")
+        seen.add(item)
+        out += [(_slug("_".join(dims)) or "total", item, _slug(re.sub(r"(?<=[a-z])(?=[A-Z])", "_", k)), _number(v)) for k, v in values.items() if _number(v) is not None]
+    if not out:
+        raise MosError("the report has no numbers in it")
+    return out
+
+
 def parse(data: bytes, ext: str) -> list[tuple[str, str, str, float]]:
     """-> [(dimension, key, metric, value)] from a CSV export, or from JSON readings such as {"signups": 31}."""
     try:
@@ -44,6 +72,9 @@ def parse(data: bytes, ext: str) -> list[tuple[str, str, str, float]]:
             d = json.loads(text)
         except json.JSONDecodeError as e:
             raise MosError(f"bad JSON: {e}") from None
+        table = _api_table(d) if isinstance(d, dict) else None
+        if table:
+            return table
         if not isinstance(d, dict) or not d or any(_number(v) is None for v in d.values()):
             raise MosError('a JSON reading looks like {"signups": 31}; leave out anything the page did not show')
         return [("total", "total", _slug(k), _number(v)) for k, v in d.items()]

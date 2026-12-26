@@ -1,6 +1,6 @@
 # Integrations and the access ladder
 
-1. Authorized API or scoped MCP, read-only for analytics. None is connected yet (`python -m mos integrations`).
+1. Authorized API or scoped MCP, read-only for analytics. The owner connects it: connections.md.
 2. Claude in Chrome, reading approved dashboards in the owner's signed-in browser.
 3. A CSV or screenshot the owner exports.
 
@@ -20,8 +20,8 @@ If none works: `blocked`, plus a short manual task for the owner. Never invent t
 If Chrome is not connected, record the task as blocked with reason `blocked_browser`. The scheduled run never opens it.
 
 ## Posting
-Posting is by hand, from the kit. A Buffer adapter exists (`buffer-preview` shows the request) but is not registered and has no connection: a program
-running as the owner's own user account could forge an approval, so a live credential waits for isolation (SECURITY.md).
+By hand from the kit, or as signed drafts in the owner's own Buffer (connections.md). This program holds no posting credential: something running as
+the owner's own user account could forge an approval, so nothing here can publish (SECURITY.md).
 
 ## Adding an adapter
 Implement capabilities, read, execute_approved, verify and health in `mos/adapters.py`. Read-only adapters omit the write methods.

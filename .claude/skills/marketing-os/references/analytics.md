@@ -2,6 +2,7 @@
 
 **Getting numbers in** (read-only; the access ladder is in integrations.md):
 - An export: `metrics-import <id> <file.csv> --source gsc --property <property> --start 2026-12-01 --end 2026-12-07 --note "Performance > Queries, web, all countries"`
+- Google Analytics through its connector, or a Search Console answer as .json: connections.md. The raw answer imports as it is.
 - A page read in the owner's browser: write exactly what it showed to a JSON file such as `{"signups": 31, "visitors": 535}` and import it the same way.
   Leave out anything the page did not show. Use one note text per report, word for word, so periods can be compared.
 - The property must be in the project's `allowed_accounts` (`"<source>:<property>"` or `"browser:<property>"`). Another project's account is refused.

@@ -11,7 +11,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import adapters, approvals, audit, fetch, kill, registry, workspace
+from . import adapters, approvals, audit, fetch, kill, registry, voice, workspace
+from . import claims as proof
 from .core import MosError, iso, sha_file
 from .db import tx
 
@@ -99,18 +100,15 @@ def spec(ctx, bid: str, campaign: str) -> dict:
 
 def claims(ctx, bid: str, s: dict) -> list[str]:
     """Every word a viewer reads or hears goes through the same claim rules as any other draft."""
-    known = {e["id"]: e["state"] for e in workspace.evidence_state(ctx, bid)}
+    known = proof.known(ctx, bid)
     lines = [(x.get("text", ""), x.get("evidence", [])) for x in s["shots"]] + [(s["caption"], s.get("caption_evidence", [])), (s["alt_text"], [])]
     lines += [(x.get("kicker", ""), x.get("evidence", [])) for x in s["shots"]] + [(s.get("brand", ""), [])]
     for x in s.get("audio", {}).get("lines", []):  # "say" is what the voice really speaks, so it is checked too
         lines += [(x["text"], x.get("evidence", [])), (x.get("say", ""), x.get("evidence", []))]
     out = []
     for text, ev in lines:
-        refs = " ".join(f"(ev:{e})" for e in ev)
-        out += [f"{x} in {text[:50]!r}" for x in workspace.check_text(" ".join(text.split()) + " " + refs, known)]
-        if re.search(r"\[(hypothesis|estimated|proposal|owner|gap|budget)\]", text, re.I):
-            out.append(f"draft label in published text {text[:50]!r}")  # a label must not smuggle a claim past the check
-    return out
+        out += [f"{x} in {text[:50]!r}" for x in proof.check_text(" ".join(text.split()), known, public=True, evidence=ev)]
+    return out + voice.problems(ctx, bid, "\n".join(t for t, _ in lines))
 
 
 # ---------- signed-in capture of the owner's real app ----------
@@ -232,8 +230,8 @@ def covers(ctx, bid: str, campaign: str) -> dict:
     registry.check(ctx, "demo-video")
     demo = registry.location(ctx, ctx.config("registry.json")["skills"]["demo-video"])
     text = json.loads(run([tool("node"), str(ctx.root / "mos" / "render" / "stills.mjs"), str(demo), str(d)], d, 120).strip().splitlines()[-1])
-    known = {e["id"]: e["state"] for e in workspace.evidence_state(ctx, bid)}
-    bad = [f"{k}: {x}" for k, t in text.items() for x in workspace.check_text(t, known)]
+    known = proof.known(ctx, bid)
+    bad = [f"{k}: {x}" for k, t in text.items() for x in proof.check_text(t, known, public=True) + voice.problems(ctx, bid, t)]
     if bad:
         for k in text:
             (d / "post" / f"{k}.jpg").unlink(missing_ok=True)

@@ -1,15 +1,16 @@
 {
- "audited": "2026-11-30",
+ "audited": "2026-12-26",
  "skills": {
   "ab-testing": {
    "path": "vendor/marketingskills/skills/ab-testing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.7",
+   "version": "2.0.9",
    "status": "adopted",
-   "tree_hash": "sha256:6c354e17686a94858b9fa80d52826301c7f480f8f8503d3091bf2534fac46805",
+   "tree_hash": "sha256:61964c02dd4da5246c52ecb434d93c29406d703a63623eea1072b6e1eb5809bf",
    "reason": "",
+   "when": "plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -22,12 +23,13 @@
   "ad-creative": {
    "path": "vendor/marketingskills/skills/ad-creative",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.13.5",
+   "version": "2.13.7",
    "status": "optional",
-   "tree_hash": "sha256:f72294f30c76142a52b812af7db05d9c9939b50dd15e479aacc87d4db0bc8615",
+   "tree_hash": "sha256:47e1c8be31b6ab9df5fc16e66ee25983a17579cb8637ad92e46800a395493ac4",
    "reason": "paid acquisition is off by default",
+   "when": "write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -40,12 +42,13 @@
   "ads": {
    "path": "vendor/marketingskills/skills/ads",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.7.9",
+   "version": "2.8.3",
    "status": "optional",
-   "tree_hash": "sha256:f0ca0a49f8c2f1ce6d70c0286dfc996b37138bdc8a4d6f42a780290b48e866c9",
+   "tree_hash": "sha256:a453a02df729d8a06d98e66b122c8b0cdb1ad4c820998b9ea436c7a0106f750d",
    "reason": "paid acquisition is off by default",
+   "when": "plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -58,12 +61,13 @@
   "ai-seo": {
    "path": "vendor/marketingskills/skills/ai-seo",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.12.7",
+   "version": "2.14.2",
    "status": "adopted",
-   "tree_hash": "sha256:03424ca1b7767b22013cbd17a0e675746fb3899154e95ffb9c288ec841d990a9",
+   "tree_hash": "sha256:4f92c1d25e0da32992a369a049d85a680e6743c7d6a209b012649f676e1a44a5",
    "reason": "",
+   "when": "get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -76,12 +80,13 @@
   "analytics": {
    "path": "vendor/marketingskills/skills/analytics",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.7",
+   "version": "2.3.2",
    "status": "adopted",
-   "tree_hash": "sha256:0b6c9a111cdf21f237b9161efa1fe89277a8dd886ab90fb61db392406337591b",
+   "tree_hash": "sha256:7d2e301ea34d8074fbd40caac48c2351193ed9d98f1b830df222bf8e623e92e7",
    "reason": "",
+   "when": "set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -94,12 +99,13 @@
   "aso": {
    "path": "vendor/marketingskills/skills/aso",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.1.0",
+   "version": "2.1.2",
    "status": "adopted",
-   "tree_hash": "sha256:8ab7ea2d37a25190d102df074139cb6970186f07bb2244c1a4e3209c3d2c2db0",
+   "tree_hash": "sha256:1f373a6ff0a375df08edf3fc7b81d477ad2f59deb7c626084096184cb6a60c81",
    "reason": "",
+   "when": "audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -112,12 +118,13 @@
   "attribution": {
    "path": "vendor/marketingskills/skills/attribution",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.1.10",
+   "version": "1.2.1",
    "status": "adopted",
-   "tree_hash": "sha256:17d9e3c114c70f43e3ee15d76c9a556cd727599597dc5971dff8952a6c6f2679",
+   "tree_hash": "sha256:78175fd7f3b1ee0662142d5cc9b22f0cdcfb26749ffd66a196f824ab3a0f7c19",
    "reason": "",
+   "when": "work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, s",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -130,12 +137,13 @@
   "churn-prevention": {
    "path": "vendor/marketingskills/skills/churn-prevention",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.7",
+   "version": "2.0.9",
    "status": "adopted",
-   "tree_hash": "sha256:5436dec368aed4f3efc16246d1f9d86bd21356f88b930bcc065123e71da6bc83",
+   "tree_hash": "sha256:6b6e58da7ae8f4adcd8c28f5fd1c8727cdff42ca904041618f4cf04a875056f8",
    "reason": "",
+   "when": "reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, save offers, dunning and failed-payment recovery",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -148,12 +156,13 @@
   "co-marketing": {
    "path": "vendor/marketingskills/skills/co-marketing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.7",
    "status": "adopted",
-   "tree_hash": "sha256:878be7cf9b43354bdb1376ac202cf49a9faa60cb21f1c7478e533f83eab28d37",
+   "tree_hash": "sha256:f0637318101f043ed8920fa509e4f17ae64ba550fcf8ee8953ad2ad04ab694b4",
    "reason": "",
+   "when": "co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch matters, or how to split work and leads: integration partners, cross-promotion, co-branded content, joint webinars",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -166,12 +175,13 @@
   "cold-email": {
    "path": "vendor/marketingskills/skills/cold-email",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.7",
+   "version": "2.4.0",
    "status": "adopted",
-   "tree_hash": "sha256:c093b146ccaef173491905a1df15acf6aebe6467de93eeb51a680f62fd412ee4",
+   "tree_hash": "sha256:557a551031c6b0d88a786982c26e9cfbdccb50d46331475e2e96419beaaa3bbb",
    "reason": "",
+   "when": "write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -184,12 +194,13 @@
   "community-marketing": {
    "path": "vendor/marketingskills/skills/community-marketing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.5",
    "status": "adopted",
-   "tree_hash": "sha256:0982c691c11fe506e50d0eee1490a2466062b05a49f246d52d4c5d6b9c758cb7",
+   "tree_hash": "sha256:56d9e099e39d86c1fc39edea6bbce53f58271138b04c37fe5f4c66e4962ab3dc",
    "reason": "",
+   "when": "build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay quiet: Discord, Slack, forums, participation, community-led growth, advocates",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -202,12 +213,13 @@
   "competitor-profiling": {
    "path": "vendor/marketingskills/skills/competitor-profiling",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.1.9",
    "status": "adopted",
-   "tree_hash": "sha256:4296671be3e7a2119c88725285317a858ec53f6aff4942d9725360ead43d9b01",
+   "tree_hash": "sha256:9d9d7a600ef85862f6a3d7d9131e42a43aca9b468eeb79c788a4dbffc0ea3389",
    "reason": "",
+   "when": "research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusion about them is fair: positioning, pricing, features, reviews, SEO, observed facts kept apart from inference",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -220,12 +232,13 @@
   "competitors": {
    "path": "vendor/marketingskills/skills/competitors",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.3.3",
+   "version": "2.3.4",
    "status": "adopted",
-   "tree_hash": "sha256:7860b300784356d05ac801335bbb056a4782efe611d2e5421b8b2c9a865aca51",
+   "tree_hash": "sha256:d02f42d4869a38784f6e28fef8243d266b77c139d5e4f391b94fb2c5f000df85",
    "reason": "",
+   "when": "create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a public page may say about a competitor: page formats, fair claims, and outdated pages",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -238,12 +251,13 @@
   "content-strategy": {
    "path": "vendor/marketingskills/skills/content-strategy",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.1.8",
+   "version": "2.1.9",
    "status": "adopted",
-   "tree_hash": "sha256:bbaf37f0c30a1f21dd6b954d590c0dc131c958d0c845c6b958390b6a6db09746",
+   "tree_hash": "sha256:b576e9ef1261ff2c27c37079d3242ad3d4b33b6bbdd4a4cd24379d50adaca6cc",
    "reason": "",
+   "when": "plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -256,12 +270,13 @@
   "conversion-tracking": {
    "path": "vendor/marketingskills/skills/conversion-tracking",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.0.6",
+   "version": "1.1.0",
    "status": "adopted",
-   "tree_hash": "sha256:70465739580c6e56ed23e16fef18f5df39b05da6ea9507895690dca964c15e2f",
+   "tree_hash": "sha256:41e4d6ebc167c73c3b69399b1330dba3438b99e9d4654a4d9796c64985f7b6a8",
    "reason": "",
+   "when": "set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixels, CAPI, Enhanced Conversions, offline imports",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -274,12 +289,13 @@
   "copy-editing": {
    "path": "vendor/marketingskills/skills/copy-editing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.4",
+   "version": "2.2.5",
    "status": "adopted",
-   "tree_hash": "sha256:bb306d48c56942e1014d9a6586b11dd5c85a9727e2ae0d823958b383090a120b",
+   "tree_hash": "sha256:4887a81d3ebfa9ad2e26d5abc46b4237f265e022dfebf0e8817cb67a68ee06a7",
    "reason": "",
+   "when": "edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -292,12 +308,13 @@
   "copywriting": {
    "path": "vendor/marketingskills/skills/copywriting",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.3.6",
+   "version": "2.4.1",
    "status": "adopted",
-   "tree_hash": "sha256:8880285da84c5aabd946598e1e2fbc0e04d1440325ea34b22ec5f78c7f1cd871",
+   "tree_hash": "sha256:d065e7df52602c17c6cd4d603d39b7163eb5c4bf5b256fb794a952343f744be7",
    "reason": "",
+   "when": "write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -310,12 +327,13 @@
   "cro": {
    "path": "vendor/marketingskills/skills/cro",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.6",
+   "version": "2.2.1",
    "status": "adopted",
-   "tree_hash": "sha256:ce833c095af4483b9fc17ff4d57cd147babe8f7859015e3727043c9c6c7c3d16",
+   "tree_hash": "sha256:98f8571ede50471f834415b1752de54c2bd8a6103b078f38904604c6cd7212ce",
    "reason": "",
+   "when": "more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -328,12 +346,13 @@
   "customer-research": {
    "path": "vendor/marketingskills/skills/customer-research",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.9",
    "status": "adopted",
-   "tree_hash": "sha256:ce6f4a40957f682f158dfdd5b743df2526686c17985569c9ea78afd0bb6d9f93",
+   "tree_hash": "sha256:7e01e2b51732c913b935c2523d384f08edfa34125cae52748ab0a9420c17ccf7",
    "reason": "",
+   "when": "run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next: interviews, surveys, voice of customer, personas, JTBD, mining Reddit and reviews",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -346,12 +365,13 @@
   "directory-submissions": {
    "path": "vendor/marketingskills/skills/directory-submissions",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.1",
+   "version": "2.2.3",
    "status": "adopted",
-   "tree_hash": "sha256:2c5a48b156bc7476175715c69a43ebb9c95443718f75812df74cfb07baf48fda",
+   "tree_hash": "sha256:5a2b78217e9d44c93adad05bd416ff4e41ca87669f09ab2ece596ff9cd1fe047",
    "reason": "",
+   "when": "list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are worth it or whether listings are working: Product Hunt, G2, Capterra, AlternativeTo, MCP registries, awesome lists, and a submission tracker",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -364,12 +384,13 @@
   "emails": {
    "path": "vendor/marketingskills/skills/emails",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.1.9",
+   "version": "2.2.4",
    "status": "adopted",
-   "tree_hash": "sha256:8ada6470c51acde04e98ecf06b0b5f673cb5f8b276ad78b8188ec40c604a0c50",
+   "tree_hash": "sha256:e5384c7f68d33a418b0b764b6f5bf41edebf3fb6a7abc50596a75b74f50962a9",
    "reason": "",
+   "when": "create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -382,12 +403,13 @@
   "events": {
    "path": "vendor/marketingskills/skills/events",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.0.3",
+   "version": "1.0.6",
    "status": "adopted",
-   "tree_hash": "sha256:9ea231f9128121173d81e0f0175c0b4e29caa0f4ca55880a12dcc3d685377549",
+   "tree_hash": "sha256:0e14251dafe4ebb7745ea9d28edfd2723f282bcd7dbab43d098460b81f7770ed",
    "reason": "",
+   "when": "plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conferences, booths, meetups, show-up rates, and follow-up into pipeline",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -400,12 +422,13 @@
   "free-tools": {
    "path": "vendor/marketingskills/skills/free-tools",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.6",
    "status": "adopted",
-   "tree_hash": "sha256:ee426c9fbc03da17482f1079598b01506b49c983a9d436560cfe1f44c98898a7",
+   "tree_hash": "sha256:e275c6736f0d83e5947408bae305aac65b6b9653a94e5d8366f1b00d2256a03c",
    "reason": "",
+   "when": "plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calculators, graders, generators, and other interactive tools for leads, SEO, and links",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -418,12 +441,13 @@
   "image": {
    "path": "vendor/marketingskills/skills/image",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.8",
+   "version": "2.1.0",
    "status": "adopted",
-   "tree_hash": "sha256:cdff2ddaba21d5539265ec0dbef7d8ed2951d0296d42a1b5b9294163566e687b",
+   "tree_hash": "sha256:1edeb67374774ef27827f71a46b6227b54cf49ea58493507029578a62fed81aa",
    "reason": "",
+   "when": "create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -436,12 +460,13 @@
   "influencer-marketing": {
    "path": "vendor/marketingskills/skills/influencer-marketing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "1.4.4",
    "status": "adopted",
-   "tree_hash": "sha256:358f20caa933533bca08652b3aded121d72ed0b69328c0305e4664bc40b8e355",
+   "tree_hash": "sha256:057a5668dc94c9ca5cd108f7e1f1c2763406fc6d3ef332c47c6972863e069089",
    "reason": "",
+   "when": "creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay, which rights to buy, or whether a sponsorship worked: vetting, contracts, briefs, UGC, newsletter and podcast sponsorships, FTC disclosure",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -454,12 +479,13 @@
   "launch": {
    "path": "vendor/marketingskills/skills/launch",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.4",
+   "version": "2.3.0",
    "status": "adopted",
-   "tree_hash": "sha256:d4fdfdf0752c89b95e3f2b7baad9135464b9ddc165fc7ec93dce9704e7f4d31d",
+   "tree_hash": "sha256:0b7f8936493cc93e2076421f6acd362c19bbf0a0af743470f5e721ddceaa703c",
    "reason": "",
+   "when": "plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -472,12 +498,13 @@
   "lead-magnets": {
    "path": "vendor/marketingskills/skills/lead-magnets",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.1.5",
    "status": "adopted",
-   "tree_hash": "sha256:1c26926bd8823acdbed5683bf45b5d69acaf97185ef14e8914f56ed9bd88e578",
+   "tree_hash": "sha256:d8e4c5cf250741fc4f84934e37498a28dd1c208cd1f837c3ddcc16d6ccdd9324",
    "reason": "",
+   "when": "plan or improve a lead magnet, or asks what to give away for emails or how much to ask in return (gating, form fields): checklists, templates, ebooks, gated guides, content upgrades",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -490,12 +517,13 @@
   "link-building": {
    "path": "vendor/marketingskills/skills/link-building",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "1.1.0",
    "status": "adopted",
-   "tree_hash": "sha256:3b1f45fd656ad876e8d201e58ba1a459fe12f4b0b4a513b102f600cabba6a4ae",
+   "tree_hash": "sha256:3b9468dc73cbb1b0c9483901d19303d7c1ef316c08e85d60b726f30ec28979bd",
    "reason": "",
+   "when": "backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link, whether a link tactic is safe, or where to buy placements: link gaps, unlinked mentions, broken links, guest posts, link marketplaces",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -508,12 +536,13 @@
   "marketing-council": {
    "path": "vendor/marketingskills/skills/marketing-council",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "1.0.3",
    "status": "adopted",
-   "tree_hash": "sha256:564276cb12f993ceb10ff040cf4dba7f41db0489c6137dd92d98b2ecceaee382",
+   "tree_hash": "sha256:71c048590d8e362583a2846201f2e3c42b5cdafa7348ec62b4c8e922747a85ae",
    "reason": "",
+   "when": "several expert takes on a marketing decision, or asks what a famous marketer would say about it: a simulated board (Seth Godin, David Ogilvy, April Dunford, Byron Sharp, and more), each grounded in their documented frameworks, where they di",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -526,12 +555,13 @@
   "marketing-ideas": {
    "path": "vendor/marketingskills/skills/marketing-ideas",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.5",
    "status": "adopted",
-   "tree_hash": "sha256:1cda6c1d0359191cf7b66a68964a9572d63495a05fd1654afd246c42bedd734a",
+   "tree_hash": "sha256:a816710a7258bec9967dd8de42dc2a6c51b22a42daecd98853bd7d15486aa969",
    "reason": "",
+   "when": "marketing ideas or growth tactics for a software product, or asks what to try to get attention or the next customers with little time or budget, or after the obvious channels",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -544,12 +574,13 @@
   "marketing-loops": {
    "path": "vendor/marketingskills/skills/marketing-loops",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "1.9.1",
    "status": "adopted",
-   "tree_hash": "sha256:8767e9ac4204d44cca92209bfd62c22cf849ef00fb545708e0a3728d4114c6ff",
+   "tree_hash": "sha256:2974cc968afdad4605fdf414e0c4e9963c23fea35339d318b0a6b51aee071b33",
    "reason": "",
+   "when": "a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly or daily automated check should do, remember, and when it should stop: SEO and ads checks, churn watches, outbound triage",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -562,12 +593,13 @@
   "marketing-plan": {
    "path": "vendor/marketingskills/skills/marketing-plan",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.2.6",
+   "version": "1.2.8",
    "status": "adopted",
-   "tree_hash": "sha256:3ef8ed9692738d40bdd84b14399f46a31319d781eeabf935df0e2a145faa998d",
+   "tree_hash": "sha256:ee1f82f7bc6b925b02204c06b242c546eb1e020481c24cb70a7d839de2bc64b0",
    "reason": "",
+   "when": "a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or prioritize several initiatives with a fixed team and budget: channels, budget, team, goals across AARRR, market sizing",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -580,12 +612,13 @@
   "marketing-psychology": {
    "path": "vendor/marketingskills/skills/marketing-psychology",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.3",
    "status": "adopted",
-   "tree_hash": "sha256:438de31dcba4c75969b3c7708e0b780834b6612c41e37d22cc13920faddfffbe",
+   "tree_hash": "sha256:f3dc305d7bfd18ba6be8226480462cf0ff6092596fafb786fcb49ead1d3390c7",
    "reason": "",
+   "when": "apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tactic is honest: biases, mental models, anchoring, social proof, scarcity, loss aversion, framing",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -598,12 +631,13 @@
   "offers": {
    "path": "vendor/marketingskills/skills/offers",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "1.0.6",
    "status": "adopted",
-   "tree_hash": "sha256:17f9c9479a718a273c7a918528df6ba3089d11b75ee68f8ee0ccd56eda8b03e2",
+   "tree_hash": "sha256:beb99c913b95a49f089084da48455a3c0dfd6f289948ca93f9fd5f5ebd83c519",
    "reason": "",
+   "when": "design or improve the offer itself, or asks why it isn't selling or how to add urgency honestly: value stacking, bonuses, guarantees, scarcity, payment plans, upsells",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -616,12 +650,13 @@
   "onboarding": {
    "path": "vendor/marketingskills/skills/onboarding",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.5",
+   "version": "2.0.8",
    "status": "adopted",
-   "tree_hash": "sha256:c7674a3feb58bb6f59428e3a4e629889e09b06fc1229ffa0bc9956e15338d1d5",
+   "tree_hash": "sha256:848872b3303d366f13744ed275fa9939baa5b86a15efe26ce8794732bcee6034",
    "reason": "",
+   "when": "better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -634,12 +669,13 @@
   "paywalls": {
    "path": "vendor/marketingskills/skills/paywalls",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.1.5",
    "status": "adopted",
-   "tree_hash": "sha256:16b13459c5c6cadb972862e97e8864eb7c33ea8eb0a531e989545e502c4ed968",
+   "tree_hash": "sha256:fcc5b50caa05596fb94bd80e4433e3a28462069f3e3a36867c799ba833f565cf",
    "reason": "",
+   "when": "create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free users to pay (after they've seen value): upgrade screens, upsell modals, feature gates, limit-reached and trial-expired screens, mobile subscription",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -652,12 +688,13 @@
   "popups": {
    "path": "vendor/marketingskills/skills/popups",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.4",
    "status": "adopted",
-   "tree_hash": "sha256:c8980237510234b841d29e909632b027e0b5aaf3d133a46714947f9db1d5cc76",
+   "tree_hash": "sha256:a3fe2bdcf5eec4edb1bcf95122f7dabcad14089f67205e279f3ff694dd265fd3",
    "reason": "",
+   "when": "create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will help or annoy and when to show it: exit intent, email capture, scroll and time triggers, announcements",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -670,12 +707,13 @@
   "pricing": {
    "path": "vendor/marketingskills/skills/pricing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.1.7",
+   "version": "2.1.8",
    "status": "adopted",
-   "tree_hash": "sha256:2def773fcc9a92bea1d2f26e80ee682eeda61cd3455fcd413ee97130db8bb0de",
+   "tree_hash": "sha256:53239199f1ea84682d89f6a027b75dd02e76fc35e4cdc9d5f2b0a68bcd406ffc",
    "reason": "",
+   "when": "set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -688,12 +726,13 @@
   "product-marketing": {
    "path": "vendor/marketingskills/skills/product-marketing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.3",
+   "version": "2.4.0",
    "status": "adopted",
-   "tree_hash": "sha256:5aaaca58441a63167061687bef5f716c3ae8a4689c771492721bd2a98a13b654",
+   "tree_hash": "sha256:af6d49fa66c1dea333c9897ee33fd139b514d130faa50741b19a563ad084ff7e",
    "reason": "",
+   "when": "create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -706,12 +745,13 @@
   "programmatic-seo": {
    "path": "vendor/marketingskills/skills/programmatic-seo",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.1.3",
    "status": "adopted",
-   "tree_hash": "sha256:dbbd3f87b8497fe53720550094a0ac0dc32e10b5a41740316ca255bf71a217a4",
+   "tree_hash": "sha256:40aad1af8f191165262060dff04b49a4b33ed912b93fbbc587f682be4bfd6eec",
    "reason": "",
+   "when": "SEO pages at scale from templates and data, or asks whether a page set will rank or look thin: location, integration, comparison, directory, and '[X] for [Y]' pages, each useful rather than thin",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -724,12 +764,13 @@
   "prospecting": {
    "path": "vendor/marketingskills/skills/prospecting",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.8.0",
+   "version": "1.10.0",
    "status": "adopted",
-   "tree_hash": "sha256:6ef5db58dbc681d69d34a3b4d28dafcfffc42b042372f6aa5991767708a3144f",
+   "tree_hash": "sha256:1e769a1c23120bac444a7c28fbc456ae2ffcb996e996c4ae20132e7a95042e27",
    "reason": "",
+   "when": "find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot buyers with the problem: buying signals, enrichment, verification, account research",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -742,12 +783,13 @@
   "public-relations": {
    "path": "vendor/marketingskills/skills/public-relations",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.3.1",
+   "version": "1.3.2",
    "status": "adopted",
-   "tree_hash": "sha256:a9041edb557d459c6e7a007b0f2fa3d9d570f61ebe62f248225e99e92213453c",
+   "tree_hash": "sha256:d2b82db14c9f0bc3ea7d056148daca48dfc711d51a8ceb35fd4821772a2499e7",
    "reason": "",
+   "when": "press and media coverage, or asks what to say to a reporter, whether a story is newsworthy, or how to handle a crisis: pitches, press releases, media lists, HARO, op-eds, podcast guest prep, newsjacking (public relations, not pull requests)",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -760,12 +802,13 @@
   "referrals": {
    "path": "vendor/marketingskills/skills/referrals",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.7",
+   "version": "2.2.8",
    "status": "adopted",
-   "tree_hash": "sha256:0d9ffc5a21089c7bab30e052ec190e77e3397ec970dfa38c0e18576a3809417f",
+   "tree_hash": "sha256:0a007d86888403b04d5e9478e1278b8d9d0c9843e222ee1a005a5b3ef343b382",
    "reason": "",
+   "when": "referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which loop to start with: refer-a-friend incentives, commissions and payouts, partner programs, 'made with' badges, review campaigns",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -778,12 +821,13 @@
   "reverse-engineer-marketing": {
    "path": "vendor/marketingskills/skills/reverse-engineer-marketing",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.2.0",
+   "version": "1.2.2",
    "status": "adopted",
-   "tree_hash": "sha256:7c10066c7f2400bdcbb1d96072778431ac7fec42dd8818cb6cd72e684d692cc6",
+   "tree_hash": "sha256:99f19e048b973dec70914db4d5cf226d43a8a946007d43b4ee2228e4030355fa",
    "reason": "",
+   "when": "know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves against their traffic from public data, archives, job posts, reviews, and their funnel, compared with the user's data, ending",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -796,12 +840,13 @@
   "revops": {
    "path": "vendor/marketingskills/skills/revops",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.4",
+   "version": "2.3.0",
    "status": "adopted",
-   "tree_hash": "sha256:33c7bb986f75c16a56a87a05274a5f571c63e9228d22a719dd0c45ab1ad50e98",
+   "tree_hash": "sha256:eb8661087df6e233d8b1937c202b11074e59c0df9c616d2de109748487e1713b",
    "reason": "",
+   "when": "design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -814,12 +859,13 @@
   "sales-enablement": {
    "path": "vendor/marketingskills/skills/sales-enablement",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.4.4",
+   "version": "2.4.5",
    "status": "adopted",
-   "tree_hash": "sha256:43b302f50f38ab005f77f9ed47004da1b3888cea5560830970a17a02d3e21ec3",
+   "tree_hash": "sha256:07908ae4dbaa0b30e19e947ab8523eb384622d3fd32965838a4a2997954f41a0",
    "reason": "",
+   "when": "sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pagers, objection handling, demo scripts, talk tracks, battle cards, proposals, win-loss",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -832,12 +878,13 @@
   "schema": {
    "path": "vendor/marketingskills/skills/schema",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.0.5",
    "status": "adopted",
-   "tree_hash": "sha256:54ca8a5d98caa044b0a9755f8f937e631a06ff58935bba5d296a41d4633fb4c4",
+   "tree_hash": "sha256:fefe3b78eab395e16f339e9ca77c441642d5a70e4d2b21a1f1ca24fb18730d2d",
    "reason": "",
+   "when": "add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some markup is allowed: product, review, recipe, FAQ, rich result eligibility (FAQ no longer earns Google rich results), Search Console errors",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -850,12 +897,13 @@
   "seo-audit": {
    "path": "vendor/marketingskills/skills/seo-audit",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.2.10",
+   "version": "2.3.1",
    "status": "adopted",
-   "tree_hash": "sha256:759f8096cfbdb0df3e02e52adfe725f42a098bbe49bc2b2daf44985f8b6e3495",
+   "tree_hash": "sha256:9f84c5acc10dd1ebcc96a8e216c31e608daf203b26483c7d49f83020ee19f702",
    "reason": "",
+   "when": "audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -868,12 +916,13 @@
   "signup": {
    "path": "vendor/marketingskills/skills/signup",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.0.3",
+   "version": "2.0.4",
    "status": "adopted",
-   "tree_hash": "sha256:315a4102d1f09d8e18fad9b1dbce4c023ad9d7bb113c18e93a0a1a551877a34a",
+   "tree_hash": "sha256:89381927a787c73b50c01e0a2372d94d48dd57cb24aab159770387db6b15d56f",
    "reason": "",
+   "when": "better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -886,12 +935,13 @@
   "site-architecture": {
    "path": "vendor/marketingskills/skills/site-architecture",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
    "version": "2.1.3",
    "status": "adopted",
-   "tree_hash": "sha256:1527b401e41c5fff8b30efdcc1721905a9cffcfcc35638aa523eee43e9f3ff44",
+   "tree_hash": "sha256:83bb6499a906cd372ece761e477f8226fa50ec180db3105cc17056f9b99b99a3",
    "reason": "",
+   "when": "plan or restructure a website, or asks which pages they need or where something belongs: hierarchy, navigation, URL structure, internal linking, website builders and migrations",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -904,12 +954,13 @@
   "sms": {
    "path": "vendor/marketingskills/skills/sms",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "1.1.4",
+   "version": "1.1.5",
    "status": "adopted",
-   "tree_hash": "sha256:f103263fcad74a683d987c6407dbedc81e9d4f5a341005a5aa2055e321830c62",
+   "tree_hash": "sha256:fbd6a8d9f6b3a49d23ac1e13cc847d9c6f1372a4fce3edd855595175ffb2a01c",
    "reason": "",
+   "when": "SMS, MMS, or WhatsApp marketing, or asks whether texting is worth it or a message is allowed: abandoned cart, win-back, and promo texts, WhatsApp templates and windows, TCPA and A2P 10DLC compliance, SMS vs email",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -922,12 +973,13 @@
   "social": {
    "path": "vendor/marketingskills/skills/social",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.6.1",
+   "version": "2.7.1",
    "status": "adopted",
-   "tree_hash": "sha256:cd5efd618c01339fd5e2de587ac21ffcaac7ae612461463c215fd2f0302318b5",
+   "tree_hash": "sha256:25654fb38262f5742a29309af659c8293895deefe66fc893b1afc1e6a81af3a4",
    "reason": "",
+   "when": "organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, ",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -940,12 +992,13 @@
   "video": {
    "path": "vendor/marketingskills/skills/video",
    "source": "coreyhaines31/marketingskills",
-   "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+   "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
    "license": "MIT",
-   "version": "2.4.7",
+   "version": "2.4.9",
    "status": "adopted",
-   "tree_hash": "sha256:30869b337772ad3ea3af89b9ccd6e28689d385cc6e59fb2d316b70de3385074b",
+   "tree_hash": "sha256:daf8b140e78bd0f4d476c261bdf7065976abf5d32c08206794b4e54ee895d171",
    "reason": "",
+   "when": "create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or templated) or how to make videos repeatably: product demos, AI generation (Veo, Sora, HeyGen), programmatic video with Remotion",
    "limits": [
     "knowledge only: run no bundled scripts",
     "partner tools it names are suggestions, never requirements"
@@ -964,6 +1017,7 @@
    "status": "optional",
    "tree_hash": "sha256:b4c8d1cf6664d4f32db0e0e97ae7dbfd199288e68c4770e47f3ba28c3fca5a59",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Pull and verify Meta Ads evidence for a running paid campaign, compare it with plan-defined rules, and stage metric-grounded decisions",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -982,6 +1036,7 @@
    "status": "optional",
    "tree_hash": "sha256:15ca46e8f1c11728dc369cd9790c0f52b998db185c5dd5021dbc39100cb035c1",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Contribute changes to the OpenMarketing repository itself",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1000,6 +1055,7 @@
    "status": "optional",
    "tree_hash": "sha256:b12133c47fbe050afa499bbfa455f724187c7e961ae339af8869e62f994e679f",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Generate ad creative variants via Higgsfield CLI and prepare Meta-compatible assets",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1018,6 +1074,7 @@
    "status": "optional",
    "tree_hash": "sha256:bcbe025a47521b7b870902187f25dd3ddc311089864bacae15e0c25ae38861fc",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Plan, gather, analyze, or synthesize customer evidence for positioning and marketing decisions",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1036,6 +1093,7 @@
    "status": "optional",
    "tree_hash": "sha256:e23749403ea6e3bef305be1519276d8008a64d8d9619d4a7887fe63c273c1bea",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Explain research, papers, or technical ideas in plain English with minimal jargon, concrete analogies, and clear takeaways",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1054,6 +1112,7 @@
    "status": "optional",
    "tree_hash": "sha256:95a6e3956319905ffd136a1ee1140dd76eee10f1b9bf6bb1e9c9691ed53b3383",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Inspect active background marketing work including running processes, recurring loops, scheduled follow-ups, and pending tasks",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1072,6 +1131,7 @@
    "status": "adopted",
    "tree_hash": "sha256:00c663cfc1c0c97e36aa04dc2144baffa50765d4348c0d7a26526ee336e9c6d7",
    "reason": "",
+   "when": "to size a market or check demand for an idea before building it",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1090,6 +1150,7 @@
    "status": "optional",
    "tree_hash": "sha256:cdac38d4e04a69804494e965d3d986a69f5c7228332cf8d245fb1f14b6704805",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Create or update the shared startup marketing context used by every OpenMarketing workflow",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1108,6 +1169,7 @@
    "status": "optional",
    "tree_hash": "sha256:87379f38a7cbd974ec0d6f6054dd530572b73d55ace256b712482c60facfdd58",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Design safe recurring marketing workflows with a real signal, useful cadence, durable state, self-check, stop condition, and human approval gates",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1126,6 +1188,7 @@
    "status": "optional",
    "tree_hash": "sha256:3d2d34cb19e320336a724060b06d603a16a8ec00ad8b49b7dde1ac13c74a7507",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Convert an approved startup marketing strategy into an executable 90-day full-funnel plan with owners, dependencies, assets, measurement, decision gates, and stop criteria",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1144,6 +1207,7 @@
    "status": "adopted",
    "tree_hash": "sha256:604e765a93bf442b947758984cd2644d60bb384952d02d5a2c2fbeb571a734e2",
    "reason": "",
+   "when": "a report on what changed, what worked and what to do next",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1162,6 +1226,7 @@
    "status": "optional",
    "tree_hash": "sha256:a3b6f4bc8b96d92619cb1710bf8d8bc8ac8682494631d919d72379d0802b1aa6",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Build a focused, stage-aware full-funnel marketing strategy for a technical startup",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1180,6 +1245,7 @@
    "status": "optional",
    "tree_hash": "sha256:0889f39b684a43a847f41514e218c1da3aa4d283f88a965b9ad468119819393c",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Build evidence-grounded customer, user, buyer, champion, and technical-evaluator profiles plus business understanding",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1198,6 +1264,7 @@
    "status": "optional",
    "tree_hash": "sha256:ba05cff1727bddaa977ce583774c952dd2761eae951f26acd5f4efd48400265d",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Preview Markdown, LaTeX, PDF, or code artifacts in the browser or as PDF",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1216,6 +1283,7 @@
    "status": "optional",
    "tree_hash": "sha256:79ffe111c04fb571aebefa37019ecc366740eb9cbddf24b940fa20378ada9489",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Apply behavioral science to startup positioning, messaging, offers, conversion paths, onboarding, and creative without dark patterns",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1234,6 +1302,7 @@
    "status": "optional",
    "tree_hash": "sha256:fdc05d07623ae49e5e5facbc6116c2725ded4032a1242b4ce40f11dc68be773d",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Write a durable marketing session log capturing completed work, evidence, decisions, approval state, open questions, failures, and next action",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1252,6 +1321,7 @@
    "status": "optional",
    "tree_hash": "sha256:e8b40c5399d41dc1c44ea954d5245b1fa60ca0f4c04d6be00639cefcd2668ad3",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Search past OpenMarketing session transcripts to recover prior work, conversations, and research context",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1270,6 +1340,7 @@
    "status": "adopted",
    "tree_hash": "sha256:693b2a0cb28618e7bccf61fb686916cd8175250678ae33496b9cb3b95c6ee1b1",
    "reason": "",
+   "when": "to know what to fix first, or why nobody is buying: the one thing holding the project back",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1288,6 +1359,7 @@
    "status": "optional",
    "tree_hash": "sha256:9098ad1ccc3ba31c4bfeeff362d9d0fe7a25decf05809e383a8c04430fa1cd47",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Produce premium short-form vertical videos (Reels, TikTok, Shorts, Pinterest) with the agent-managed Remotion + ffmpeg stack \u2014 workspace folders, reference analysis, brand kit, storyboard, SpecAd JSON, frame previews, render, loudness/platf",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1306,6 +1378,7 @@
    "status": "optional",
    "tree_hash": "sha256:3c6fb3ae044881f406ecc42456c7a7e4a1c6492c58936ff7156ad2f1e617933a",
    "reason": "overlaps a primary skill, or needs the OpenMarketing runtime (Node <25)",
+   "when": "Reverse-engineer reference videos (ads, Reels, TikToks, Pins, Shorts) into measurable editing patterns \u2014 cuts, pacing, hook, type, color, motion, sound, loudness \u2014 and turn them into a reproducible style spec",
    "limits": [
     "supplemental framework only",
     "replace outputs/... paths with workspaces/<id>/..."
@@ -1324,6 +1397,7 @@
    "status": "adopted",
    "tree_hash": "sha256:bc3532d81b8aa58d2d4e6e8498a41f2bb8a3f0ed51952251eba6f6d68c76e6c8",
    "reason": "",
+   "when": "a screen recording of a working feature on a real site",
    "limits": [
     "demo renderer",
     "16:9 only, 60 s max",
@@ -1344,6 +1418,7 @@
    "status": "adopted",
    "tree_hash": "sha256:1fed5848075bb37f7069e5e51681e540ae50f37441e834cd547486e56fe779f6",
    "reason": "",
+   "when": "a launch video, vertical ad, reel or motion piece drawn by code",
    "limits": [
     "motion renderer",
     "overrides its creative license: no invented claims, customers, stories or numbers"
@@ -1362,6 +1437,7 @@
    "status": "excluded",
    "tree_hash": null,
    "reason": "license forbids commercial use without the author's authorization",
+   "when": "",
    "limits": [],
    "contract": {
     "input": "workspaces/<id>/context.md + evidence",

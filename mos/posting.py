@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import approvals, audit, creative, fetch, kill, workspace
+from . import approvals, audit, claims, creative, fetch, kill, voice, workspace
 from .core import MosError, iso, now, parse_time, sha_file
 from .db import tx
 
@@ -115,9 +115,7 @@ def kit_problems(ctx, bid: str, campaign: str, today: dt.date | None = None) -> 
     cfg = ctx.business_config(bid)
     has_link = bool(cfg["allowed_domains"] or cfg.get("link_domains"))
     prices, paid, open_paths = _prices(ctx, bid)
-    known = {e["id"]: e["state"] for e in workspace.evidence_state(ctx, bid)}
-    ok = lambda m: bool(prices) and f"{float(m[1]):.2f}" in prices
-    out += workspace.check_text(re.sub(r"\$(\d+(?:\.\d+)?)", lambda m: "a listed price" if ok(m) else m[0], text), known)  # listed prices are proven
+    out += claims.check_text(text, claims.known(ctx, bid), public=True) + voice.problems(ctx, bid, text)
     if re.search(r"\bTODO\b|\{\{|\bXXX\b", text):
         out.append("a placeholder was left in the text")
     out += [f"price ${x} is not a current price" for x in re.findall(r"\$(\d+(?:\.\d+)?)", text) if prices and f"{float(x):.2f}" not in prices]
@@ -232,7 +230,7 @@ def posted(ctx, bid: str, campaign: str, platform: str, url: str, hook: str, at:
     u = urlsplit(url)
     if u.scheme != "https" or (u.hostname or "").removeprefix("www.").removeprefix("m.") not in plats[platform]["hosts"]:
         raise MosError(f"that is not a {platform} link")
-    if not creative.folder(ctx, bid, campaign).is_dir():
+    if not creative.folder(ctx, bid, campaign).is_dir() and not ctx.ws(bid, "campaigns", campaign, "posts.json").is_file():
         raise MosError(f"no campaign {campaign}")
     when = parse_time(at) if at else now()
     if when > now() + dt.timedelta(minutes=5):
@@ -264,6 +262,20 @@ def result(ctx, bid: str, url: str, metrics: dict, at: str | None = None) -> dic
     return {"post": r["url"], "recorded": metrics}
 
 
+def winner(rows: list[dict]) -> dict:
+    """Which opening earned more than chance would explain, by the most useful number every post has. One in twenty would still be luck."""
+    for k in ("signups", "link_clicks", "shares", "saves", "comments"):
+        if not all(k in x["counts"] for x in rows):
+            continue
+        best = max(rows, key=lambda x: x["counts"][k] / x["views"])
+        rest = [x for x in rows if x is not best]
+        n, usual = best["counts"][k], best["views"] * sum(x["counts"][k] for x in rest) / sum(x["views"] for x in rest)
+        if n >= 10 and (n - usual) / (n + usual) ** 0.5 >= 2:
+            return {"keep": best["hook"], "because": f"{n} {k.replace('_', ' ')}, where the other posts' rate would give about {round(usual)}",
+                    "test_next": "the same kind of opening on a new topic; change nothing else"}
+    return {"keep": None, "because": "no opening is clearly ahead of the others yet", "test_next": "one opening of a kind not tried yet, on a topic already used"}
+
+
 def learn(ctx, bid: str) -> dict:
     """Latest reading per post, compared only within one platform and only once there is enough to compare."""
     ctx.require_business(bid)
@@ -275,12 +287,12 @@ def learn(ctx, bid: str) -> dict:
         per = {k: round(1000 * m[k] / v, 1) for k in ("likes", "comments", "shares", "saves", "link_clicks", "signups") if v and k in m}
         age = round((parse_time(x["observed_at"]) - parse_time(r["posted_at"])).total_seconds() / 3600) if x else None
         out.setdefault(r["platform"], []).append({"url": r["url"], "campaign": r["campaign"], "hook": r["hook"], "views": m.get("views"),
-                                                  "hours_after_posting": age, "per_1000_views": per,
+                                                  "hours_after_posting": age, "per_1000_views": per, "counts": m,
                                                   **{k: m[k] for k in ("avg_watch_sec", "full_watch_pct") if k in m}})
     report = {}
     for p, rows in out.items():
         enough = [x for x in rows if (x["views"] or 0) >= MIN_VIEWS]
         verdict = "compare hooks by shares, saves and watch time; treat a winner as a hypothesis to repeat" if len(enough) >= MIN_POSTS else \
             f"insufficient data: {len(enough)} of {MIN_POSTS} posts have {MIN_VIEWS} or more views"
-        report[p] = {"verdict": verdict, "posts": sorted(rows, key=lambda x: -(x["per_1000_views"].get("shares", 0)))}
+        report[p] = {"verdict": verdict, **(winner(enough) if len(enough) >= MIN_POSTS else {}), "posts": sorted(rows, key=lambda x: -(x["per_1000_views"].get("shares", 0)))}
     return report or {"verdict": "insufficient data: no posts logged"}

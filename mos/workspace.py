@@ -9,7 +9,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import __version__, adapters, approvals, audit, budget, fetch, kill
+from . import __version__, adapters, approvals, audit, budget, claims, fetch, kill, voice
 from .core import SECRET, MosError, canonical, iso, now, parse_time, sha, sha_file
 from .db import tx
 
@@ -136,7 +136,7 @@ def add_evidence(ctx, bid: str, kind: str, source: str, data: bytes, ext: str, *
                  observed_at: str | None = None, prop: str | None = None, filters: str | None = None) -> str:
     ctx.require_business(bid)
     if kind not in ctx.policy["freshness_days"]:
-        raise MosError(f"unknown evidence kind {kind!r}")
+        raise MosError(f"unknown evidence kind {kind!r}; use one of: {', '.join(ctx.policy['freshness_days'])} (what the owner told you is a note with --quality owner_stated)")
     if quality not in ("observed", "estimated", "owner_stated"):
         raise MosError("quality must be observed, estimated or owner_stated")
     if SECRET.search(data.decode("utf-8", "ignore")) and kind != "page":
@@ -258,42 +258,22 @@ def handoff(ctx, bid: str, tid: str, h: dict):
 
 # ---------- QA ----------
 
-NUMERIC_CLAIM = re.compile(r"(\d[\d,.]*\s?%|[$€£]\s?\d|\b\d[\d,.]*\+?\s?(?:x\b|users|customers|students|subscribers|reviews|schools|companies|downloads))", re.I)
-OVERCLAIM = re.compile(r"(?<!\w)(guarantee[ds]?|risk[- ]free|go viral|#\s?1\b|no\.\s?1\b|number one\b|top[- ]rated|best[- ](?:in|ever|selling)\b"
-                       r"|the best\b|proven to|scientifically proven|everyone (?:loves|uses))", re.I)
-LABEL = re.compile(r"\[(hypothesis|estimated|proposal|owner|gap|budget)\]", re.I)
-
-
-def check_text(text: str, known: dict[str, str]) -> list[str]:
-    """Deterministic checks only. Judgement about relevance and tone belongs to the mos-qa agent."""
-    out = []
-    for n, line in enumerate(text.splitlines(), 1):
-        refs = re.findall(r"\(ev:(ev-[0-9a-f]{10})\)", line)
-        for e in refs:
-            if known.get(e) != "fresh":
-                out.append(f"line {n}: evidence {e} is {known.get(e, 'not in this business')}")
-        if "[observed]" in line and not refs:
-            out.append(f"line {n}: [observed] without an evidence reference")
-        if NUMERIC_CLAIM.search(line) and not refs and not LABEL.search(line):
-            out.append(f"line {n}: numeric claim without evidence or a label")
-        if OVERCLAIM.search(line) and not refs:
-            out.append(f"line {n}: unsupported superlative or guarantee")
-        if SECRET.search(line):
-            out.append(f"line {n}: looks like a credential")
-    return out
-
-
 def qa(ctx, bid: str, tid: str) -> list[str]:
     r = task(ctx, bid, tid)
     if r["state"] != "QA":
         raise MosError(f"task is {r['state']}; move it to QA first")
     h = json.loads(r["handoff"] or "{}")
-    known = {e["id"]: e["state"] for e in evidence_state(ctx, bid)}
+    known = claims.known(ctx, bid)
     problems = [] if h.get("artifact_paths") else ["no artifacts attached"]
     for a in h.get("artifact_paths", []):
         p = ctx.ws(bid, a)
         if p.suffix.lower() in (".md", ".txt", ".html", ".json"):
-            problems += [f"{a} {x}" for x in check_text(p.read_text(encoding="utf-8"), known)]
+            text = p.read_text(encoding="utf-8")
+            if p.suffix.lower() == ".html":
+                text = claims.page_text(text)
+            problems += [f"{a} {x}" for x in claims.check_text(text, known)]
+            if a.split("/")[0] in ("campaigns", "assets"):  # words meant for customers; notes and reports may sound how they like
+                problems += [f"{a}: {x}" for x in voice.problems(ctx, bid, text)]
     with tx(ctx.db) as c:
         c.execute("UPDATE tasks SET qa_status=?, qa_hash=?, updated_at=? WHERE business_id=? AND id=?",
                   ("fail" if problems else "pass", _artifact_hash(ctx, bid, h), iso(), bid, tid))

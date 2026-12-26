@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marketingosskill.netlify.app/sitemap.xml

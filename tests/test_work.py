@@ -7,7 +7,7 @@ import subprocess
 from unittest import mock
 
 from base import HTML, ROOT, Case, adapters, now, site, workspace
-from mos import fetch, registry
+from mos import claims, fetch, registry
 from mos.core import Ctx, MosError, iso
 
 
@@ -197,9 +197,9 @@ class Tasks(Case):
                           ("Guaranteed results", "guarantee"), ("#1 all-in-one studying tool", "superlative"), ("Voted No. 1", "superlative"),
                           ("The best flashcard app", "superlative"), ("A top-rated app", "superlative"), ("- [observed] x (ev:ev-0123456789)", "not in this business"),
                           ("password: hunter2hunter2", "credential"), ("Only $5 today", "numeric claim")):
-            self.assertIn(why, " ".join(workspace.check_text(text, {self.ev: "fresh"})), text)
-        self.assertIn("stale", workspace.check_text(f"- [observed] x (ev:{self.ev})", {self.ev: "stale"})[0])
-        self.assertEqual(workspace.check_text(f"Signups rose 40% (ev:{self.ev})\n- [hypothesis] maybe 10%", {self.ev: "fresh"}), [])
+            self.assertIn(why, " ".join(claims.check_text(text, {self.ev: "fresh"})), text)
+        self.assertIn("stale", claims.check_text(f"- [observed] x (ev:{self.ev})", {self.ev: "stale"})[0])
+        self.assertEqual(claims.check_text(f"[observed] Signups rose 40% (ev:{self.ev})\n- [hypothesis] maybe 10%", {self.ev: "fresh"}), [])
 
     def test_active_task_limit(self):
         for _ in range(self.ctx.policy["limits"]["active_tasks_per_business"]):
@@ -304,7 +304,7 @@ class Packaging(Case):
         self.edit("acme", "seo = false", "seo = true")
         real = {"market acme this week": "om:startup-diagnosis", "tiktok posts": "social", "--mode demo video": "demo-video", "launch video": "product-launch-motion",
                 "find leads": "prospecting", "draft outreach": "cold-email", "seo audit": "seo-audit", "audit the site for acme": "seo-audit", "ai visibility": "ai-seo", "landing page conversion": "cro",
-                "weekly report": "om:marketing-reporting", "reddit communities": "community-marketing", "positioning": "product-marketing", "competitor research": "customer-research"}
+                "weekly report": "om:marketing-reporting", "reddit communities": "community-marketing", "positioning": "product-marketing", "competitor research": "competitor-profiling"}
         with mock.patch.object(registry, "location", lambda c, e: ROOT / e["path"]):
             for text, want in real.items():
                 if want in VIDEO and not (ROOT / "skills" / want).is_dir():

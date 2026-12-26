@@ -17,8 +17,9 @@ Find out for yourself; the owner should not have to explain their own product.
    outranks a README, and all of them outrank an old note: a feature in the repo may not be live. When two disagree, check the live one.
 4. When there is a code repo, write `product.toml` (`repo`, `ref`, `facts_ref`, `prices`, `watch`) so `drift` notices changes later. `prices` alone is fine.
    In `business.toml`: `local_app` for a demo copy running here, `link_domains` for an app store or booking page, `platforms` to choose among tiktok,
-   instagram, youtube, linkedin, x and facebook, `login_path` if sign-in is not on the home page.
-5. Go on with the request. Do the rest of the profile below only when the owner wants strategy, daily runs or automation.
+   instagram, youtube, linkedin, x, facebook, threads, bluesky and google-business, `login_path` if sign-in is not on the home page.
+5. If you came across things the owner wrote (posts, emails, an about page), `voice-learn` them.
+6. Go on with the request. Do the rest of the profile below only when the owner wants strategy, daily runs or automation.
 
 ## Completing the profile
 1. Read `context.md` and the evidence it cites.

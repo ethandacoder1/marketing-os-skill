@@ -64,6 +64,10 @@ CREATE TABLE IF NOT EXISTS metrics(
   business_id TEXT NOT NULL, evidence_id TEXT NOT NULL, source TEXT NOT NULL, property TEXT NOT NULL, start TEXT NOT NULL, end TEXT NOT NULL,
   dimension TEXT NOT NULL, item TEXT NOT NULL, metric TEXT NOT NULL, value REAL NOT NULL,
   PRIMARY KEY(business_id,evidence_id,item,metric), FOREIGN KEY(business_id,evidence_id) REFERENCES evidence(business_id,id));
+CREATE TABLE IF NOT EXISTS claims(
+  business_id TEXT NOT NULL, id TEXT NOT NULL, text TEXT NOT NULL, evidence_id TEXT NOT NULL, quote TEXT NOT NULL, created_at TEXT NOT NULL, dropped_at TEXT,
+  PRIMARY KEY(business_id,id), FOREIGN KEY(business_id,evidence_id) REFERENCES evidence(business_id,id));
+CREATE TRIGGER IF NOT EXISTS claim_immutable BEFORE UPDATE OF text,evidence_id,quote ON claims BEGIN SELECT RAISE(ABORT,'a claim cannot be rewritten; drop it and add another'); END;
 CREATE TABLE IF NOT EXISTS experiments(
   business_id TEXT NOT NULL REFERENCES businesses(id), id TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('planned','running','decided')),
   plan TEXT NOT NULL, started_at TEXT, result TEXT, created_at TEXT NOT NULL, PRIMARY KEY(business_id,id));

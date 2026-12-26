@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install the skill into an empty home folder
-        run: python tools/install.py "${{ runner.temp }}/home"
+        run: python tools/install.py --home "${{ runner.temp }}/home"
       # Two of the four also get the video tools, so both "with" and "without" stay tested.
       - name: Install ffmpeg (Linux)
         if: matrix.video && runner.os == 'Linux'
@@ -36,6 +36,6 @@ jobs:
         run: brew install -q ffmpeg
       - name: Install the video tools
         if: matrix.video
-        run: python tools/install.py --video "${{ runner.temp }}/home"
+        run: python tools/install.py --video --home "${{ runner.temp }}/home"
       - name: Run the tests
         run: python tools/check.py

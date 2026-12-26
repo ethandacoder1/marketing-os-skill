@@ -4,6 +4,15 @@
 
 **Social:** 2-3 strong posts a week per business beats daily filler. Repurpose one asset into native formats, each written for its platform.
 
+## Text posts and a calendar
+1. Pick one goal per post: `reach`, `trust`, `talk` or `sale`. At most half may sell. Run `learn` first: repeat what won, test one new thing.
+2. Write `campaigns/<campaign>/posts.json`: `{"posts": [{"id", "platform", "date", "time", "text", "goal", "why", ...}]}`, with optional `first_comment`,
+   `image` and `alt_text`. Platforms: linkedin, x, facebook, instagram (needs an image), threads, bluesky, google-business. `why` is one line for
+   the owner: what this post is for. Dates are real and ahead; times are the customers' time.
+3. Write each post by writing.md, for its platform. The first line has to work alone. Links go to the project's own site with utm_source=<platform>, utm_medium and utm_campaign=<campaign>.
+4. `posts-check`, then `mos-qa`, then `posts-kit <id> <campaign>`: one `posts.txt` to copy from and a `calendar.ics`. Send the owner both.
+   If Buffer is connected, offer drafts there instead (connections.md).
+
 **Organic:** find relevant discussions, directories and partners in permitted sources. Log URL, date, fit and why joining helps.
 Replies must be useful without a link and disclose affiliation. No mass scraping, fake engagement or automated comments and DMs.
 
@@ -24,7 +33,9 @@ a page that works without signup. Say which features are paid, and never present
 ## Learning from results
 When the owner gives links or numbers: `posted <id> <campaign> <platform> <url> --hook "<first line>"`, then
 `post-result <id> <url> '{"views": 0, "shares": 0}'` with only what they read off the app. `learn <id>` compares hooks within one platform, and says
-"insufficient data" until three posts pass 500 views. Before writing the next video, run it and say what you are keeping and what you are testing.
+"insufficient data" until three posts pass 500 views. Then it names an opening to `keep` only when its lead is more than luck would explain, and one
+thing to `test_next`. Before writing the next batch, run it and say what you are keeping and what you are testing. Change one thing at a time.
+If the owner's posted words differ from your draft, that is a `voice-edit`.
 
 ## Leads
 The outreach module must be on. Open the company's own contact page and save it with `evidence-add <id> lead <url> <file>`. Then `lead-add` with

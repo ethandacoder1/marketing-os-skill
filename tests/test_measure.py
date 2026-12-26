@@ -10,8 +10,8 @@ import threading
 import unittest
 from pathlib import Path
 
-from base import ROOT, Case
-from mos import experiments, fetch, measure, seo, workspace
+from base import ROOT, TOOLS, Case
+from mos import claims, experiments, fetch, measure, seo, workspace
 from mos.core import MosError, iso, now
 
 GSC = "Top queries,Clicks,Impressions,CTR,Position\nai flashcards,12,\"1,200\",1%,8.4\npdf to cards,3,90,3.33%,\n"
@@ -234,8 +234,7 @@ class Seo(Case):
         self.pages["/a"] = page("[owner] best ever 100% guaranteed (ev:ev-0000000000)", head=self.CAN.format("/a"))
         self.pages["/b"] = page("[owner] best ever 100% guaranteed (ev:ev-0000000000)", head=self.CAN.format("/b"))
         r = self.go()
-        known = {e["id"]: e["state"] for e in workspace.evidence_state(self.ctx, "acme")}
-        problems = workspace.check_text(self.ctx.ws("acme", r["report"]).read_text(), known)
+        problems = claims.check_text(self.ctx.ws("acme", r["report"]).read_text(), claims.known(self.ctx, "acme"))
         self.assertEqual([p for p in problems if "ev-0000000000" not in p], [])
         self.assertNotIn("[owner]", self.ctx.ws("acme", r["report"]).read_text())
 
@@ -289,7 +288,7 @@ class Seo(Case):
             self.assertIn("no_sitemap", self.codes(self.go()))
 
 
-HOME = ROOT / "skills/demo-video"
+HOME = TOOLS / "skills/demo-video"
 
 
 @unittest.skipUnless(shutil.which("node") and (HOME / "node_modules").is_dir(), "needs node and Playwright")

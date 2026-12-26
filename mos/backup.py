@@ -18,7 +18,7 @@ SKIP_DIRS = {"out", "cache", "build", "shots", "__pycache__"}  # made again by a
 
 
 def folder(ctx) -> Path:
-    return ctx.root / "runtime" / "backups"
+    return ctx.data / "runtime" / "backups"
 
 
 def make(ctx) -> dict:
@@ -36,9 +36,9 @@ def make(ctx) -> dict:
             with closing(sqlite3.connect(snap)) as c:  # a consistent copy even while something else is writing
                 ctx.db.backup(c)
             files = [(snap, "runtime/marketing_os.db")]
-            for top in ("workspaces", "config"):
-                for p in sorted((ctx.root / top).rglob("*")):
-                    rel = p.relative_to(ctx.root)
+            for base, top in ((ctx.data, "workspaces"), (ctx.root, "config")):
+                for p in sorted((base / top).rglob("*")):
+                    rel = p.relative_to(base)
                     if not p.is_file() or p.is_symlink():
                         continue
                     if p.stat().st_size > BIG or (len(rel.parts) > 3 and rel.parts[2] == "assets" and SKIP_DIRS & set(rel.parts[3:])):
@@ -58,7 +58,7 @@ def make(ctx) -> dict:
     old = sorted(d.glob("mos-*.zip"))[:-KEEP]
     for p in old:
         p.unlink()
-    return {"backup": out.relative_to(ctx.root).as_posix(), "files": len(names), "tested": check["audit"], "left_out": len(left_out),
+    return {"backup": out.relative_to(ctx.data).as_posix(), "files": len(names), "tested": check["audit"], "left_out": len(left_out),
             "note": "on this computer only; copy it somewhere else to survive a lost disk"}
 
 

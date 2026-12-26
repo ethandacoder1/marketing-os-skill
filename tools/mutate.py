@@ -45,7 +45,7 @@ M = [  # (file, original, replacement, test selector)
  ("creative.py", 'if s["publish"] is not False:', 'if False:', "test_creative.Spec"),
  ("creative.py", 'if s["max_paid_usd"] != 0:', 'if False:', "test_creative.Spec"),
  ("creative.py", '    if problems:\n        raise MosError("claims', '    if False:\n        raise MosError("claims', "test_creative.Spec"),
- ("creative.py", 'if re.search(r"\\[(hypothesis', 'if False and re.search(r"\\[(hypothesis', "test_creative.Spec"),
+ ("claims.py", "if public and (refs or observed or LABEL.search(line)):", "if False:", "test_claims.Rules"),
  ("creative.py", '(x.get("say", ""), x.get("evidence", []))', '("", [])', "test_creative.Spec"),
  ("creative.py", "    if own and gap:", "    if False:", "test_creative.Spec"),
  ("creative.py", 'if k.upper() in KEEP_ENV', 'if True', "test_creative.Render.test_no_api_key_reaches_a_renderer"),
@@ -64,7 +64,6 @@ M = [  # (file, original, replacement, test selector)
  ("render/app.mjs", "if (RISKY.test(name))", "if (false)", "test_capture.Recorder.test_risky_buttons_are_refused"),
  ("render/app.mjs", "if (mails.length || priv.length)", "if (false)", "test_capture.Recorder.test_private_text_stops_the_shot"),
  ("creative.py", 'if not re.fullmatch(r"https://', 'if False and not re.fullmatch(r"https://', "test_capture.Wrapper"),
- ("workspace.py", "if OVERCLAIM.search(line) and not refs:", "if False:", "test_work.Tasks"),
  ("outreach.py", 'if suppressed(ctx, bid, domain, contact, contact.split("@")[1]):', "if False:", "test_growth.Leads"),
  ("outreach.py", "if contact not in {m.lower()", "if False and contact not in {m.lower()", "test_growth.Leads"),
  ("outreach.py", 'if not ev or ev["kind"] != "lead" or ev["state"] != "fresh":', "if not ev:", "test_growth.Leads"),
@@ -80,7 +79,7 @@ M = [  # (file, original, replacement, test selector)
  ("approvals.py", "        if r[\"type\"] == \"outreach.email\":  # an opt-out", "        if False:  # an opt-out", "test_growth.Outreach"),
  ("approvals.py", 'if r["type"] == "outreach.email" and status != "failed":', 'if r["type"] == "outreach.email" and status == "verified":', "test_growth.Outreach"),
  ("approvals.py", "    sweep(ctx, bid)\n", "", "test_growth.Expiry"),
- ("adapters.py", "ADAPTERS = [MockSocial]", "ADAPTERS = [MockSocial, Buffer]", "test_growth.BufferShipped"),
+ ("adapters.py", "ADAPTERS = [MockSocial, BufferDraft]", "ADAPTERS = [MockSocial, BufferDraft, Buffer]", "test_growth.BufferShipped"),
  ("adapters.py", 'if r.get("__typename") in self.REFUSED:', 'if r.get("__typename") != "PostActionSuccess":', "test_growth.Buffer"),
  ("posting.py", 'if s.get("audio") and c.get', 'if False and c.get', "test_growth.Kit"),
  ("posting.py", "    if campaign in drift(ctx, bid)", "    if False and campaign in drift(ctx, bid)", "test_growth.Kit"),
@@ -118,6 +117,32 @@ M = [  # (file, original, replacement, test selector)
  ("schedule.py", 'if s["claude"] and ready', "if ready", "test_schedule.Runs"),
  ("schedule.py", '"skipped" if "kill switch" in str(e) else "failed"', '"failed"', "test_schedule.Runs"),
  ("schedule.py", "env=clean_env(), ", "env=dict(os.environ), ", "test_schedule.Runs"),
+ ("claims.py", "if flat(quote) not in visible(", "if False and flat(quote) not in visible(", "test_claims.Ledger"),
+ ("claims.py", "    if gone:\n", "    if False:\n", "test_claims.Ledger"),
+ ("claims.py", "and kind & SELF_SERVING:", "and False:", "test_claims.Ledger"),
+ ("claims.py", 'if e["quality"] == "owner_stated" and kind & NOT_ON_YOUR_WORD:', "if False:", "test_claims.Ledger"),
+ ("claims.py", 'if e["quality"] == "estimated":', "if False:", "test_claims.Ledger"),
+ ("claims.py", "and flat(r[\"quote\"]) in source(r[\"evidence_id\"])", "", "test_claims.Ledger"),
+ ("claims.py", "(hours is None or now()", "(True or now()", "test_claims.Ledger"),
+ ("claims.py", "if not public and ((observed and refs)", "if ((observed and refs)", "test_claims.Rules"),
+ ("claims.py", "    if state != \"fresh\":\n        raise MosError(f\"evidence {eid} is {state}; capture", "    if False:\n        raise MosError(f\"evidence {eid} is {state}; capture", "test_claims.Ledger"),
+ ("approvals.py", 'raise MosError("claims: "', 'pass; str("claims: "', "test_claims.Ledger"),
+ ("approvals.py", "if not guard.standing(ctx):", "if False:", "test_posts.Buffer"),
+ ("guard.py", 'name = name.replace("-", "_").lower()', "pass", "test_posts.Buffer"),
+ ("guard.py", 'if name != "create_post":', "if False:", "test_posts.Buffer"),
+ ("guard.py", 'if given.get("saveToDraft") is not True:', "if False:", "test_posts.Buffer"),
+ ("guard.py", "    if extra:", "    if False:", "test_posts.Buffer"),
+ ("guard.py", "if not approvals.signature_valid(", "if False and not approvals.signature_valid(", "test_posts.Buffer"),
+ ("guard.py", '        kill.check(ctx, r["business_id"])\n', "", "test_posts.Buffer"),
+ ("guard.py", 'if now() - parse_time(r["updated_at"]) > timedelta(minutes=MINUTES):', "if False:", "test_posts.Buffer"),
+ ("guard.py", '            return "This post was already sent', '            return None\n            return "This post was already sent', "test_posts.Buffer"),
+ ("guard.py", 'why = f"Marketing OS could not check', 'why = None and f"Marketing OS could not check', "test_posts.Buffer"),
+ ("voice.py", "    if bad:\n", "    if False:\n", "test_claims.Voice"),
+ ("posts.py", "            if when < today:", "            if False:", "test_posts.Posts"),
+ ("posts.py", "    kill.check(ctx, bid)\n", "", "test_posts.Posts"),
+ ("posting.py", "if n >= 10 and", "if", "test_posts.Posts"),
+ ("posting.py", ">= 2:\n            return {\"keep\"", ">= -9:\n            return {\"keep\"", "test_posts.Posts"),
+ ("core.py", "if not p.is_absolute() or not p.is_dir():", "if False:", "test_claims.Folders"),
  ("backup.py", "if to.exists() and any(to.iterdir()):", "if False:", "test_schedule.Backup"),
  ("backup.py", "if base not in p.parents:", "if False:", "test_schedule.Backup"),
  ("backup.py", "if sha_file(p) != h:", "if False:", "test_schedule.Backup"),
@@ -130,7 +155,7 @@ BASE = [("core.py", "class Ctx:", "class Ctx:", s) for s in sorted({m[3] for m i
 def run(m):
     f, old, new, sel = m
     with tempfile.TemporaryDirectory(prefix="mut-", ignore_cleanup_errors=True) as d:
-        for x in ("mos", "config", "tests"):
+        for x in ("mos", "config", "tests", "evals"):
             shutil.copytree(ROOT / x, Path(d, x), ignore=shutil.ignore_patterns("__pycache__"))
         os.makedirs(Path(d, "vendor/openmarketing/skills"))
         shutil.copytree(ROOT / "vendor/openmarketing/skills/startup-diagnosis", Path(d, "vendor/openmarketing/skills/startup-diagnosis"))
@@ -139,10 +164,14 @@ def run(m):
             return "BAD MUTANT", m
         p.write_text(s.replace(old, new), encoding="utf-8")
         env = {k: v for k, v in os.environ.items() if k != "MOS_ROOT"}
+        err = open(Path(d, "out"), "wb")
         r = subprocess.Popen([sys.executable, "-W", "ignore", "-m", "unittest", "-f", sel], cwd=Path(d, "tests"), stdin=subprocess.DEVNULL,
-                             env={**env, "PYTHONPATH": str(Path(d, "tests"))}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                             env={**env, "PYTHONPATH": str(Path(d, "tests")), "MOS_TOOLS_ROOT": str(ROOT)}, stdout=subprocess.DEVNULL, stderr=err)
+        err.close()
         try:
-            return ("SURVIVED" if r.wait(400) == 0 else "killed"), m
+            passed = r.wait(400) == 0
+            skipped = b"skipped=" in Path(d, "out").read_bytes()  # a test that did not run noticed nothing
+            return ("SKIPPED" if passed and skipped else "SURVIVED" if passed else "killed"), m
         except subprocess.TimeoutExpired:  # not a detection: report it and carry on with the rest
             if os.name == "nt":
                 subprocess.run(["taskkill", "/T", "/F", "/PID", str(r.pid)], capture_output=True)
@@ -157,7 +186,7 @@ with ThreadPoolExecutor(int(os.environ.get("MOS_JOBS", 4))) as ex:
         s, m = j.result()
         killed += [m] * (s == "killed")
         print(s, m[3], m[0], "|", m[1][:90].replace("\n", " "), flush=True)
-    broken = {m[3] for s, m in (b.result() for b in base) if s != "SURVIVED"}
+    broken = {m[3] for s, m in (b.result() for b in base) if s not in ("SURVIVED", "SKIPPED")}
 for b in sorted(broken):
     print("BASELINE FAILS", b)
 good = sum(m[3] not in broken for m in killed)

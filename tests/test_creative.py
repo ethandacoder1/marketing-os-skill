@@ -7,23 +7,22 @@ import sys
 import unittest
 from unittest import mock
 
-from base import HTML, ROOT, Case, approvals, workspace
+from base import HTML, ROOT, TOOLS, Case, approvals, place, workspace
 from mos import creative, kill, registry
 from mos.core import MosError
 
-real_location = lambda c, e: ROOT / e["path"]
 FILM = """<!doctype html><meta charset=utf-8><body style="margin:0;background:#234"><p data-fit id=a style="position:absolute;left:200px;top:300px;
 font:60px sans-serif;color:#fff">Flip the card</p><script>window.seek=t=>{a.style.left=200+t*90+'px'};window.READY=Promise.resolve()</script>"""
 
 
-@unittest.skipUnless((ROOT / "skills/demo-video/node_modules/playwright").is_dir() and shutil.which("ffmpeg"), "run tools/install.py --video, and install ffmpeg")
+@unittest.skipUnless((TOOLS / "skills/demo-video/node_modules/playwright").is_dir() and shutil.which("ffmpeg"), "run tools/install.py --video, and install ffmpeg")
 class Base(Case):
     def setUp(self):
         super().setUp()
         self.onboard(pages={"/": HTML})
         shutil.copytree(ROOT / "mos" / "render", self.tmp / "mos" / "render")
         self.ev = workspace.evidence_state(self.ctx, "acme")[0]["id"]
-        p = mock.patch.object(registry, "location", real_location)
+        p = mock.patch.object(registry, "location", place)
         p.start()
         self.addCleanup(p.stop)
         self.d = self.ctx.ws("acme", "assets", "camp")

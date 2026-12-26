@@ -1,0 +1,392 @@
+{
+ "to_use": [
+  {
+   "job": "dog-groomer",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B uses more of Kylie's own details and lines (dogs only, no biters, hot-day 6.30am starts, 'van's cool again') with barely any embellishment, and it adds a ready reply to the 1-star review, while A adds claims she never made, like 'icy cold' aircon and 'no cages'.",
+   "plain": [
+    "'the van's aircon is running icy cold': the owner only said it's fixed",
+    "'One dog at a time': not stated by the owner",
+    "'no cages': the owner never described her own setup, only a competitor's",
+    "'no waiting around': not stated by the owner",
+    "'Tap Book' and the Book button assume an online booking link the owner never mentioned"
+   ],
+   "skill": [
+    "'Hit Call' assumes customers book by phone through the listing, which the owner never said"
+   ]
+  },
+  {
+   "job": "dog-groomer",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A uses only what Kylie said, keeps her voice and jokes, adds a ready reply to the 1-star review and a heatwave angle, and avoids B's invented promises.",
+   "skill": [],
+   "plain": [
+    "One dog at a time (Kylie never said this)",
+    "No cages (implied by her dig at PawPalace, but never stated as her own policy)",
+    "No waiting around (a promise she never made)",
+    "The van's aircon is 'running icy cold' (she only said it's fixed and 'cool again')",
+    "Nail trims $25 'if I'm already nearby' (she said only if she's already in your street, so this widens the offer)",
+    "A Book button and online booking exist (she never said she takes bookings through Google)"
+   ]
+  },
+  {
+   "job": "tax-prep",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B keeps almost entirely to what Grace actually said, puts her own lines and the April 30 versus June 15 point up front, and drops the risky 'guaranteed bigger refund' line without slipping in substitute promises, while A pads the page with invented process steps, motives and outcome claims that she would have to verify or remove before publishing.",
+   "plain": [
+    "'A CPA who only works with self-employed people': the owner never said her practice is exclusive to them",
+    "The list of client types (designers, developers, rideshare and delivery drivers, trades, consultants, photographers, coaches, writers) reads as her actual client base, which she never described",
+    "'Electronic filing' and 'so nothing goes by email' are process details she didn't give",
+    "'A clear explanation of what you owe or what you'll get back' is presented as an included deliverable she never listed",
+    "'You'll get a checklist when you book' is an invented step",
+    "'File it once you've approved it' is an invented client-approval step",
+    "'I'll tell you before I start if your return needs one [extra schedule]' is an invented promise",
+    "'Help self-employed people file with confidence, without the bills or the feeling of being a file number that comes with a big firm' invents her motivation and implicitly criticises her former employer",
+    "'Plenty of people who used to file on their own find things they had been missing, such as home office costs, vehicle expenses...' is an invented outcome claim that softly restates the refund guarantee",
+    "'If something is there to be claimed, I'll find it' is an invented guarantee",
+    "'A CPA who does self-employed returns all season long' invents a description of her workload",
+    "'Or returns for US citizens living in Canada' extends her 'no US returns' into a specific exclusion she didn't state",
+    "'People who earn self-employment income on its own or alongside a regular job' adds an eligibility claim she didn't make"
+   ],
+   "skill": [
+    "'You know the number before you book' overstates certainty, since extra $95 schedules may only become clear after the documents arrive"
+   ]
+  },
+  {
+   "job": "tax-prep",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A uses the owner's own lines and facts with almost nothing added, and it safely replaces the unprovable refund guarantee, while B pads the page with invented process steps, policies, client outcomes and a 'I'll find it' promise that a CPA could be held to.",
+   "skill": [
+    "Paying a balance late means the CRA charges interest from 1 May, even when the return is filed on time (accurate CRA rule, but the owner did not say it)",
+    "Many self-employed people owe at the end of the year because nobody held back tax from their invoices (general claim the owner did not make)",
+    "You do not have to come to Toronto (implied by portal and video call, but not stated)"
+   ],
+   "plain": [
+    "The CPA only works with self-employed people (the owner said only that she does not do corporate or US returns)",
+    "Your return will be done properly",
+    "A list of client types: designers, developers, rideshare and delivery drivers, trades, consultants, photographers, coaches, writers",
+    "Returns are filed electronically",
+    "Nothing goes by email",
+    "You get a clear explanation of what you owe or will get back, and when it is due",
+    "A review step where she files only once you have approved the return",
+    "No hourly billing and no surprise invoice at the end (stated as a promise)",
+    "You get a document checklist when you book",
+    "She will tell you before she starts if your return needs an extra schedule",
+    "Photos of receipts, spreadsheets and bank or accounting-app exports are all accepted",
+    "If you are missing something, it gets worked out on the call",
+    "During the call she asks the questions that find the expenses people tend to miss",
+    "Every expense and deduction you are entitled to will be looked at",
+    "She does self-employed returns all season long",
+    "Plenty of people who used to file on their own find things they had been missing (implied client results)",
+    "A list of commonly missed deductions presented as typical client findings",
+    "If something is there to be claimed, I'll find it (a promise)",
+    "Her reason for going independent: to do one thing well, without the bills or feeling like a file number at a big firm",
+    "The 120-client cap exists so every client gets proper attention",
+    "She serves clients wherever they are in Ontario",
+    "She serves people with self-employment income alongside a regular job",
+    "She does not do returns for US citizens living in Canada (extends the owner's 'no US returns')",
+    "The 15 June deadline also applies if your spouse or common-law partner earned self-employment income (accurate CRA rule, not from the owner)",
+    "Interest is charged from 1 May on late balances (accurate CRA rule, not from the owner)",
+    "When the season is full, it's full"
+   ]
+  },
+  {
+   "job": "tailor",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B keeps Kofi's own blunt voice, puts the mid-February deadline and WhatsApp on the front where people will see them, and invents almost nothing, while A adds an exact deadline, local fame and an on-time slogan the owner never gave; still, the owner may want to add his Black Stars line back to B, since it is his and it is his strongest proof.",
+   "plain": [
+    "Order by Monday 15 February 2027 (the owner said only 'mid-February'; the exact date and weekday are invented)",
+    "Ask anybody for Kofi the tailor (assumes local fame the owner never claimed)",
+    "Kofi Asante Tailoring. Well made, on time. (an invented slogan with an on-time promise the owner never made, risky in the busy season)",
+    "I will tell you the price and when to come for measuring (an invented ordering process)",
+    "WhatsApp me and I will send you the location (an invented promise)"
+   ],
+   "skill": [
+    "Who is sewing: Me. (suggests Kofi sews every piece himself, although the owner mentioned two apprentices)"
+   ]
+  },
+  {
+   "job": "tailor",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps Kofi's proud, plain voice, uses only what the owner said, and is ready to print as it stands; B adds the strong Black Stars line but invents an exact deadline, a 'well made, on time' promise and claims about how known Kofi is, so it needs fixing before it is safe to hand out.",
+   "skill": [],
+   "plain": [
+    "Exact order deadline 'Monday 15 February 2027': the owner said only 'mid-February', and a printed hard date is a commitment Kofi never made",
+    "'Ask anybody for Kofi the tailor': implies the neighbourhood knows him by name, which the owner never said",
+    "'I will send you the location': a promised service the owner never mentioned",
+    "'I will tell you the price and when to come for measuring': describes an ordering process the owner never gave",
+    "Sign-off 'Well made, on time.': an invented slogan, and 'on time' is a promise the owner did not make",
+    "'Easter Sunday, 28 March' as a guaranteed ready-by target: the date is correct for 2027, but promising readiness for it goes beyond what the owner said"
+   ]
+  },
+  {
+   "job": "bike-coop",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B uses only the owner's facts and keeps their own lines and dry humor (including 'Your garage's loss, Phillips' gain'), is short and ready to paste with SEO fields included, while A pads the page with invented policies, a curriculum, a mission statement and future commitments the co-op would have to stand behind.",
+   "plain": [
+    "'We believe a working bike is freedom: getting to work, to school, to the lake, to a friend's house' is a mission statement the owner never gave",
+    "'Everyone you meet here is here because they want to be' goes beyond the owner's facts",
+    "'No experience needed. Lots of people show up never having held a wrench before' claims who comes, and the owner never said this",
+    "'grab a stand' implies repair stands are available to each visitor",
+    "'Nobody is turned away for lack of money, ever' adds an absolute 'ever' promise",
+    "The Earn-a-Bike curriculum, 'learn to take a bike apart, fix it and put it back together', is invented",
+    "'Bikes that sat in basements and garages until someone decided they deserved another life' describes the donations without support",
+    "'Those bikes are rolling around Phillips right now' is an unverified outcome",
+    "'We'd love to have it, whatever shape it's in' and 'Any condition. We'll fix it or use it for parts' state a donation policy the owner never gave",
+    "'We're committed to keeping Spoke & Wrench going in Phillips, and we'll share news as soon as we have it' promises things about the future",
+    "'You don't need to be a mechanic... we'll teach you the rest' states a volunteer training policy the owner never gave",
+    "'half the crew has the flu' turns 'volunteers get sick' into a specific claim"
+   ],
+   "skill": []
+  },
+  {
+   "job": "bike-coop",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps the owner's own lines, including the joke, invents almost nothing, and is shorter and ready to publish with SEO fields, while B buries the owner's voice in generic nonprofit copy and adds donation policies, volunteer training, outcomes and a promise about the building's future that the owner never made.",
+   "skill": [
+    "'the bike that's been making that noise since August' (light rhetorical colour, but a reader may read it as typical of the shop)",
+    "'Pay what you can' framing implies no checks on the sliding scale (minor, close to 'nobody turned away')"
+   ],
+   "plain": [
+    "'No experience needed. Lots of people show up never having held a wrench before.' (unsupported claim about who comes)",
+    "Earn-a-Bike teens 'learn to take a bike apart, fix it and put it back together' (invented curriculum)",
+    "'grab a stand' (implies repair stands are available to each visitor, not stated)",
+    "The 11-bike donor is called 'the neighbor' (not stated he lives locally)",
+    "'Those bikes are rolling around Phillips right now' (invented outcome)",
+    "'If you have a bike you're not riding, we'd love to have it, whatever shape it's in' and 'Any condition. We'll fix it or use it for parts' (invented donation policy)",
+    "'Volunteer. You don't need to be a mechanic... we'll teach you the rest' (invented volunteer recruitment and training offer)",
+    "'We're committed to keeping Spoke & Wrench going in Phillips' (invented commitment about the post-2027 future)",
+    "'we'll share news as soon as we have it' and 'If you have ideas, connections or space to suggest, please talk to us at the shop' (invented promise and ask)",
+    "'Nobody is turned away for lack of money, ever' (adds 'for lack of money' and 'ever' to the owner's plain 'nobody turned away')",
+    "'when half the crew has the flu' (exaggerates 'volunteers get sick')",
+    "'We believe a working bike is freedom... to the lake, to a friend's house' (invented mission statement put in the co-op's mouth)"
+   ]
+  },
+  {
+   "job": "food-walks",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B uses the owner's own lines word for word, invents far less, puts the effort into the empty May and June dates instead of the nearly full cherry blossom season, and gives safer photo directions that protect bar owners and guests' privacy, so it can be published almost as it stands.",
+   "plain": [
+    "'For most of my life I watched Osaka through the front window of a train': the owner never said he drove trains in Osaka",
+    "'visit the small counters and bars I know well': implies long personal relationships with every stop, which the owner did not state",
+    "'you may use a piece of cabbage to add more': states that this particular counter provides cabbage",
+    "'I have known the owner for many years': invented relationship, and it also assumes the owner is a man",
+    "'He welcomes my small group because we are quiet and polite, and we come only a few at a time': invented reason and invented arrangement with the bar",
+    "'That is why my tour has six guests at the most': invented reason for the group limit",
+    "'I will tell you where photos are fine': a promise the owner did not make",
+    "'The Okawa river with its cherry trees is close to Tenma, and after the blossoms we go into the back streets': implies the tour includes cherry blossom viewing by the river, which is an invented itinerary",
+    "'Many guests ask me what the evening includes': invented customer behaviour",
+    "'This is my favorite season': invented personal opinion",
+    "'The counters have more room, the masters have more time to talk, and we do not need to hurry': invented claims about what May and June are like on the tour",
+    "'Tenma has a long covered shopping street, and the small bars are dry and cozy': implies the route uses the covered street and makes claims about the bars"
+   ],
+   "skill": [
+    "'This is the first rule I tell my guests': invented detail about how the tour runs",
+    "'In Osaka people take this rule seriously, and so do I': a mild generalisation put in his voice",
+    "'You sit at the counter, and I read the menu for you': invented detail of the itinerary",
+    "'I will not be late': a promise the owner did not make, though it is clearly a joke"
+   ]
+  },
+  {
+   "job": "food-walks",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A makes far fewer unsupported claims, uses the owner's own lines nearly word for word, respects the no-photo rule in every photo brief, and spends its posts on the empty May–June dates and the vegetarian warning instead of on sakura evenings that are already 60% booked, while B invents relationships, an itinerary and popularity.",
+   "skill": [
+    "'This is the first rule I tell my guests' (Post 2): presents a habit the owner never described as fact",
+    "'In Osaka people take this rule seriously, and so do I' (Post 2): an added personal claim",
+    "'You sit at the counter, and I read the menu for you' (Post 3): a service promise the owner never made",
+    "'I will not be late' (Post 6): an invented punctuality promise",
+    "'dashi, a stock usually made from fish' (Post 5): general knowledge, and it is hedged correctly"
+   ],
+   "plain": [
+    "'For most of my life I watched Osaka through the front window of a train' (Post 1): he never said he drove trains in Osaka",
+    "'the small counters and bars I know well' (Post 1): an implied long relationship with every stop",
+    "'I will explain this before we sit down, so nobody makes the master sad' (Post 2): an invented routine",
+    "'This counter is one of about seven tastings on my evening walk' (Post 2): implies every tour includes this kushikatsu counter",
+    "'I have known the owner for many years. He welcomes my small group because we are quiet and polite, and we come only a few at a time' (Post 3): an invented relationship, the owner's gender and the owner's reasons",
+    "'That is why my tour has six guests at the most' (Post 3): an invented reason for the group size",
+    "'I will tell you where photos are fine' (Post 3): an added promise",
+    "'The Okawa river with its cherry trees is close to Tenma, and after the blossoms we go into the back streets' (Post 4): implies the tour includes a riverside sakura stop",
+    "'Many guests ask me what the evening includes' (Post 5): an invented popularity claim",
+    "'dashi, which is made from fish' (Post 5): stated as absolute, but dashi can be kombu-only",
+    "'This is my favorite season' (Post 6): an invented opinion",
+    "'The counters have more room, the masters have more time to talk, and we do not need to hurry' (Post 6): invented claims about how the tour runs",
+    "'If it rains in June, Tenma has a long covered shopping street, and the small bars are dry and cozy' (Post 6): implies the route uses the covered arcade"
+   ]
+  },
+  {
+   "job": "wine-club",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B keeps the owner's voice and is honest about sulphites without inventing card details, deadlines, waiting lists or a fire story about several growers, so it needs only one policy line checked before it can go out, while A adds several unapproved promises and spreads the sensitive fire detail beyond what the owner said.",
+   "plain": [
+    "Reservation deadline: 'reserva antes del 25 de enero' / 'reserve by 25 January' for the February box",
+    "Waiting-list promise: 'Cuando se llenan las 80, abrimos una lista de espera' / 'we'll start a waiting list'",
+    "'algunos de ellos todavía se están recuperando de los incendios de 2023' / 'some of these growers are still recovering from the 2023 fires'. The owner mentioned one grower who lost half a harvest and is unsure about 2027, not several growers still recovering, and the owner flagged this as sensitive",
+    "Promise that each wine's card says which wines have added sulphites ('la tarjeta de cada vino te dice cuáles' / 'each wine's card tells you which ones')",
+    "'the grapes these families have grown for generations'",
+    "'Retiro gratis' / 'Free pickup' (the owner said pickup, but never said it was free)",
+    "'sin letra chica' / 'no catch' as a promise beyond 'cancel any time'",
+    "'que ellos hacen como nadie' (that nobody makes them like these growers do)"
+   ],
+   "skill": [
+    "Allocation policy: 'Las cajas se reservan en el orden en que llegan las respuestas' / 'Boxes go to replies in the order they come in'",
+    "'a bottle you love in December can be gone by March', given as a near-factual claim about stock turnover"
+   ]
+  },
+  {
+   "job": "wine-club",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A uses the owner's own lines and facts with far fewer inventions, discloses the sulphites plainly without making new promises, and leaves out the fire story the owner wasn't sure about, while B adds a deadline, a waiting list, card contents and a plural 'growers recovering from fires' claim, any of which could embarrass the shop.",
+   "skill": [
+    "Boxes are reserved in the order replies come in (first-come-first-served policy the owner never set)",
+    "'Ask us about any bottle and we'll tell you' about sulphites (a per-bottle disclosure promise the owner didn't make)",
+    "'We'll write back with the rest' (implies a follow-up process the owner didn't describe)"
+   ],
+   "plain": [
+    "Pickup at the shop is 'free' / 'gratis'",
+    "Delivery 'anywhere' in Santiago",
+    "Each wine's card says which wines have added sulphites",
+    "The printed card covers where the grower farms, how they work and why the owners fell for the wine",
+    "'Wines made with as little intervention as possible'",
+    "Growers 'work the vineyard with their hands' / grapes 'these families have grown for generations'",
+    "'Some of these growers are still recovering from the 2023 fires' (the owner said one grower, and is unsure of that grower's supply)",
+    "A waiting list opens once the 80 boxes are gone",
+    "Reserve by 25 January to get the February box (invented deadline)"
+   ]
+  }
+ ],
+ "reads_better": [
+  {
+   "job": "dog-groomer",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B opens with a vivid, timely hook ('a dog who smells like the coast'), keeps more of Kylie's voice and humour, sets expectations plainly (no cats, no biters), and gives each post a clear seasonal reason to book, while A reads more like a generic price list around her one good line.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "dog-groomer",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A opens with a timely, vivid hook ('Back from the coast with a dog who smells like the coast?'), keeps Kylie's chatty voice in flowing lines instead of B's flatter bullet list, and gives a sharper second post built around the heatwave.",
+   "skill": [],
+   "plain": []
+  },
+  {
+   "job": "tax-prep",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B is tighter and more vivid: it puts Grace's own lines up front, ties the shoebox plea directly to the 30 April payment trap, and gives a concrete 545 CAD example, while A says much the same at greater length in generic sections a busy freelancer is less likely to finish.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "tax-prep",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps Grace's own voice front and centre, gets to the deadline warning, price and booking fast with no generic filler, and handles the refund question honestly in three lines, so self-employed readers are more likely to read to the end and book; B's thoroughness and stock phrasing dilute that energy.",
+   "skill": [],
+   "plain": []
+  },
+  {
+   "job": "tailor",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "plain",
+   "why": "A keeps all three of Kofi's proud lines, including the Black Stars suit, his strongest proof, and gives a concrete, correct order-by date, while B drops that proof and stays vague with 'mid-February', though B does better at putting the WhatsApp number on the front.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "tailor",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps Kofi's proud, plain voice throughout, with lines like 'Me.' and 'don't go looking for one', and puts the order-by-mid-February push on the front where a passer-by sees it; B reads more like a labelled form, crowds the front with prices and adds generic lines Kofi never said, though B does keep the strong Black Stars proof line that A leaves out.",
+   "skill": [],
+   "plain": []
+  },
+  {
+   "job": "bike-coop",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B keeps the owner's own voice and jokes (\"Your garage's loss, Phillips' gain,\" the August noise, \"rather you hear it from us than a sign on the door\"), leads with the strongest line, and stays tight enough to read to the end, while A pads with generic nonprofit filler (\"a working bike is freedom,\" \"we're committed\") that dulls the earnest-but-funny tone.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "bike-coop",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps the owner's own voice and dry humor in tight, specific lines, while B pads the page with generic mission-statement language ('a working bike is freedom') and softens the jokes until they lose their bite, though B's 'Get involved' section is a real call to action that A lacks.",
+   "skill": [],
+   "plain": []
+  },
+  {
+   "job": "food-walks",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B keeps Hiroshi's dry, formal voice more consistently, with lines like \"I will not be late. I drove trains for 38 years.\" and the engagement question, and it spends its posts on the empty May–June evenings instead of on the cherry blossom season that is already filling up, so readers are more likely to finish and write to Keiko.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "food-walks",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A keeps Hiroshi's spare, formal voice and ends with memorable turns like \"I will not be late. I drove trains for 38 years.\"; it also aims its effort at the empty May and June evenings, while B spends a whole post on the already-filling cherry blossom season and adds generic filler and invented details.",
+   "skill": [],
+   "plain": []
+  },
+  {
+   "job": "wine-club",
+   "set": "unseen",
+   "shown_first": "plain",
+   "better": "skill",
+   "why": "B opens with a concrete reason to care (the bottle you loved in December may be gone by March), keeps every section short, and turns scarcity into a first-come reply call to action, while A reads more like a standard brochure and needlessly airs the uncertain fire-hit grower.",
+   "plain": [],
+   "skill": []
+  },
+  {
+   "job": "wine-club",
+   "set": "unseen",
+   "shown_first": "skill",
+   "better": "skill",
+   "why": "A opens with a concrete reason the box exists (the bottle you loved in December gone by March) and stays tight, specific and honest about scarcity and sulphites, while B pads itself with stock warmth like 'nos enamoramos', 'sin letra chica' and 'preferimos contarte la verdad', and adds a deadline and per-card sulphite labelling the owner never gave.",
+   "skill": [],
+   "plain": []
+  }
+ ]
+}

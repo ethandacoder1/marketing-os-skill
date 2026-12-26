@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing OS: marketing that waits for your yes</title>
 <meta name="description" content="A free, open-source Claude Code skill. It writes the posts, makes the videos, audits the site and reports back. Nothing goes out until you sign it.">
+<link rel="canonical" href="https://marketingosskill.netlify.app/">
+<meta property="og:url" content="https://marketingosskill.netlify.app/">
 <meta name="theme-color" content="#eef3fa">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marketing that waits for your yes">
@@ -72,7 +74,7 @@
     <ul id="tiles" aria-hidden="true"></ul>
   </div>
   <p class="answer" id="answer" role="status"></p>
-  <p class="fine">This is the real routing table from the repository, running in your browser. Each desk is an audited specialist with its own playbook.</p>
+  <p class="fine">These are the keywords from the repository, running in your browser. In Claude Code they&rsquo;re only a first guess: Claude reads the whole list and picks the desk itself.</p>
 </section>
 
 <section class="pressroom" id="passes">
@@ -82,7 +84,7 @@
       <ol id="steps">
         <li><h3>Evidence</h3><p>It reads your site and your code first, and files what it saw with the date. What it can&rsquo;t find stays marked as unknown.</p></li>
         <li><h3>Draft</h3><p>It writes the post, the script or the page from that file, in a folder on your computer.</p></li>
-        <li><h3>Check</h3><p>Every line is read for claims it can&rsquo;t back up. Then a second reviewer, who isn&rsquo;t allowed to edit, argues with it.</p></li>
+        <li><h3>Check</h3><p>A claim has to point at the exact words that prove it, or it goes. Then a second reviewer, who isn&rsquo;t allowed to edit, argues with it.</p></li>
         <li><h3>You</h3><p>You sign the exact version with your own passphrase. Change one comma afterwards and the signature no longer fits.</p></li>
       </ol>
     </div>
@@ -118,7 +120,7 @@
     </div>
     <div class="verdict"><div class="mark2" id="verdict"></div><ul id="notes" role="status"></ul></div>
   </div>
-  <p class="fine">These are the product&rsquo;s own patterns. They catch the obvious ones, which is why a reviewer and then you come after them.</p>
+  <p class="fine">These are the product&rsquo;s own patterns. They caught 60 of 100 false lines they had never seen, which is why a reviewer and then you come after them.</p>
 </section>
 
 <section class="pile" id="pile">
@@ -164,16 +166,17 @@ will be judged gently.
 
 <section class="install" id="install">
   <h2 class="big"><span>SET IT UP</span><span>IN TWO COMMANDS.</span></h2>
-  <div class="tabs" role="tablist" aria-label="Your computer"><button type="button" role="tab" id="t-win" aria-controls="cmds" aria-selected="true">Windows</button><button type="button" role="tab" id="t-nix" aria-controls="cmds" aria-selected="false" tabindex="-1">Mac and Linux</button></div>
+  <div class="tabs" role="tablist" aria-label="How to install"><button type="button" role="tab" id="t-win" aria-controls="cmds" aria-selected="true">As a plugin</button><button type="button" role="tab" id="t-nix" aria-controls="cmds" aria-selected="false" tabindex="-1">In your own folder</button></div>
   <ol class="cmds" id="cmds" role="tabpanel" aria-labelledby="t-win">
-    <li><p>Get the code, and step into it.</p><div class="code"><code>git clone https://github.com/ethandacoder1/marketing-os-skill; cd marketing-os-skill</code><button type="button">Copy</button></div></li>
-    <li><p>Add the skill to Claude Code.</p><div class="code"><code data-nix="python3 tools/install.py">python tools/install.py</code><button type="button">Copy</button></div></li>
-    <li><p>Open a new Claude Code chat, in any folder, and ask.</p><div class="code"><code>/marketing-os make a launch video for my bakery</code><button type="button">Copy</button></div></li>
+    <li><p data-nix="In your own terminal, get the code and step into it.">In Claude Code, tell it where the skill lives.</p><div class="code"><code data-nix="git clone https://github.com/ethandacoder1/marketing-os-skill; cd marketing-os-skill">/plugin marketplace add ethandacoder1/marketing-os-skill</code><button type="button">Copy</button></div></li>
+    <li><p data-nix="Add the skill to Claude Code. On Mac and Linux, type python3.">Install it.</p><div class="code"><code data-nix="python tools/install.py">/plugin install marketing-os@marketing-os</code><button type="button">Copy</button></div></li>
+    <li><p>Open a new Claude Code chat, in any folder, and ask.</p><div class="code"><code data-nix="/marketing-os write a week of posts for my bakery">/marketing-os:marketing-os write a week of posts for my bakery</code><button type="button">Copy</button></div></li>
   </ol>
-  <p class="need">You need <a href="https://claude.com/claude-code">Claude Code</a>, <a href="https://www.python.org/downloads/">Python 3.11 or newer</a> and <a href="https://git-scm.com/downloads">Git</a>. Videos also need Node.js, ffmpeg and Chrome; <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/docs/VIDEO.md">the video guide</a> has the one extra command.</p>
+  <p class="need">You need <a href="https://claude.com/claude-code">Claude Code</a>, <a href="https://www.python.org/downloads/">Python 3.11 or newer</a> and <a href="https://git-scm.com/downloads">Git</a>. For videos, choose your own folder, and add Node.js, ffmpeg and Chrome; <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/docs/VIDEO.md">the video guide</a> has the one extra command.</p>
   <div class="faq">
-    <details><summary>Does it post for me?</summary><p>No. You get the file, the caption, the links and a checklist for each app, and you press post. Automatic posting stays off until there is a safe place to keep your login.</p></details>
+    <details><summary>Does it post for me?</summary><p>No. You get the file, the caption, the links and a checklist for each app, and you press post. If you connect Buffer, a text post you signed can wait there as a draft. Publishing it is still your click.</p></details>
     <details><summary>What does it cost?</summary><p>The skill is free under the MIT license. Your chats use your own Claude plan. No paid service is switched on, and if you add one, a $25 a month limit is written into the code; settings can lower it, not raise it.</p></details>
+    <details><summary>Will it sound like me?</summary><p>It tries. Show it a few things you wrote, or let it find them. It remembers what you change in its drafts, and it flags the phrases every AI uses.</p></details>
     <details><summary>What can I use it for?</summary><p>Any project: a business, website, app, shop, event or idea. It learns the project from its website, its code or one sentence from you.</p></details>
     <details><summary>Where do my files go?</summary><p>They stay in a folder on your computer, and the skill has no tracking. Claude reads what it works on, as in any Claude Code chat.</p></details>
     <details><summary>Can it get things wrong?</summary><p>Yes. The checks are patterns and a second opinion, not proof. Read what you sign. The <a href="https://github.com/ethandacoder1/marketing-os-skill/blob/main/SECURITY.md">security page</a> lists what it does not protect against.</p></details>

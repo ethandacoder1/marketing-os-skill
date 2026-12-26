@@ -1,0 +1,13 @@
+{
+  "name": "marketing-os",
+  "owner": {
+    "name": "ethandacoder1"
+  },
+  "plugins": [
+    {
+      "name": "marketing-os",
+      "source": "./",
+      "description": "Marketing for anything you're building. Every claim needs proof, and nothing goes out until you sign it."
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """It has to work for any project: no website, an app on this machine, links to a store, other platforms, unusual requests."""
+import importlib.util
 import json
 import os
 import subprocess
@@ -9,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from base import HTML, ROOT, Case
-from mos import creative, fetch, kill, posting, registry, sources, workspace
+from mos import __version__, creative, fetch, kill, posting, registry, sources, workspace
 from mos.core import MosError
 
 ABOUT = "A Saturday pottery class for beginners in a small studio"
@@ -183,16 +184,39 @@ class Sources(unittest.TestCase):
 class Install(unittest.TestCase):
     def test_launcher_points_at_this_folder_and_spares_other_skills(self):
         with tempfile.TemporaryDirectory() as d:
-            run = lambda: subprocess.run([sys.executable, str(ROOT / "tools/install.py"), d], capture_output=True, text=True)
+            run = lambda: subprocess.run([sys.executable, str(ROOT / "tools/install.py"), "--home", d], capture_output=True, text=True)
             self.assertEqual(run().returncode, 0)
             f = Path(d, ".claude/skills/marketing-os/SKILL.md")
             text = f.read_text(encoding="utf-8")
             self.assertIn(ROOT.as_posix() + ("/mos.cmd" if sys.platform == "win32" else "/mos.sh"), text)
             self.assertNotIn("{{", text)
+            self.assertTrue(Path(d, ".claude/agents/mos-qa.md").is_file())
             self.assertEqual(run().returncode, 0)
             f.write_text("someone else's skill")
             self.assertNotEqual(run().returncode, 0)
             self.assertEqual(f.read_text(), "someone else's skill")
+
+    def test_asking_for_help_installs_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(ROOT / "tools/install.py"), "--help"], capture_output=True, text=True, cwd=d)
+            self.assertEqual((r.returncode, list(Path(d).iterdir())), (0, []))
+            r = subprocess.run([sys.executable, str(ROOT / "tools/install.py"), "--data", str(Path(d, "nowhere")), "--home", d], capture_output=True, text=True, cwd=d)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_the_plugin_is_the_same_skill(self):
+        spec = importlib.util.spec_from_file_location("plugin_tool", ROOT / "tools" / "plugin.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        text = (ROOT / "plugin/marketing-os/SKILL.md").read_text(encoding="utf-8")
+        self.assertEqual(text, m.build(), "run: python tools/plugin.py")
+        self.assertNotIn("{{", text)
+        p = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(p["version"], __version__)
+        for f in p["agents"] + p["skills"]:
+            self.assertTrue((ROOT / f).exists(), f)
+        for f in ("launcher/SKILL.md", "plugin/marketing-os/SKILL.md", ".claude/settings.json"):  # the guard stands in front of Buffer however the skill is installed
+            self.assertRegex((ROOT / f).read_text(encoding="utf-8"), r"mcp__\.\*\[Bb\]uffer(?s:.*)(?:tools/guard\.py|mos\.sh\\?\"? guard)", f)
 
 
 class Platforms(Case):

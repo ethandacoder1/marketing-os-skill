@@ -17,3 +17,5 @@ node_modules/
 workspaces/*
 !workspaces/.gitkeep
 .DS_Store
+# Where projects are kept, when that is not here (tools/install.py --data).
+.data-folder

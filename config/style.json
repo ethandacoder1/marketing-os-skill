@@ -1,0 +1,14 @@
+{
+ "note": "Phrases that make copy sound machine-made. Regular expressions, capitals ignored. A project's own samples can allow any of them.",
+ "cliches": [
+  "\\bin today['’]s (?:\\w+[- ]){0,3}(?:world|age|landscape|era|market)\\b", "\\bunlock(?:s|ing)? (?:your|the|a|new|endless)\\b", "\\bunleash", "\\belevat(?:e|es|ing) your\\b",
+  "\\bsupercharge", "\\bseamless", "\\beffortless", "\\bdelve", "\\btapestry\\b", "\\btestament to\\b", "\\brevolutioni[sz]", "\\bcutting[- ]edge\\b", "\\bgame[- ]chang(?:er|ing)\\b",
+  "\\b(?:to|at) the next level\\b", "\\blook no further\\b", "\\btreasure trove\\b", "\\bembark on\\b", "\\bsay goodbye to\\b", "\\bare you ready to\\b", "\\bready to take your\\b",
+  "\\bwhether you['’]re an? .{3,40} or an? ", "\\bgone are the days\\b", "\\bpicture this\\b", "\\bbuckle up\\b", "\\blet['’]s (?:dive|unpack|face it)\\b", "\\bdive (?:in|into|deep)\\b", "\\bharness the\\b",
+  "\\bempower(?:s|ing)? (?:you|your|teams|businesses)\\b", "\\bin the realm of\\b", "\\bone[- ]stop[- ]shop\\b", "\\btransform the way\\b", "\\bjourney (?:of|to|toward)\\b", "\\bnestled in\\b",
+  "\\b(?:it|this|that)(?:['’]s| is)(?: not|n['’]t) (?:just|only|simply) [^.!?\\n]{2,60}[,.;:—–-]+\\s*(?:it|this|that)(?:['’]s| is)\\b", "\\bnot (?:just|only) an? [^.!?\\n,]{2,40}, (?:but|it['’]s) an?\\b",
+  "\\bno \\w+[.,] no \\w+[.,] (?:just|no|only)\\b", "\\bhere['’]s the (?:thing|kicker|truth)\\b", "\\blet that sink in\\b", "\\bthe best part\\?"
+ ],
+ "max_emoji": 4,
+ "max_dashes_per_100_words": 2
+}

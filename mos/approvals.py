@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from . import adapters, audit, budget, kill
+from . import adapters, audit, budget, claims, kill
 from .core import MosError, canonical, iso, now, parse_time, sha, sha_file
 from .db import tx
 
@@ -83,6 +84,15 @@ def policy_hash(ctx) -> str:
     return sha_file(ctx.root / "config" / "policy.toml")
 
 
+def _words(payload) -> str:
+    """Every piece of text in a payload, whatever it is called."""
+    if isinstance(payload, dict):
+        return "\n".join(_words(v) for v in payload.values())
+    if isinstance(payload, (list, tuple)):
+        return "\n".join(map(_words, payload))
+    return payload if isinstance(payload, str) else ""
+
+
 def stage(ctx, bid: str, type_: str, account_id: str, payload: dict, assets: list[str] | None = None,
           scheduled_at: str | None = None, max_cost_usd=0, reservation: str | None = None,
           task_id: str | None = None, staged_by: str = "agent") -> str:
@@ -95,6 +105,12 @@ def stage(ctx, bid: str, type_: str, account_id: str, payload: dict, assets: lis
         adapters.check_account(ctx, bid, type_, account_id)
     if type_ == "outreach.email":
         outreach.check(ctx, bid, payload)
+    elif not local:  # nothing the public will read is even queued with an unproven claim in it
+        bad = claims.check_text(_words(payload), claims.known(ctx, bid), public=True)
+        if bad:
+            raise MosError("claims: " + "; ".join(bad))
+    if type_ in HANDOFF and (set(payload) != {"text", "platform", "campaign"} or not str(payload["text"]).strip()):
+        raise MosError("a Buffer draft has text, platform and campaign")
     if scheduled_at:
         parse_time(scheduled_at)
     sweep(ctx, bid)
@@ -224,7 +240,37 @@ def preflight(ctx, bid: str, r) -> dict:
     return m
 
 
+HANDOFF = {"buffer.draft"}  # an approved action that Claude's own connector carries out
+
+
+def handoff_call(account: str, payload: dict) -> dict:
+    """The only arguments the guard lets through."""
+    meta = {"facebook": {"facebook": {"type": "post"}}}.get(payload["platform"])
+    return {"channelId": account, "schedulingType": "automatic", "text": payload["text"], "saveToDraft": True, **({"metadata": meta} if meta else {})}
+
+
+def handed_over(ctx, bid: str, aid: str, post_id: str = "", refused: str = "") -> dict:
+    """What Buffer answered. Without a post id or a plain refusal, nobody knows, and it is never tried again."""
+    r = get(ctx, bid, aid)
+    if r["type"] not in HANDOFF or r["status"] != "executing":
+        raise MosError(f"{aid} is {r['status']}; only a post that was just handed over can be closed")
+    if post_id and refused:
+        raise MosError("give the post id or the refusal, not both")
+    if post_id and not re.fullmatch(r"[0-9a-f]{24}", post_id):
+        raise MosError("a Buffer post id is 24 characters, 0-9 and a-f")
+    status, note = ("verified", {"receipt_id": f"buffer:{post_id}"}) if post_id else ("failed", {"error": refused}) if refused.strip() else ("unknown_outcome", {"error": "no clear answer from Buffer"})
+    with tx(ctx.db) as c:
+        c.execute("UPDATE actions SET status=?, receipt=?, updated_at=? WHERE id=? AND status='executing'", (status, canonical(note).decode(), iso(), aid))
+        _follow(c, r, status)
+        audit.log(c, "executor", f"action.{status}", bid, id=aid, receipt=note)
+    return {"action": aid, "status": status, "receipt": note}
+
+
 def execute(ctx, bid: str, aid: str) -> dict:
+    if get(ctx, bid, aid)["type"] in HANDOFF:
+        from . import guard
+        if not guard.standing(ctx):
+            raise MosError("first call Buffer's list_channels, so the guard shows it is watching. If this still appears, the guard is not running here: post by hand from the kit")
     from . import outreach
     r = get(ctx, bid, aid)
     m = preflight(ctx, bid, r)
@@ -240,6 +286,9 @@ def execute(ctx, bid: str, aid: str) -> dict:
         _follow(c, r, "executing")
         audit.log(c, "executor", "action.claim", bid, id=aid)
     payload = json.loads(r["payload"])
+    if r["type"] in HANDOFF:
+        return {"action": aid, "status": "executing", "call": {"tool": "create_post", "arguments": handoff_call(m["account_id"], payload)},
+                "next": "call Buffer's create_post once with exactly these arguments, then run `handed-over` with the post id it returns"}
     try:
         receipt = _local(ctx, bid, r["type"], payload) if r["type"] in LOCAL_TYPES else \
             adapters.for_type(ctx, r["type"]).execute_approved(aid, m["account_id"], payload)

@@ -15,9 +15,9 @@ import sys
 import time
 import uuid
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, unescape
 
-from . import audit, backup, experiments, fetch, kill, measure, posting, workspace
+from . import audit, backup, claims, experiments, fetch, kill, measure, posting, workspace
 from .core import MosError, iso, now, parse_time, redact
 from .db import tx
 
@@ -80,9 +80,9 @@ def _cron(*args: str) -> subprocess.CompletedProcess:
         return subprocess.CompletedProcess(args, 0 if mine else 1, "", "")
     keep = [x for x in lines if x not in mine]
     if args[0] == "/Create":
-        xml = Path(args[args.index("/XML") + 1])
-        hour, minute = re.search(r"T(\d\d):(\d\d)", xml.read_text(encoding="utf-16")).groups()
-        where, py = shlex.quote(str(xml.resolve().parents[1])), shlex.quote(sys.executable)
+        xml = Path(args[args.index("/XML") + 1]).read_text(encoding="utf-16")
+        hour, minute = re.search(r"T(\d\d):(\d\d)", xml).groups()
+        where, py = shlex.quote(unescape(re.search(r"<WorkingDirectory>(.*?)</WorkingDirectory>", xml)[1])), shlex.quote(sys.executable)
         keep.append(f"{int(minute)} {int(hour)} * * * cd {where} && {py} -m mos.schedule {MARK}".replace("%", "\\%"))
     return call("-", input="".join(f"{x}\n" for x in keep))
 
@@ -95,7 +95,9 @@ def on(ctx, at: str = "08:00", projects: list[str] | None = None, claude: bool =
         raise MosError("time looks like 08:00")
     for b in projects or []:
         ctx.require_business(b)
-    f = ctx.root / "runtime" / "schedule.xml"
+    if os.environ.get("MOS_DATA"):
+        raise MosError("MOS_DATA is set only in this window, so the daily run would not see it; use `tools/install.py --data <folder>` instead")
+    f = ctx.data / "runtime" / "schedule.xml"
     f.write_text(task_xml(ctx.root, at), encoding="utf-16")
     r = tasks("/Create", "/TN", TASK, "/XML", str(f), "/F")
     f.unlink(missing_ok=True)
@@ -200,14 +202,16 @@ def _claude(ctx, bid: str) -> str:
     exe = shutil.which("claude")
     if not exe:
         raise MosError("Claude Code is not installed for the command line")
-    safe = ("status", "route", "sources", "evidence", "evidence-add", "task-new", "task-advance", "handoff", "qa", "metrics-report", "learn")
+    safe = ("status", "route", "sources", "evidence", "evidence-add", "task-new", "task-advance", "handoff", "qa", "check", "experts", "claims", "claim-add", "voice", "posts-check", "metrics-report", "learn")
     calls = [f"{shell}({how} {c}:*)" for shell in ("Bash", "PowerShell") for how in ("python -m mos", f"{ctx.root.as_posix()}/{'mos.cmd' if sys.platform == 'win32' else 'mos.sh'}") for c in safe]
+    at = "" if ctx.data == ctx.root else "/" + re.sub(r"^([A-Za-z]):", lambda m: "/" + m[1].lower(), ctx.data.as_posix())
     try:
         r = subprocess.run([exe, "-p", f"/marketing-os Scheduled run for {bid}. Nobody is watching. Read its newest daily report, do the one next action as a local draft, "
                             "and stop. Stage, send, post and spend nothing. If something is missing, write down what.",
                             "--max-turns", str(CLAUDE_TURNS), "--output-format", "json", "--allowedTools", "Read", "Grep", "Glob",
                             *calls,
-                            "Write(/workspaces/**)", "Edit(/workspaces/**)", "--disallowedTools", "Edit(/workspaces/*/approvals/**)", "Write(/workspaces/*/business.toml)", "Edit(/workspaces/*/business.toml)"],
+                            f"Write({at}/workspaces/**)", f"Edit({at}/workspaces/**)", "--disallowedTools", f"Edit({at}/workspaces/*/approvals/**)", f"Write({at}/workspaces/*/business.toml)", f"Edit({at}/workspaces/*/business.toml)",
+                            *(["--add-dir", str(ctx.data)] if at else [])],
                            cwd=ctx.root, env=clean_env(), capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, timeout=CLAUDE_MIN * 60)
     except subprocess.TimeoutExpired:
         raise MosError(f"stopped after {CLAUDE_MIN} minutes") from None
@@ -254,7 +258,7 @@ def run(ctx, fetcher=fetch.get, sleep=time.sleep, claude=_claude, force: bool = 
     if not _done(ctx, None, "backup", 1):
         did.append(_record(ctx, None, "backup", lambda: backup.make(ctx)))
     waiting = ctx.db.execute("SELECT COUNT(*) FROM actions WHERE status='pending'").fetchone()[0]
-    (ctx.root / "runtime" / "today.md").write_text(
+    (ctx.data / "runtime" / "today.md").write_text(
         f"# Marketing OS, {dt.datetime.now():%A %d %B %Y, %H:%M}\n\n" + ("\n".join(f"- {x['project'] or 'everything'}, {x['kind']}: {x['status']}. {x['detail']}" for x in did)
         or "- nothing was due") + f"\n\nWaiting for your approval: {waiting}. Nothing was posted, sent or spent.\nTurn this off: mos schedule off\n", encoding="utf-8", newline="\n")
     return {"ran": True, "jobs": did, "summary": "runtime/today.md"}
@@ -270,7 +274,8 @@ def weekly(ctx, bid: str) -> dict:
     safe = lambda t: re.sub(r"[\[\]\r\n]", " ", str(t))
     numbers = measure.lines(ctx, bid) or ["[gap] insufficient data: no analytics have been imported"]
     learned = posting.learn(ctx, bid)
-    posts = [f"[owner] {p}: {safe(x['verdict'])}" for p, x in learned.items() if isinstance(x, dict)] or ["[gap] no posts logged"]
+    posts = [f"[owner] {p}: " + (f"keep openings like: {safe(x['keep'])} ({safe(x['because'])})" if x.get("keep") else safe(x.get("because") or x["verdict"])) for p, x in learned.items() if isinstance(x, dict)] or ["[gap] no posts logged"]
+    trying = [f"[proposal] {p}: next, test {x['test_next']}" for p, x in learned.items() if isinstance(x, dict) and x.get("test_next")]
     tests = [f"[observed] {x['id']} finished: {x['result']['verdict']}" + (f" ({'; '.join(x['result']['why'])})" if x["result"]["why"] else "") + f" (ev:{x['result']['evidence']})"
              if x["status"] == "decided" else f"[gap] {x['id']} is {x['status']}" for x in experiments.listing(ctx, bid)
              if x["status"] != "decided" or x["result"]["ended_at"] >= since]
@@ -284,9 +289,8 @@ def weekly(ctx, bid: str) -> dict:
     text = (f"# Weekly report: {bid}\n\nWeek to {now():%Y-%m-%d}. Made without Claude, from files on this computer. A change is not proof of a cause.\n\n"
             f"## What changed\n{lst(numbers, '')}\n\n## What worked\n{lst(posts, '')}\n\n## Tests\n{lst(tests, 'none running')}\n\n"
             f"## What did not\n{lst(bad, 'nothing failed or was rejected')}\n- {len(stale)} pieces of evidence are out of date\n\n"
-            f"## Next\n- [proposal] {gate[0]}: {gate[2]}\n\n## Waiting for you\n{lst(pending, 'nothing')}\n")
-    known = {e["id"]: e["state"] for e in ev}
-    problems = workspace.check_text(text, known)
+            f"## Next\n- [proposal] {gate[0]}: {gate[2]}\n" + "".join(f"- {x}\n" for x in trying) + f"\n## Waiting for you\n{lst(pending, 'nothing')}\n")
+    problems = claims.check_text(text, claims.known(ctx, bid))
     if problems:
         raise MosError("the weekly report did not pass its checks: " + "; ".join(problems)[:300])
     out = ctx.ws(bid, "reports", f"weekly-{now():%Y-%m-%d}.md")
@@ -297,8 +301,8 @@ def weekly(ctx, bid: str) -> dict:
 
 def main() -> int:
     """Started with no window, so everything worth knowing goes to a file."""
-    from .core import Ctx, find_root
-    log = find_root() / "runtime" / "schedule.log"
+    from .core import Ctx, find_data, find_root
+    log = find_data(find_root()) / "runtime" / "schedule.log"
     log.parent.mkdir(exist_ok=True)
     if log.is_file() and log.stat().st_size > 500_000:
         log.replace(log.with_suffix(".old.log"))

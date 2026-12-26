@@ -14,6 +14,8 @@
   A reservation stays held until a receipt settles it. No automatic upgrade, no paid fallback.
 - **Outreach:** published role contacts only, one signature per email. US law (CAN-SPAM) covers business email too: honest sender and subject,
   a real postal address, a working opt-out. Other countries may need consent first. No SMS without consent.
+- **Claims:** a number, crowd, superlative, promise, health effect, deadline or endorsement passes only as a proven claim, quoted from its source. The project's own
+  website cannot prove its own popularity, and the owner's word cannot prove a health effect or an endorsement.
 - **Content:** disclose AI use where required (`config/platforms.json`; Instagram asks for its label on realistic AI voices). Rights manifest for every asset. No fake reviews, endorsements or engagement.
   Extra care with minors and student data.
 - **Kill switch:** `kill <business|global> "<reason>"` cancels everything staged or approved. Resuming needs an owner-signed `policy.resume`.

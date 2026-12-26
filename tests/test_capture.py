@@ -10,11 +10,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from base import HTML, ROOT, Case
+from base import HTML, ROOT, TOOLS, Case, place
 from mos import creative, kill
 from mos.core import MosError
 
-HOME = ROOT / "skills/demo-video"
+HOME = TOOLS / "skills/demo-video"
 PAGE = """<h1 id=s></h1><button id=w onclick="fetch('/save',{method:'POST',body:1});navigator.sendBeacon('/beacon',1);
 fetch('/p',{method:'PATCH'}).catch(()=>0);fetch('/d',{method:'DELETE'}).catch(()=>0);new WebSocket('ws://'+location.host+'/ws');w.textContent='done'">rate card</button>
 <button id=d>Delete deck</button><button id=u>Upgrade now</button><form action=/form method=post><button id=f>Next</button></form>
@@ -170,7 +170,6 @@ class Wrapper(Case):
 
     def test_exceptions_must_be_one_exact_url_and_are_part_of_the_signed_profile(self):
         (self.d / "shots.json").write_text('{"base": "https://acme-cards.com", "steps": []}')
-        real = lambda c, e: ROOT / e["path"]
         self.edit("acme", "[modules]", "capture_posts = []\n[modules]")
         before = creative.workspace.profile_hash(self.ctx, "acme")
         (self.tmp / "prof" / "acme").mkdir(parents=True)
@@ -179,7 +178,7 @@ class Wrapper(Case):
             keep = t.read_text()
             t.write_text(keep.replace("capture_posts = []", f'capture_posts = ["{bad}"]'))
             self.assertNotEqual(creative.workspace.profile_hash(self.ctx, "acme"), before)
-            with mock.patch.dict(os.environ, {"MOS_PROFILE_DIR": str(self.tmp / "prof")}), mock.patch.object(creative.registry, "location", real):
+            with mock.patch.dict(os.environ, {"MOS_PROFILE_DIR": str(self.tmp / "prof")}), mock.patch.object(creative.registry, "location", place):
                 with self.assertRaisesRegex(MosError, "exact https URL", msg=bad):
                     creative.capture(self.ctx, "acme", "camp")
             t.write_text(keep)

@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import __version__, adapters, approvals, audit, backup, budget, creative, experiments, kill, measure, outreach, posting, registry, schedule, seo, sources, workspace
+from . import __version__, adapters, approvals, audit, backup, budget, claims, creative, experiments, kill, measure, outreach, posting, posts, registry, schedule, seo, sources, voice, workspace
 from .core import Ctx, MosError, redact, sha
 
 
@@ -18,7 +18,8 @@ def _tty():
 
 def status(ctx, a):
     out = {"version": __version__, "owner_key_pinned": bool(ctx.db.execute("SELECT 1 FROM meta WHERE key='owner_pubkey'").fetchone()),
-           "audit": audit.verify(ctx.db)[1], "external_writes": "none available (mock adapter only)", "businesses": {}}
+           "audit": audit.verify(ctx.db)[1], "external_writes": "none from here; a post you signed can be saved as a draft in your own Buffer",
+           "projects_in": ctx.data.as_posix(), "businesses": {}}
     for r in ctx.db.execute("SELECT id FROM businesses ORDER BY id"):
         b = r["id"]
         if a.business and b != a.business:
@@ -79,6 +80,16 @@ def scheduled(ctx, a):
     return {"off": schedule.off, "status": schedule.status, "run": lambda c: schedule.run(c, force=True)}[a.what](ctx)
 
 
+def read_text(s: str) -> str:
+    """The words themselves, or @file: quotes and line breaks do not survive every shell."""
+    if not s.startswith("@"):
+        return s
+    try:
+        return Path(s[1:]).read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as e:
+        raise MosError(f"cannot read {s[1:]}: {type(e).__name__}") from None
+
+
 def read_json(s: str):
     try:
         return json.loads(Path(s[1:]).read_text(encoding="utf-8") if s.startswith("@") else s)
@@ -103,7 +114,20 @@ def parser():
     cmd("sources", lambda c, a: sources.find(a.names), A("names", nargs="+"))
     cmd("module", lambda c, a: workspace.module(c, a.business, a.name, a.state == "on"), biz, A("name"), A("state", choices=["on", "off"]))
     cmd("run", lambda c, a: workspace.daily(c, a.business, not a.no_refresh) if a.what == "daily" else schedule.weekly(c, a.business), biz, A("what", choices=["daily", "weekly"]), A("--no-refresh", action="store_true"))
-    cmd("route", lambda c, a: registry.route(c, a.business, " ".join(a.text)), biz, A("text", nargs="+"))
+    cmd("route", lambda c, a: registry.route(c, a.business, " ".join(a.text), a.expert), biz, A("text", nargs="+"), A("--expert"))
+    cmd("experts", lambda c, a: registry.menu(c))
+    cmd("check", lambda c, a: {"problems": claims.check(c, a.business, read_text(a.text))}, biz, A("text"))
+    cmd("claim-add", lambda c, a: claims.add(c, a.business, read_text(a.claim), a.evidence, read_text(a.quote)), biz, A("claim"), A("evidence"), A("quote"))
+    cmd("claims", lambda c, a: claims.listing(c, a.business), biz)
+    cmd("claim-drop", lambda c, a: claims.drop(c, a.business, a.id), biz, A("id"))
+    cmd("voice", lambda c, a: voice.brief(c, a.business), biz)
+    cmd("voice-learn", lambda c, a: voice.learn(c, a.business, read_text("@" + a.file), a.source), biz, A("file"), A("--source", required=True))
+    cmd("voice-edit", lambda c, a: voice.edit(c, a.business, read_text(a.before), read_text(a.after), a.why), biz, A("--before", required=True), A("--after", required=True), A("--why", default=""))
+    cmd("voice-rule", lambda c, a: voice.rule(c, a.business, a.text, a.allow), biz, A("text"), A("--allow", action="store_true"))
+    cmd("posts-check", lambda c, a: {"problems": posts.problems(c, a.business, a.campaign)}, biz, A("campaign"))
+    cmd("posts-kit", lambda c, a: posts.build(c, a.business, a.campaign), biz, A("campaign"))
+    cmd("posts-stage", lambda c, a: posts.stage_drafts(c, a.business, a.campaign, dict(x.split("=", 1) for x in a.channel)), biz, A("campaign"), A("--channel", action="append", required=True))
+    cmd("handed-over", lambda c, a: approvals.handed_over(c, a.business, a.action, a.post_id, a.refused), biz, act, A("--post-id", default=""), A("--refused", default=""))
     cmd("registry", lambda c, a: registry.verify_all(c))
     cmd("integrations", lambda c, a: {"adapters": [{"source": n, "kind": k, "status": "manual", "fallback": f} for n, k, f in adapters.INVENTORY],
                                       "mock": "connected_write (local file only)"})
@@ -177,6 +201,9 @@ def parser():
 def main(argv=None) -> int:
     for f in (sys.stdout, sys.stderr):
         f.reconfigure(encoding="utf-8")
+    if (argv or sys.argv[1:]) == ["guard"]:
+        from . import guard
+        return guard.main()
     a = parser().parse_args(argv)
     ctx = None
     try:

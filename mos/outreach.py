@@ -8,7 +8,7 @@ import datetime as dt
 import json
 import re
 
-from . import audit, kill, workspace
+from . import audit, claims, kill, voice, workspace
 from .core import MosError, iso, now, parse_time, sha
 from .db import tx
 
@@ -208,8 +208,7 @@ def lint(ctx, bid: str, p: dict) -> list[str]:
         out.append("a first email must not pretend to be a reply")
     if re.search(r"\{\{|\{[a-z_]+\}|\[(name|company|first name)\]|\bTODO\b", subject + body, re.I):
         out.append("a placeholder was left in the text")
-    known = {e["id"]: e["state"] for e in workspace.evidence_state(ctx, bid)}
-    return out + workspace.check_text(subject + "\n" + body, known)
+    return out + claims.check_text(subject + "\n" + body, claims.known(ctx, bid), public=True) + voice.problems(ctx, bid, body)
 
 
 def draft(ctx, bid: str, p: dict) -> dict:

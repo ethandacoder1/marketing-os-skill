@@ -1,18 +1,29 @@
-"""Makes /marketing-os available in every Claude Code chat on this computer. Safe to run again.
-
-python tools/install.py            the skill itself; needs nothing else
-python tools/install.py --video    also fetches the two open-source video tools, at the exact versions that were audited"""
-import json, os, shutil, subprocess, sys
+"""Makes /marketing-os available in every Claude Code chat on this computer. Safe to run again."""
+import argparse, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 if sys.version_info < (3, 11):
     sys.exit("Marketing OS needs Python 3.11 or newer")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from mos.core import MosError, find_data  # noqa: E402
 from mos.registry import tree_hash  # noqa: E402
 
-args = [a for a in sys.argv[1:] if a != "--video"]
-home = Path(args[0]) if args else Path.home()
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument("--video", action="store_true", help="also fetch the two open-source video tools, at the exact versions that were audited")
+p.add_argument("--data", metavar="FOLDER", help="keep projects in this folder instead of beside the code (it must exist; nothing is moved)")
+p.add_argument("--home", type=Path, default=Path.home(), help="install for another home folder (used by the tests)")
+opts = p.parse_args()
+home = opts.home
+if opts.data:
+    chosen = Path(opts.data).expanduser().resolve()
+    if not chosen.is_dir():
+        sys.exit(f"{chosen} is not a folder")
+    (ROOT / ".data-folder").write_text(str(chosen) + "\n", encoding="utf-8")
+try:
+    DATA = find_data(ROOT)
+except MosError as e:
+    sys.exit(str(e))
 SKILLS = {n: e for n, e in json.loads((ROOT / "config" / "registry.json").read_text(encoding="utf-8"))["skills"].items()
           if e["status"] == "adopted" and e["path"].startswith("skills/")}
 
@@ -21,10 +32,16 @@ def launcher():
     to = home / ".claude" / "skills" / "marketing-os" / "SKILL.md"
     if to.exists() and "# Marketing OS, from any folder" not in to.read_text(encoding="utf-8"):
         sys.exit(f"{to} is a different skill; move it first")
-    text = (ROOT / "launcher" / "SKILL.md").read_text(encoding="utf-8")
+    text = (ROOT / "launcher" / "SKILL.md").read_text(encoding="utf-8").replace("{{DATA}}", DATA.as_posix()).replace("{{PYTHON}}", Path(sys.executable).as_posix())
     to.parent.mkdir(parents=True, exist_ok=True)
     to.write_text(text.replace("{{ROOT}}", ROOT.as_posix()).replace("{{MOS}}", "mos.cmd" if os.name == "nt" else "mos.sh"), encoding="utf-8", newline="\n")
-    print(f"Installed: {to}\nOpen a new Claude Code chat and type /marketing-os")
+    for a in sorted((ROOT / ".claude" / "agents").glob("mos-*.md")):  # the reviewer and the researcher, for chats outside this folder
+        mine = home / ".claude" / "agents" / a.name
+        if mine.exists() and "marketing-os" not in mine.read_text(encoding="utf-8"):
+            continue
+        mine.parent.mkdir(exist_ok=True)
+        shutil.copyfile(a, mine)
+    print(f"Installed: {to}\nProjects are kept in {DATA}\nOpen a new Claude Code chat and type /marketing-os")
 
 
 def video():
@@ -50,7 +67,7 @@ def video():
     print("Video tools are ready")
 
 
-if "--video" in sys.argv:
+if opts.video:
     video()
 launcher()
 keygen = shutil.which("ssh-keygen") or Path(os.environ.get("SystemRoot", "/"), "System32", "OpenSSH", "ssh-keygen.exe").is_file()

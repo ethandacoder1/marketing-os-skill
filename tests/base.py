@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -7,6 +8,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLS = Path(os.environ.get("MOS_TOOLS_ROOT") or ROOT)  # tools/mutate.py tests a copy of the code, without the large video tools in it
+place = lambda c, e: (TOOLS if e["path"].startswith("skills/") else ROOT) / e["path"]
 sys.path.insert(0, str(ROOT))
 
 from mos import adapters, approvals, workspace  # noqa: E402

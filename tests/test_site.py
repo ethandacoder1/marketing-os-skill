@@ -4,7 +4,7 @@ import re
 import unittest
 
 from base import ROOT
-from mos import workspace
+from mos import claims
 
 SITE = ROOT / "site"
 HTML = (SITE / "index.html").read_text(encoding="utf-8")
@@ -27,11 +27,11 @@ class Site(unittest.TestCase):
 
     def test_only_fonts_come_from_elsewhere(self):
         css = (SITE / "style.css").read_text(encoding="utf-8")
-        loaded = re.findall(r'<(?:script|link|img|video|source|iframe)[^>]+(?:src|href)="(https://[^/"]+)', HTML) + re.findall(r"url\(['\"]?(https://[^/)]+)", css)
+        loaded = re.findall(r'<(?:script|link(?! rel="canonical")|img|video|source|iframe)[^>]+(?:src|href)="(https://[^/"]+)', HTML) + re.findall(r"url\(['\"]?(https://[^/)]+)", css)
         self.assertLessEqual(set(loaded), {"https://fonts.googleapis.com", "https://fonts.gstatic.com"})
         self.assertNotRegex((SITE / "main.js").read_text(encoding="utf-8"), r"fetch\(|XMLHttpRequest|sendBeacon|document\.cookie")
 
     def test_the_page_passes_its_own_claim_rules(self):
         body = re.sub(r'(?s)<(script|style)\b.*?</\1>|<[^>]+data-sample[^>]*>.*?</(?:p|div|button|textarea|article)>|<!--.*?-->', "", HTML)
         text = re.sub(r"<[^>]+>", " ", body)
-        self.assertEqual([x for x in workspace.check_text(text, {}) if "superlative" in x], [])
+        self.assertEqual([x for x in claims.check_text(text, {}) if "line" in x and "numeric claim without" not in x], [])

@@ -55,13 +55,28 @@ def verify_all(ctx) -> dict:
     return out
 
 
-def route(ctx, bid: str, text: str) -> dict:
-    """Intent -> one workflow, one primary skill, at most three supporting skills."""
+def menu(ctx) -> dict[str, str]:
+    """Every expert that may be used, with its own line on when to use it."""
+    return {n: e["when"] for n, e in ctx.config("registry.json")["skills"].items() if e["status"] == "adopted"}
+
+
+def _words(s: str) -> str:
+    """Lower case, no punctuation, plurals folded: "Leads?" and "lead" are the same word."""
+    return " " + " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in re.sub(r"[^a-z0-9]+", " ", s.lower()).split()) + " "
+
+
+def route(ctx, bid: str, text: str, expert: str | None = None) -> dict:
+    """Intent -> one workflow, one primary skill, at most three supporting skills. Keywords only guess: with no `expert`
+    named, the whole menu comes back too, so the reader can choose better."""
     cfg = ctx.business_config(bid)
-    words = " " + re.sub(r"[^a-z0-9]+", " ", text.lower()) + " "
+    words = _words(text)
     routes = ctx.config("routing.json")["routes"]
-    scored = sorted(((sum(len(k) for k in r["keywords"] if f" {k} " in words), -i, r) for i, r in enumerate(routes)), key=lambda x: x[:2])
+    scored = sorted(((sum(len(k) for k in r["keywords"] if _words(k) in words), -i, r) for i, r in enumerate(routes)), key=lambda x: x[:2])
     score, _, r = scored[-1]
+    if expert:
+        if expert not in menu(ctx):
+            raise MosError(f"{expert} is not on the menu; run `experts`")
+        r, score = next(x for x in routes if x["primary"] == expert), 1
     if not score:
         r = {"intent": "general", "role": "cmo", "workflow": ".claude/skills/marketing-os/references/workflows.md", "output": "campaigns/<date>-<topic>.md"}
     if r.get("module") and not cfg.get("modules", {}).get(r["module"]):
@@ -78,6 +93,10 @@ def route(ctx, bid: str, text: str) -> dict:
             support.append(check(ctx, n))
         except MosError as e:
             skipped.append(str(e))
+    base = ctx.ws(bid)
+    first = [base / x for x in ("context.md", "business.toml", "voice.json")] + [ctx.data / "workspaces" / "notes.md"]
+    choose = {} if expert else {"chosen_by": "keywords: only a guess" if score else "nothing matched",
+                                "if_wrong": "pick the best fit from menu, then run route again with --expert <name>", "menu": menu(ctx)}
     return {"intent": r["intent"], "role": r["role"], "workflow": r["workflow"], "primary": check(ctx, r["primary"]) if r.get("primary") else None,
             "supporting": support, "skipped": skipped, "output": r["output"], "external_effect": bool(r.get("external")), "note": phase_note,
-            "context_first": [f"workspaces/{bid}/context.md", f"workspaces/{bid}/business.toml"]}
+            "context_first": [p.as_posix() for p in first if p.is_file()], **choose}

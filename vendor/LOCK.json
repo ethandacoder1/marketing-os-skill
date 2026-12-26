@@ -1,9 +1,9 @@
 {
-  "audited": "2026-11-30",
+  "audited": "2026-12-26",
   "method": "git archive of reviewed commit; subset only",
   "marketingskills": {
     "url": "https://github.com/coreyhaines31/marketingskills",
-    "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
     "license": "MIT",
     "included": [
       "skills",
@@ -16,6 +16,8 @@
     ],
     "excluded": [
       "tools/clis (write-capable)",
+      "tools/integrations/aisa/ (the folder)",
+      "PARTNERS.md",
       "scripts",
       "tests"
     ]

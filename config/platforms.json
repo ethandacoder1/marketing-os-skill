@@ -1,6 +1,6 @@
 {
- "verified_at": "2026-12-22",
- "note": "Re-check before each kit. Instagram and TikTok hashtag caps come from trade press; the AI label rules and link behaviour from the platforms' own pages. LinkedIn, X and Facebook text limits come from trade press (HubSpot, Hootsuite, Metricool); their hashtag caps are our own house rule.",
+ "verified_at": "2026-12-26",
+ "note": "Re-check before each kit. Instagram and TikTok hashtag caps come from trade press; the AI label rules and link behaviour from the platforms' own pages. LinkedIn, X and Facebook text limits come from trade press (HubSpot, Hootsuite, Metricool); their hashtag caps are our own house rule. Threads takes one topic tag and counts an emoji by its bytes (Meta's developer pages); its 500, Bluesky's 300 (links counted in full, the stricter reading) and Google Business Profile's 1,500 come from third-party guides. post_chars marks where a text post can go.",
  "platforms": {
   "tiktok": {
    "section": "TIKTOK",
@@ -44,7 +44,9 @@
    "max_chars": {
     "CAPTION": 2200
    },
-   "ai_voice_label": true
+   "ai_voice_label": true,
+   "post_chars": 2200,
+   "needs_image": true
   },
   "youtube": {
    "section": "YOUTUBE SHORTS",
@@ -87,7 +89,8 @@
     "SETTINGS"
    ],
    "cover": null,
-   "ai_voice_label": false
+   "ai_voice_label": false,
+   "post_chars": 3000
   },
   "x": {
    "section": "X",
@@ -107,7 +110,8 @@
     "SETTINGS"
    ],
    "cover": null,
-   "ai_voice_label": false
+   "ai_voice_label": false,
+   "post_chars": 280
   },
   "facebook": {
    "section": "FACEBOOK",
@@ -126,7 +130,67 @@
     "SETTINGS"
    ],
    "cover": null,
-   "ai_voice_label": false
+   "ai_voice_label": false,
+   "post_chars": 63206
+  },
+  "threads": {
+   "section": "THREADS",
+   "hosts": [
+    "threads.net",
+    "threads.com"
+   ],
+   "max_hashtags": 1,
+   "max_chars": {
+    "CAPTION": 500
+   },
+   "post_chars": 500,
+   "emoji_bytes": true,
+   "cover": null,
+   "ai_voice_label": false,
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "SETTINGS"
+   ]
+  },
+  "bluesky": {
+   "section": "BLUESKY",
+   "hosts": [
+    "bsky.app"
+   ],
+   "max_hashtags": 3,
+   "max_chars": {
+    "CAPTION": 300
+   },
+   "post_chars": 300,
+   "cover": null,
+   "ai_voice_label": false,
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "SETTINGS"
+   ]
+  },
+  "google-business": {
+   "section": "GOOGLE BUSINESS PROFILE",
+   "hosts": [
+    "google.com",
+    "maps.app.goo.gl",
+    "share.google"
+   ],
+   "max_hashtags": 0,
+   "max_chars": {
+    "CAPTION": 1500
+   },
+   "post_chars": 1500,
+   "no_phone": true,
+   "cover": null,
+   "ai_voice_label": false,
+   "fields": [
+    "WHEN TO POST",
+    "CAPTION",
+    "SETTINGS"
+   ]
   }
  }
 }

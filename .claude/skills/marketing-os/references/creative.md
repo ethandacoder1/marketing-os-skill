@@ -29,8 +29,9 @@ Code first. Renders are local and free; every renderer runs without API keys. Ch
 ## Steps
 1. Work in `workspaces/<id>/assets/<campaign>/`. Look at the real page first, and note unproven claims on it: "#1", user counts,
    testimonials. Hide them in recordings (`hide` in scenes.json); never repeat them.
-2. Write `scene.json`: business_id, campaign_id, engine, aspect, duration_sec, fps, shots [{start, end, type, text, evidence}], caption,
+2. Read writing.md, then write `scene.json`: business_id, campaign_id, engine, aspect, duration_sec, fps, shots [{start, end, type, text, evidence}], caption,
    alt_text, cta_url with UTMs, max_paid_usd 0, publish false. Every word seen or heard must be in it; the renderer refuses other text.
+   `evidence` lets a number through when that number is in the source; every other claim needs `claim-add`.
 3. `demo-video`: also write `scenes.json`; each voice line and card text must appear in a shot. To edit a field: click, press
    `Control+End`, then type without `into`, or the text lands mid-word.
    `html-motion`: write `film.html` (async `READY`, pure `seek(t)`, `data-fit` on text, local files only). examples/hello-ad/

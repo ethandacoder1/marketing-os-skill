@@ -44,7 +44,7 @@ def find_data(root: Path) -> Path:
         if not p.is_absolute() or not p.is_dir():
             raise MosError(f"the folder named in .data-folder is missing: {p}")
         return p.resolve()
-    return Path.home() / ".marketing-os" if {"plugins", "cache"} <= set(root.parts) else root
+    return Path.home() / ".marketing-os" if "plugins" in root.parts and {"cache", "marketplaces"} & set(root.parts) else root
 
 
 def longpath(p: Path) -> str:

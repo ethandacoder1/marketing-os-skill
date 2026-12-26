@@ -11,7 +11,7 @@ injection phrases. This is a static review, not a full security audit of every l
 | [AbubakrChan/product-launch-motion](https://github.com/AbubakrChan/product-launch-motion) | `edbfb105` | MIT, sample films excluded | Motion technique. Optional, fetched the same way |
 
 The marketingskills update touched 173 files. Every changed file was scanned the same way, and the new scripts were read: nothing hidden, nothing that
-takes over the agent. It also added paid "verified partners". They are listed in its tool guides, and here they stay suggestions: no expert may favour one.
+takes over the agent. (Git shows more changed files, because the line endings now match the original project too.) It also added paid "verified partners". They are listed in its tool guides, and here they stay suggestions: no expert may favour one.
 
 Looked at and left out: `video-talkcraft` (its license forbids commercial use).
 

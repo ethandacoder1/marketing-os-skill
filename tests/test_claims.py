@@ -242,8 +242,9 @@ class Folders(Case):
             find_data(self.tmp)
 
     def test_a_plugins_own_folder_never_holds_projects(self):
-        p = self.tmp / "plugins" / "cache" / "x" / "1.0"
-        self.assertEqual(find_data(p).name, ".marketing-os")
+        for kept in ("cache", "marketplaces"):
+            self.assertEqual(find_data(self.tmp / "plugins" / kept / "x" / "1.0").name, ".marketing-os")
+        self.assertEqual(find_data(self.tmp / "plugins"), self.tmp / "plugins")
 
 
 if __name__ == "__main__":
